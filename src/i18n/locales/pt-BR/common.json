@@ -720,5 +720,123 @@
     "description": "Encontramos um erro inesperado e já fomos avisados. Recarregue a página para tentar de novo.",
     "reload": "Recarregar a página",
     "back": "Voltar ao início"
+  },
+  "home": {
+    "nav": {
+      "label": "Seções",
+      "howItWorks": "Como funciona",
+      "features": "Recursos",
+      "method": "O método",
+      "signIn": "Entrar",
+      "signUp": "Criar conta",
+      "openApp": "Abrir o app"
+    },
+    "hero": {
+      "eyebrow": "Repetição espaçada com FSRS",
+      "title": "Lembre de tudo o que você estuda.",
+      "description": "O Memora agenda cada revisão no momento certo, pouco antes de você esquecer. Estude alguns minutos por dia e guarde o conteúdo por muito mais tempo.",
+      "primary": "Criar conta grátis",
+      "secondary": "Já tenho conta",
+      "note": "Leva menos de um minuto para começar."
+    },
+    "preview": {
+      "deck": "Inglês — Frases do dia a dia",
+      "progress": "Card 8 de 20",
+      "front": "Frente",
+      "back": "Verso",
+      "question": "How long have you been living here?",
+      "answer": "Há quanto tempo você mora aqui?",
+      "ratings": {
+        "again": "De novo",
+        "hard": "Difícil",
+        "good": "Bom",
+        "easy": "Fácil"
+      },
+      "intervals": {
+        "again": "1 min",
+        "hard": "6 min",
+        "good": "1 dia",
+        "easy": "4 dias"
+      },
+      "streak": "23 dias seguidos",
+      "streakHint": "Continue assim!",
+      "goal": "Meta de hoje",
+      "goalValue": "46/80"
+    },
+    "how": {
+      "eyebrow": "Passo a passo",
+      "title": "Como funciona",
+      "steps": {
+        "create": {
+          "title": "Crie seus baralhos",
+          "description": "Escreva os cards ou cole uma lista inteira: o Memora separa frente e verso de textos, CSV e planilhas."
+        },
+        "study": {
+          "title": "Estude alguns minutos por dia",
+          "description": "Veja a pergunta, tente lembrar, vire o card e diga como foi: de novo, difícil, bom ou fácil."
+        },
+        "schedule": {
+          "title": "Deixe o Memora agendar",
+          "description": "O algoritmo FSRS calcula o melhor dia para cada card voltar. O que você domina aparece menos; o que é difícil, mais."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Recursos",
+      "title": "Tudo o que você precisa para estudar",
+      "description": "Do primeiro card à revisão de todo dia, sem planilhas nem lembretes manuais.",
+      "items": {
+        "fsrs": {
+          "title": "Agenda inteligente (FSRS)",
+          "description": "Um algoritmo moderno de repetição espaçada, o mesmo adotado pelo Anki, que se ajusta ao seu desempenho."
+        },
+        "import": {
+          "title": "Importação em lote",
+          "description": "Cole dezenas de cards de uma vez ou envie um arquivo, com prévia linha a linha antes de importar."
+        },
+        "progress": {
+          "title": "Progresso visível",
+          "description": "Meta diária, sequência de dias, mapa de consistência e cards dominados semana a semana."
+        },
+        "practice": {
+          "title": "Modo treino",
+          "description": "Tudo em dia? Pratique um baralho quando quiser, sem bagunçar a sua agenda de revisões."
+        },
+        "keyboard": {
+          "title": "Atalhos de teclado",
+          "description": "Espaço para virar e de 1 a 4 para avaliar: revise sem tirar as mãos do teclado."
+        },
+        "anywhere": {
+          "title": "Do seu jeito",
+          "description": "No computador ou no celular, em tema claro ou escuro, em português ou inglês."
+        }
+      }
+    },
+    "method": {
+      "eyebrow": "O método",
+      "title": "Por que funciona",
+      "description": "Sem revisão, esquecemos boa parte do que aprendemos em poucos dias — é a curva do esquecimento. Cada revisão no momento certo deixa a memória mais forte e empurra a próxima para mais longe.",
+      "points": {
+        "short": "Revisões curtas e frequentes enquanto o conteúdo é novo",
+        "longer": "Intervalos cada vez maiores conforme você acerta",
+        "hard": "Cards difíceis voltam antes, até ficarem fáceis"
+      },
+      "legend": {
+        "withReviews": "Com revisões no Memora",
+        "withoutReviews": "Sem revisão",
+        "review": "Revisão"
+      }
+    },
+    "finalCta": {
+      "title": "Comece hoje a lembrar mais.",
+      "description": "Crie sua conta, monte o primeiro baralho e faça a primeira revisão em poucos minutos."
+    },
+    "footer": {
+      "tagline": "Flashcards com repetição espaçada.",
+      "label": "Links legais",
+      "terms": "Termos de uso",
+      "privacy": "Privacidade",
+      "copyright": "© {{year}} Memora"
+    }
   }
 }

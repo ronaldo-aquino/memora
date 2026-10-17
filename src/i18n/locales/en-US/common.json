@@ -720,5 +720,123 @@
     "description": "We hit an unexpected error and have been notified. Reload the page to try again.",
     "reload": "Reload the page",
     "back": "Back to home"
+  },
+  "home": {
+    "nav": {
+      "label": "Sections",
+      "howItWorks": "How it works",
+      "features": "Features",
+      "method": "The method",
+      "signIn": "Log in",
+      "signUp": "Sign up",
+      "openApp": "Open the app"
+    },
+    "hero": {
+      "eyebrow": "Spaced repetition with FSRS",
+      "title": "Remember everything you study.",
+      "description": "Memora schedules every review at the right moment, just before you forget. Study a few minutes a day and keep what you learn for much longer.",
+      "primary": "Create a free account",
+      "secondary": "I already have an account",
+      "note": "It takes less than a minute to get started."
+    },
+    "preview": {
+      "deck": "English — Everyday phrases",
+      "progress": "Card 8 of 20",
+      "front": "Front",
+      "back": "Back",
+      "question": "How long have you been living here?",
+      "answer": "Há quanto tempo você mora aqui?",
+      "ratings": {
+        "again": "Again",
+        "hard": "Hard",
+        "good": "Good",
+        "easy": "Easy"
+      },
+      "intervals": {
+        "again": "1 min",
+        "hard": "6 min",
+        "good": "1 day",
+        "easy": "4 days"
+      },
+      "streak": "23-day streak",
+      "streakHint": "Keep it up!",
+      "goal": "Today’s goal",
+      "goalValue": "46/80"
+    },
+    "how": {
+      "eyebrow": "Step by step",
+      "title": "How it works",
+      "steps": {
+        "create": {
+          "title": "Create your decks",
+          "description": "Write cards or paste a whole list: Memora splits front and back from text, CSV and spreadsheets."
+        },
+        "study": {
+          "title": "Study a few minutes a day",
+          "description": "See the question, try to recall, flip the card and say how it went: again, hard, good or easy."
+        },
+        "schedule": {
+          "title": "Let Memora schedule",
+          "description": "The FSRS algorithm works out the best day for each card to come back. What you know shows up less; what’s hard, more."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need to study",
+      "description": "From your first card to your daily review, with no spreadsheets or manual reminders.",
+      "items": {
+        "fsrs": {
+          "title": "Smart scheduling (FSRS)",
+          "description": "A modern spaced repetition algorithm, the same one adopted by Anki, that adapts to how you perform."
+        },
+        "import": {
+          "title": "Bulk import",
+          "description": "Paste dozens of cards at once or upload a file, with a row-by-row preview before importing."
+        },
+        "progress": {
+          "title": "Visible progress",
+          "description": "Daily goal, streak, consistency heatmap and cards mastered week by week."
+        },
+        "practice": {
+          "title": "Practice mode",
+          "description": "All caught up? Practice a deck whenever you want without messing up your review schedule."
+        },
+        "keyboard": {
+          "title": "Keyboard shortcuts",
+          "description": "Space to flip and 1 to 4 to rate: review without taking your hands off the keyboard."
+        },
+        "anywhere": {
+          "title": "Your way",
+          "description": "On desktop or phone, in light or dark mode, in Portuguese or English."
+        }
+      }
+    },
+    "method": {
+      "eyebrow": "The method",
+      "title": "Why it works",
+      "description": "Without review, we forget much of what we learn within days — that’s the forgetting curve. Each review at the right moment makes the memory stronger and pushes the next one further out.",
+      "points": {
+        "short": "Short, frequent reviews while the material is new",
+        "longer": "Longer and longer intervals as you get it right",
+        "hard": "Hard cards come back sooner until they become easy"
+      },
+      "legend": {
+        "withReviews": "With reviews in Memora",
+        "withoutReviews": "Without review",
+        "review": "Review"
+      }
+    },
+    "finalCta": {
+      "title": "Start remembering more today.",
+      "description": "Create your account, build your first deck and do your first review in a few minutes."
+    },
+    "footer": {
+      "tagline": "Flashcards with spaced repetition.",
+      "label": "Legal links",
+      "terms": "Terms of use",
+      "privacy": "Privacy",
+      "copyright": "© {{year}} Memora"
+    }
   }
 }

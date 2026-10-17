@@ -1,8 +1,9 @@
-import { Navigate, type RouteObject } from 'react-router'
+import type { RouteObject } from 'react-router'
 import { ROUTES } from '@/config/routes'
 import { ProtectedRoute, SignInPage, SignUpPage } from '@/features/auth'
 import { DashboardPage } from '@/features/dashboard'
 import { DeckEditorPage, DecksPage } from '@/features/decks'
+import { HomePage } from '@/features/home'
 import { SettingsPage } from '@/features/settings'
 import { StudyLauncherPage, StudyPage } from '@/features/study'
 import { NotFoundPage } from './pages/not-found-page'
@@ -11,7 +12,7 @@ import { AppShell } from './shell/app-shell'
 import { WelcomePage } from './pages/welcome-page'
 
 const routes: RouteObject[] = [
-  { path: ROUTES.root, element: <Navigate to={ROUTES.signUp} replace /> },
+  { path: ROUTES.root, element: <HomePage /> },
   { path: ROUTES.signUp, element: <SignUpPage /> },
   { path: ROUTES.login, element: <SignInPage /> },
   { path: ROUTES.welcome, element: <WelcomePage /> },

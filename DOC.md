@@ -245,19 +245,31 @@ design/                      # protótipo HTML + prints das telas (referência, 
 
 ### Rotas ([src/app/router.tsx](src/app/router.tsx))
 
-| Rota                                                      | Página                | Acesso                                         | Observação                                                                |
-| --------------------------------------------------------- | --------------------- | ---------------------------------------------- | ------------------------------------------------------------------------- |
-| `/`                                                       | —                     | público                                        | Redireciona para `/signup`                                                |
-| `/signup`                                                 | Criar conta           | público                                        | Design `design/pages/01-criar-conta`                                      |
-| `/login`                                                  | Login                 | público                                        | Design `design/pages/02-login`                                            |
-| `/welcome`                                                | Boas-vindas           | público                                        | Provisório: destino do link de confirmação de e-mail                      |
-| `/dashboard`                                              | Dashboard             | **protegido**                                  | Design `design/pages/03-dashboard`; dados **mock**                        |
-| `/decks`                                                  | Baralhos              | **protegido**                                  | Design `design/pages/04-decks`; dados **mock**                            |
-| `/decks/:id`                                              | Editor do baralho     | **protegido**                                  | Design `design/pages/05-editor-baralho`; dados **mock**                   |
-| `/study`                                                  | —                     | **protegido**                                  | Abre o baralho com mais pendentes (`/study/:id`) ou mostra "Tudo em dia!" |
-| `/study/:id` (`?mode=practice` para treino)               | Estudo                | **protegido**, **tela cheia (fora do layout)** | Design `design/pages/06-estudo`; FSRS real, armazenamento mock            |
-| `/settings`                                               | Configurações         | **protegido**                                  | Design `design/pages/07-configuracoes`; preferências **mock**             |
-| `/forgot-password`, `/terms`, `/privacy` e qualquer outra | Página não encontrada | público                                        | Recuperar senha, Termos e Privacidade ainda serão criados                 |
+| Rota                                                      | Página                | Acesso                                         | Observação                                                                                |
+| --------------------------------------------------------- | --------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `/`                                                       | Home                  | público                                        | Apresentação do produto e chamada para criar conta; logado, os botões viram "Abrir o app" |
+| `/signup`                                                 | Criar conta           | público                                        | Design `design/pages/01-criar-conta`                                                      |
+| `/login`                                                  | Login                 | público                                        | Design `design/pages/02-login`                                                            |
+| `/welcome`                                                | Boas-vindas           | público                                        | Provisório: destino do link de confirmação de e-mail                                      |
+| `/dashboard`                                              | Dashboard             | **protegido**                                  | Design `design/pages/03-dashboard`; dados **mock**                                        |
+| `/decks`                                                  | Baralhos              | **protegido**                                  | Design `design/pages/04-decks`; dados **mock**                                            |
+| `/decks/:id`                                              | Editor do baralho     | **protegido**                                  | Design `design/pages/05-editor-baralho`; dados **mock**                                   |
+| `/study`                                                  | —                     | **protegido**                                  | Abre o baralho com mais pendentes (`/study/:id`) ou mostra "Tudo em dia!"                 |
+| `/study/:id` (`?mode=practice` para treino)               | Estudo                | **protegido**, **tela cheia (fora do layout)** | Design `design/pages/06-estudo`; FSRS real, armazenamento mock                            |
+| `/settings`                                               | Configurações         | **protegido**                                  | Design `design/pages/07-configuracoes`; preferências **mock**                             |
+| `/forgot-password`, `/terms`, `/privacy` e qualquer outra | Página não encontrada | público                                        | Recuperar senha, Termos e Privacidade ainda serão criados                                 |
+
+### Home (`/`, `features/home`)
+
+Página pública de apresentação (sem print no `design/`; segue a identidade das outras telas).
+
+- **Cabeçalho fixo:** logo, links para as seções (Como funciona, Recursos, O método — rolagem suave via `scrollToSection`, que atualiza o `#` da URL e pula a animação com `prefers-reduced-motion`), idioma/tema, **Entrar** e **Criar conta**. Logado, mostra só **Abrir o app** (`/dashboard`).
+- **Hero:** "Lembre de tudo o que você estuda.", descrição do método, **Criar conta grátis** e **Já tenho conta**; à direita, uma prévia ilustrativa do card de estudo (frente em inglês, verso em português) com os botões de avaliação, a sequência e a meta do dia (valores de exemplo nas traduções `home.preview.*`).
+- **Como funciona:** 3 passos (criar baralhos, estudar alguns minutos, o FSRS agenda).
+- **Recursos:** FSRS, importação em lote, progresso, modo treino, atalhos de teclado, celular/tema/idiomas.
+- **Por que funciona:** curva do esquecimento com um gráfico ilustrativo em SVG (com × sem revisões).
+- **Chamada final** e **rodapé** (Termos de uso, Privacidade, ano atual).
+- Não há depoimentos nem números de uso: nada que não seja verdade sobre o produto.
 
 ### Criar conta (`/signup`)
 
@@ -529,49 +541,51 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 
 ## 14. Decisões técnicas
 
-| Decisão                                                                                 | Motivo                                                                                                                                  |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Contratos + adapters para Supabase e PostHog, injetados via `useServices()`             | Hooks testáveis sem rede; troca de fornecedor sem tocar na UI                                                                           |
-| Mensagens de erro (Zod e backend) são chaves i18n                                       | Schemas puros e erros que mudam de idioma junto com a UI                                                                                |
-| Sem detecção de idioma do navegador                                                     | Português é o idioma padrão do produto                                                                                                  |
-| PostHog configurado manualmente (sem wizard)                                            | O wizard edita `main.tsx` fora da arquitetura                                                                                           |
-| `bootstrap()` não lança exceção                                                         | Config inválida mostra tela de erro em vez de página em branco                                                                          |
-| Analytics no-op sem chave                                                               | Dev e testes não enviam eventos por acidente                                                                                            |
-| Prettier (em vez de oxfmt)                                                              | Mais maduro e com plugin oficial de ordenação de classes Tailwind                                                                       |
-| Confirmação de e-mail obrigatória no cadastro                                           | Mais seguro; evita contas com e-mail falso                                                                                              |
-| E-mail já cadastrado mostra o mesmo "Verifique seu e-mail"                              | Comportamento do Supabase contra enumeração de contas                                                                                   |
-| Nome em `user_metadata` (sem tabela de perfis por enquanto)                             | Suficiente para o cadastro; tabela vem quando houver mais dados de perfil                                                               |
-| React Router 7 com `ROUTES` centralizado                                                | Padrão de mercado; URLs nunca escritas à mão                                                                                            |
-| Sem comentários no código; explicações no `DOC.md` e comportamento garantido por testes | Comentários desatualizam; documentação e testes são a fonte da verdade                                                                  |
-| Sem "Lembrar de mim" no login                                                           | Decisão de produto; limitar a duração da sessão no servidor é recurso do plano Pro do Supabase                                          |
-| Sessão via `SessionProvider` + `ProtectedRoute`                                         | Uma fonte da verdade para quem está logado; rotas protegidas declaradas no router                                                       |
-| Login sem regra de tamanho de senha                                                     | Contas existentes podem ter senhas de outras regras; a regra vale só no cadastro                                                        |
-| Dashboard com `DashboardRepository` mock injetado                                       | Os dados dependem de páginas futuras; a UI já fica pronta e testada, e só a implementação será trocada                                  |
-| Layout do app próprio (sem o `sidebar` do shadcn)                                       | O design tem 3 modos (lateral, só ícones, navegação inferior); o `sidebar` do shadcn vira painel lateral no mobile                      |
-| Gráficos com o `chart` do shadcn (Recharts) e mapa de calor em CSS grid                 | Componentes shadcn quando existem; o shadcn não tem mapa de calor                                                                       |
-| Criar baralho com repositório mock                                                      | Pedido de produto: a persistência virá com a página de baralhos                                                                         |
-| Modal responsivo com o `dialog` do shadcn (folha inferior no mobile via classes)        | Um único componente; sem dependência extra de drawer                                                                                    |
-| Avisos flutuantes com `sonner` + `AppToaster` próprio                                   | O `sonner` do shadcn depende de `next-themes`; o nosso usa o `ThemeProvider` do app                                                     |
-| Cor do mapa de calor calculada a partir dos cards do dia                                | Uma fonte da verdade: o dado guarda só a quantidade, e a cor nunca pode contradizer o número                                            |
-| No dark mode, maior intensidade = tom mais claro                                        | Padrão de mapas de calor em fundo escuro (ex.: GitHub): o valor máximo precisa se destacar do fundo                                     |
-| **FSRS** como algoritmo de repetição espaçada                                           | Mais preciso que SM-2/Leitner, meta de retenção configurável e otimização pelo histórico do usuário; padrão atual do Anki               |
-| Lista de baralhos só no desktop                                                         | Pedido de produto: no mobile os cards funcionam melhor                                                                                  |
-| Regra "precisa de atenção" única (`needsAttention` em `features/decks`)                 | Dashboard e Baralhos mostram a mesma coisa                                                                                              |
-| Formatos de número/data em `src/lib/format.ts`                                          | Usados por mais de uma feature (features só se importam pelo `index.ts`)                                                                |
-| Mocks de baralhos e cards com armazenamento compartilhado (`createMockLibrary`)         | Contagens do baralho acompanham os cards, como no banco real                                                                            |
-| Importação só dentro do editor do baralho                                               | Pedido de produto; a importação sempre tem um baralho de destino                                                                        |
-| Leitor de importação próprio (`card-import.ts`)                                         | Regras simples e testadas (detecção de separador, aspas do CSV, classificação de linhas) sem dependência extra                          |
-| `usePageHeader` para a barra do topo no mobile                                          | Páginas como o editor precisam de título dinâmico, voltar e ação, sem o layout conhecer cada página                                     |
-| FSRS implementado antes do backend (`src/lib/scheduling`)                               | O cálculo é uma função pura que roda no app; o backend só guarda estado e histórico — evita refazer a tela de estudo e as tabelas       |
-| Estudo sempre de um baralho; `/study` escolhe o de mais pendentes                       | Pedido de produto                                                                                                                       |
-| Treino (`?mode=practice`) não altera a agenda                                           | Treinar várias vezes não pode "ensinar" ao FSRS que o card é fácil                                                                      |
-| Formatos de tempo com `Intl.NumberFormat` (unidades) e `Intl.DurationFormat`            | Seguem o idioma ativo sem textos fixos                                                                                                  |
-| `VITE_USE_MOCK_DATA` escolhe mock ou real por repositório                               | Permite desenvolver e demonstrar sem backend e integrar uma parte de cada vez; padrão `false` para nunca subir dados falsos em produção |
-| Paleta escura derivada da clara                                                         | O design só tem tema claro                                                                                                              |
-| Preferências com repositório próprio (mock em `localStorage`)                           | Mesmo fluxo dos outros dados: a UI e o estudo já usam as preferências; a tabela no Supabase entra na integração                         |
-| Sem lembrete diário nem "Dados de exemplo" nas Configurações                            | Pedido de produto (sem notificações); `VITE_USE_MOCK_DATA` já cobre os dados de exemplo                                                 |
-| Error tracking configurado à mão (sem `npx @posthog/wizard error-tracking`)             | O wizard edita `main.tsx` fora da arquitetura; a captura fica no adapter e no contrato `Analytics`                                      |
-| Página de não encontrada para `/terms` e `/privacy`                                     | Links mantidos até as páginas existirem, sem tela em branco nem texto fixo em inglês                                                    |
+| Decisão                                                                                  | Motivo                                                                                                                                  |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Contratos + adapters para Supabase e PostHog, injetados via `useServices()`              | Hooks testáveis sem rede; troca de fornecedor sem tocar na UI                                                                           |
+| Mensagens de erro (Zod e backend) são chaves i18n                                        | Schemas puros e erros que mudam de idioma junto com a UI                                                                                |
+| Sem detecção de idioma do navegador                                                      | Português é o idioma padrão do produto                                                                                                  |
+| PostHog configurado manualmente (sem wizard)                                             | O wizard edita `main.tsx` fora da arquitetura                                                                                           |
+| `bootstrap()` não lança exceção                                                          | Config inválida mostra tela de erro em vez de página em branco                                                                          |
+| Analytics no-op sem chave                                                                | Dev e testes não enviam eventos por acidente                                                                                            |
+| Prettier (em vez de oxfmt)                                                               | Mais maduro e com plugin oficial de ordenação de classes Tailwind                                                                       |
+| Confirmação de e-mail obrigatória no cadastro                                            | Mais seguro; evita contas com e-mail falso                                                                                              |
+| E-mail já cadastrado mostra o mesmo "Verifique seu e-mail"                               | Comportamento do Supabase contra enumeração de contas                                                                                   |
+| Nome em `user_metadata` (sem tabela de perfis por enquanto)                              | Suficiente para o cadastro; tabela vem quando houver mais dados de perfil                                                               |
+| React Router 7 com `ROUTES` centralizado                                                 | Padrão de mercado; URLs nunca escritas à mão                                                                                            |
+| Sem comentários no código; explicações no `DOC.md` e comportamento garantido por testes  | Comentários desatualizam; documentação e testes são a fonte da verdade                                                                  |
+| Sem "Lembrar de mim" no login                                                            | Decisão de produto; limitar a duração da sessão no servidor é recurso do plano Pro do Supabase                                          |
+| Sessão via `SessionProvider` + `ProtectedRoute`                                          | Uma fonte da verdade para quem está logado; rotas protegidas declaradas no router                                                       |
+| Login sem regra de tamanho de senha                                                      | Contas existentes podem ter senhas de outras regras; a regra vale só no cadastro                                                        |
+| Dashboard com `DashboardRepository` mock injetado                                        | Os dados dependem de páginas futuras; a UI já fica pronta e testada, e só a implementação será trocada                                  |
+| Layout do app próprio (sem o `sidebar` do shadcn)                                        | O design tem 3 modos (lateral, só ícones, navegação inferior); o `sidebar` do shadcn vira painel lateral no mobile                      |
+| Gráficos com o `chart` do shadcn (Recharts) e mapa de calor em CSS grid                  | Componentes shadcn quando existem; o shadcn não tem mapa de calor                                                                       |
+| Criar baralho com repositório mock                                                       | Pedido de produto: a persistência virá com a página de baralhos                                                                         |
+| Modal responsivo com o `dialog` do shadcn (folha inferior no mobile via classes)         | Um único componente; sem dependência extra de drawer                                                                                    |
+| Avisos flutuantes com `sonner` + `AppToaster` próprio                                    | O `sonner` do shadcn depende de `next-themes`; o nosso usa o `ThemeProvider` do app                                                     |
+| Cor do mapa de calor calculada a partir dos cards do dia                                 | Uma fonte da verdade: o dado guarda só a quantidade, e a cor nunca pode contradizer o número                                            |
+| No dark mode, maior intensidade = tom mais claro                                         | Padrão de mapas de calor em fundo escuro (ex.: GitHub): o valor máximo precisa se destacar do fundo                                     |
+| **FSRS** como algoritmo de repetição espaçada                                            | Mais preciso que SM-2/Leitner, meta de retenção configurável e otimização pelo histórico do usuário; padrão atual do Anki               |
+| Lista de baralhos só no desktop                                                          | Pedido de produto: no mobile os cards funcionam melhor                                                                                  |
+| Regra "precisa de atenção" única (`needsAttention` em `features/decks`)                  | Dashboard e Baralhos mostram a mesma coisa                                                                                              |
+| Formatos de número/data em `src/lib/format.ts`                                           | Usados por mais de uma feature (features só se importam pelo `index.ts`)                                                                |
+| Mocks de baralhos e cards com armazenamento compartilhado (`createMockLibrary`)          | Contagens do baralho acompanham os cards, como no banco real                                                                            |
+| Importação só dentro do editor do baralho                                                | Pedido de produto; a importação sempre tem um baralho de destino                                                                        |
+| Leitor de importação próprio (`card-import.ts`)                                          | Regras simples e testadas (detecção de separador, aspas do CSV, classificação de linhas) sem dependência extra                          |
+| `usePageHeader` para a barra do topo no mobile                                           | Páginas como o editor precisam de título dinâmico, voltar e ação, sem o layout conhecer cada página                                     |
+| FSRS implementado antes do backend (`src/lib/scheduling`)                                | O cálculo é uma função pura que roda no app; o backend só guarda estado e histórico — evita refazer a tela de estudo e as tabelas       |
+| Estudo sempre de um baralho; `/study` escolhe o de mais pendentes                        | Pedido de produto                                                                                                                       |
+| Treino (`?mode=practice`) não altera a agenda                                            | Treinar várias vezes não pode "ensinar" ao FSRS que o card é fácil                                                                      |
+| Formatos de tempo com `Intl.NumberFormat` (unidades) e `Intl.DurationFormat`             | Seguem o idioma ativo sem textos fixos                                                                                                  |
+| `VITE_USE_MOCK_DATA` escolhe mock ou real por repositório                                | Permite desenvolver e demonstrar sem backend e integrar uma parte de cada vez; padrão `false` para nunca subir dados falsos em produção |
+| Paleta escura derivada da clara                                                          | O design só tem tema claro                                                                                                              |
+| Preferências com repositório próprio (mock em `localStorage`)                            | Mesmo fluxo dos outros dados: a UI e o estudo já usam as preferências; a tabela no Supabase entra na integração                         |
+| Sem lembrete diário nem "Dados de exemplo" nas Configurações                             | Pedido de produto (sem notificações); `VITE_USE_MOCK_DATA` já cobre os dados de exemplo                                                 |
+| Error tracking configurado à mão (sem `npx @posthog/wizard error-tracking`)              | O wizard edita `main.tsx` fora da arquitetura; a captura fica no adapter e no contrato `Analytics`                                      |
+| Rolagem suave da home em JavaScript (`scrollIntoView`), não com `scroll-behavior` global | Não afeta a rolagem das outras páginas e respeita `prefers-reduced-motion`                                                              |
+| Home pública em `/` (antes redirecionava para o cadastro)                                | Explica o produto antes de pedir a conta; logado, a home leva ao app em vez de redirecionar                                             |
+| Página de não encontrada para `/terms` e `/privacy`                                      | Links mantidos até as páginas existirem, sem tela em branco nem texto fixo em inglês                                                    |
 
 ## 15. Pendências e próximos passos
 
@@ -585,7 +599,7 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 - [ ] Próximas páginas do design (recuperar senha...).
 - [ ] Trocar o `DashboardRepository` mock por dados reais (Supabase) e criar o estado vazio do dashboard.
 - [ ] Trocar os repositórios mock de baralhos e cards por Supabase (migrations `decks`, `cards` + RLS, com o estado FSRS) e unificar com os dados do dashboard e da barra lateral; categoria/etiquetas.
-- [ ] Redirecionar usuários logados para fora de `/login` e `/signup`; definir o destino de `/` quando houver sessão.
+- [ ] Redirecionar usuários logados para fora de `/login` e `/signup`.
 - [ ] Páginas de Termos de Uso e Política de Privacidade.
 - [ ] Ao migrar para o plano Pro do Supabase: ligar **Prevent use of leaked passwords** (HaveIBeenPwned) em Authentication → Sign In / Providers → Email. Indisponível no Free (aviso do Security Advisor). O app já trata o erro `weak_password`; opcionalmente criar mensagem específica para o motivo `pwned`.
 - [ ] Revisar os textos em pt-BR das páginas de cadastro e login.
@@ -599,6 +613,8 @@ Entradas mais recentes primeiro.
 
 ### 2026-10-17
 
+- **Home:** exemplo do card trocado para uma frase em inglês com a tradução em português (baralho "Inglês — Frases do dia a dia"); links do menu com rolagem suave até a seção.
+- **Home (`/`)**: nova página pública (`features/home`) com cabeçalho, hero com prévia do card de estudo, Como funciona, Recursos, Por que funciona (curva do esquecimento), chamada final e rodapé. `/` deixou de redirecionar para `/signup`; "Voltar ao início" das páginas de erro leva à home.
 - **Git:** repositório inicializado (branch `main`), commits no padrão Conventional Commits; `.vscode/settings.json` passou a ser versionado.
 - **Error tracking (PostHog):** captura automática de exceções (`capture_exceptions: true`), `captureException` no contrato `Analytics` e página **"Algo deu errado"** (`RouteErrorPage`) como `errorElement` de todas as rotas, que reporta o erro e oferece recarregar ou voltar ao início. Configurado sem o wizard.
 - **Configurações (`/settings`)** a partir de `design/pages/07-configuracoes`: Perfil (nome editável, e-mail somente leitura), Aparência (idioma e tema), Preferências de estudo (novos por dia, meta diária, intervalos, animação) e Conta (Sair com confirmação). Sem lembrete diário e sem "Dados de exemplo". Novo `PreferencesRepository` (mock em `localStorage`), `PreferencesProvider`, `auth.updateProfile`; o estudo passou a usar novos por dia, intervalos e animação, e o dashboard/barra lateral a meta diária. shadcn `switch`.

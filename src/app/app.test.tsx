@@ -21,11 +21,13 @@ describe('app routes', () => {
     expect(appRoutes[0]?.errorElement).toBeTruthy()
   })
 
-  it('redirects the root to the sign up page', async () => {
+  it('renders the home page at the root', async () => {
     const { router } = renderAt(ROUTES.root)
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Crie sua conta' })).toBeInTheDocument()
-    expect(router.state.location.pathname).toBe(ROUTES.signUp)
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Lembre de tudo o que você estuda.' }),
+    ).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe(ROUTES.root)
   })
 
   it('renders the login page', async () => {

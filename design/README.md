@@ -34,5 +34,6 @@ Atualize ao criar uma pasta de página ou ao implementá-la.
 | 05  | Editor do baralho (cards + importação) | `05-editor-baralho` | `features/decks` · `/decks/:id` | ✅ implementada (dados mock) |
 | 06  | Estudo + sessão concluída | `06-estudo` | `features/study` · `/study/:id` | ✅ implementada (FSRS real, armazenamento mock) |
 | 07  | Configurações | `07-configuracoes` | `features/settings` · `/settings` | ✅ implementada (preferências mock; sem protótipo mobile) |
+| —   | Home (sem print) | — | `features/home` · `/` | ✅ implementada (criada sem design, na identidade do app) |
 
 Status: ⬜ a fazer · 🟨 em andamento · ✅ implementada
