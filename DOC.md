@@ -613,6 +613,7 @@ Entradas mais recentes primeiro.
 
 ### 2026-10-17
 
+- **README:** reescrito para o GitHub (apresentação, funcionalidades, telas, stack, como rodar, variáveis, scripts, arquitetura, qualidade, convenções e status), com capturas em `docs/screenshots/`.
 - **Home:** exemplo do card trocado para uma frase em inglês com a tradução em português (baralho "Inglês — Frases do dia a dia"); links do menu com rolagem suave até a seção.
 - **Home (`/`)**: nova página pública (`features/home`) com cabeçalho, hero com prévia do card de estudo, Como funciona, Recursos, Por que funciona (curva do esquecimento), chamada final e rodapé. `/` deixou de redirecionar para `/signup`; "Voltar ao início" das páginas de erro leva à home.
 - **Git:** repositório inicializado (branch `main`), commits no padrão Conventional Commits; `.vscode/settings.json` passou a ser versionado.
