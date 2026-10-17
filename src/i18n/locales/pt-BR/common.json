@@ -1,0 +1,724 @@
+{
+  "app": {
+    "name": "Memora"
+  },
+  "theme": {
+    "toggle": "Alternar tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "signIn": {
+    "title": "Bem-vindo de volta",
+    "description": "Entre para continuar as revisões de hoje.",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "password": "Senha",
+    "passwordPlaceholder": "Sua senha",
+    "forgotPassword": "Esqueceu a senha?",
+    "submit": "Entrar",
+    "submitting": "Entrando…",
+    "noAccount": "Novo no Memora?",
+    "createAccount": "Criar conta",
+    "errorTitle": "Não foi possível entrar.",
+    "invalidCredentials": "Esse e-mail e senha não conferem. Verifique se há erros de digitação ou redefina sua senha.",
+    "unconfirmed": {
+      "title": "Confirme seu e-mail.",
+      "description": "Sua conta ainda não foi ativada. Clique no link que enviamos para <email>{{email}}</email>.",
+      "resend": "Reenviar e-mail de confirmação",
+      "resending": "Reenviando…",
+      "resent": "Enviamos um novo link para {{email}}."
+    }
+  },
+  "validation": {
+    "email": "Informe um e-mail válido",
+    "passwordMin": "A senha deve ter pelo menos {{min}} caracteres",
+    "fullNameMin": "Informe seu nome completo",
+    "emailRequired": "Informe seu e-mail",
+    "passwordRequired": "Crie uma senha",
+    "passwordNumber": "Inclua pelo menos um número",
+    "confirmPasswordRequired": "Confirme sua senha",
+    "passwordsMismatch": "As senhas não coincidem",
+    "termsRequired": "Aceite os termos para continuar",
+    "passwordLoginRequired": "Informe sua senha",
+    "deckTitleRequired": "Dê um nome ao seu baralho",
+    "maxLength": "Use até {{max}} caracteres",
+    "cardFrontRequired": "A frente precisa de uma pergunta ou comando",
+    "cardBackRequired": "O verso precisa de uma resposta",
+    "numberRange": "Use um número de {{min}} a {{max}}"
+  },
+  "errors": {
+    "invalidCredentials": "E-mail ou senha inválidos",
+    "emailNotConfirmed": "Confirme seu e-mail antes de entrar",
+    "rateLimited": "Muitas tentativas. Tente novamente em instantes",
+    "network": "Sem conexão com o servidor. Verifique sua internet",
+    "unexpected": "Algo deu errado. Tente novamente",
+    "emailAlreadyRegistered": "Já existe uma conta com este e-mail",
+    "weakPassword": "Essa senha é fraca demais. Tente outra",
+    "backendUnavailable": "Esta parte do app ainda não está conectada ao servidor."
+  },
+  "configError": {
+    "title": "Configuração incompleta",
+    "description": "Não foi possível conectar ao backend. Preencha as variáveis do Supabase no arquivo .env.local e reinicie o servidor (bun dev)."
+  },
+  "authShowcase": {
+    "headline": "Lembre o que você aprende — de vez.",
+    "description": "O Memora traz cada cartão de volta logo antes de você esquecê-lo, para que poucos minutos por dia rendam mais do que horas de decoreba.",
+    "benefits": {
+      "timed": {
+        "title": "Revisões no ritmo da sua memória",
+        "description": "Avalie cada cartão e a próxima revisão se ajusta — minutos, dias ou semanas depois."
+      },
+      "decks": {
+        "title": "Baralhos em segundos",
+        "description": "Digite os cartões um a um ou importe um CSV, TSV ou lista colada."
+      },
+      "progress": {
+        "title": "Progresso que você vê",
+        "description": "Sequências, retenção e os baralhos que precisam de você hoje."
+      }
+    },
+    "card": {
+      "front": "Frente",
+      "example": "la sobremesa",
+      "again": "De novo · <1 min",
+      "hard": "Difícil · 2 d",
+      "good": "Bom · 4 d",
+      "easy": "Fácil · 9 d"
+    }
+  },
+  "signUp": {
+    "title": "Crie sua conta",
+    "description": "A repetição espaçada cuida do agendamento. Você só precisa aparecer alguns minutos por dia.",
+    "fullName": "Nome completo",
+    "fullNamePlaceholder": "Maya Costa",
+    "email": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "password": "Senha",
+    "passwordPlaceholder": "Pelo menos 8 caracteres",
+    "passwordHint": "8+ caracteres, inclua um número",
+    "confirmPassword": "Confirmar senha",
+    "confirmPasswordPlaceholder": "Digite a senha novamente",
+    "passwordsMatch": "As senhas coincidem",
+    "terms": "Concordo com os <terms>Termos de Uso</terms> e a <privacy>Política de Privacidade</privacy>.",
+    "submit": "Criar conta",
+    "submitting": "Criando sua conta…",
+    "haveAccount": "Já tem uma conta?",
+    "login": "Entrar",
+    "checkEmail": {
+      "title": "Verifique seu e-mail",
+      "description": "Enviamos um link de confirmação para <email>{{email}}</email>. Clique nele para ativar sua conta.",
+      "hint": "Não recebeu? Confira a caixa de spam ou tente outro e-mail.",
+      "useAnotherEmail": "Usar outro e-mail"
+    }
+  },
+  "password": {
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha",
+    "strength": "Força:",
+    "levels": {
+      "none": "—",
+      "weak": "Fraca",
+      "fair": "Razoável",
+      "good": "Boa",
+      "strong": "Forte"
+    }
+  },
+  "welcome": {
+    "title": "E-mail confirmado!",
+    "description": "Sua conta no Memora está pronta. Em breve, seu painel de estudos vai aparecer aqui."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "O endereço que você acessou não existe ou ainda está em construção.",
+    "back": "Voltar ao início"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Bom dia, {{name}}",
+      "afternoon": "Boa tarde, {{name}}",
+      "evening": "Boa noite, {{name}}"
+    },
+    "loading": "Carregando seu painel",
+    "loadError": "Não foi possível carregar seu painel. Tente novamente mais tarde.",
+    "hero": {
+      "kicker": "Revisões de hoje",
+      "title_one": "{{count}} card pendente",
+      "title_other": "{{count}} cards pendentes",
+      "description": "Cerca de {{minutes}} minutos em {{decks}} baralhos. Revise hoje para manter sua sequência de {{streak}} dias.",
+      "goal": "Meta diária",
+      "goalProgress": "<strong>{{reviewed}}</strong> / {{goal}} revisões",
+      "goalAria": "Progresso da meta diária",
+      "start": "Começar revisões de hoje",
+      "startsWith": "Começa com {{deck}} · {{count}} pendentes"
+    },
+    "stats": {
+      "totalCards": "Total de flashcards",
+      "totalCardsNote": "Em {{count}} baralhos",
+      "due": "Pendentes para revisão",
+      "dueNote": "≈ {{minutes}} min para zerar",
+      "reviewed": "Revisados hoje",
+      "reviewedNote": "{{percent}}% da meta diária",
+      "streak": "Sequência de estudo",
+      "streakValue_one": "{{count}} dia",
+      "streakValue_other": "{{count}} dias",
+      "streakNote": "Recorde: {{count}} dias",
+      "studyTime": "Tempo total de estudo",
+      "studyTimeNote": "{{duration}} nesta semana"
+    },
+    "duration": "{{hours}}h {{minutes}}min",
+    "weekly": {
+      "title": "Atividade semanal",
+      "subtitle": "Cards revisados por dia · últimos 7 dias",
+      "total": "{{count}} cards",
+      "change": "↑ {{percent}}%",
+      "changeSuffix": "vs. semana anterior",
+      "today": "Hoje",
+      "aria": "Gráfico de barras dos cards revisados por dia: {{days}}.",
+      "tooltip": "{{count}} cards",
+      "tooltipMinutes": "{{minutes}} min"
+    },
+    "consistency": {
+      "title": "Consistência de estudo",
+      "subtitle": "Últimas {{weeks}} semanas",
+      "badge": "{{percent}}% dos dias",
+      "studied": "Estudou em {{studied}} de {{total}} dias",
+      "less": "Menos",
+      "more": "Mais",
+      "aria": "Mapa de calor dos dias estudados: {{studied}} de {{total}} dias.",
+      "dayCards_one": "{{date}} — {{count}} card",
+      "dayCards_other": "{{date}} — {{count}} cards",
+      "dayEmpty": "{{date}} — sem revisões"
+    },
+    "mastered": {
+      "title": "Cards dominados",
+      "subtitle": "Intervalo de 21+ dias · {{weeks}} semanas",
+      "gain": "+{{count}}",
+      "since": "desde {{date}}",
+      "aria": "Gráfico de linha dos cards dominados, de {{from}} para {{to}} em {{weeks}} semanas.",
+      "tooltip": "{{count}} dominados"
+    },
+    "sessions": {
+      "title": "Sessões recentes",
+      "subtitle": "Suas últimas {{count}} sessões de estudo",
+      "deck": "Baralho",
+      "when": "Quando",
+      "cards": "Cards",
+      "accuracy": "Acerto",
+      "time": "Tempo",
+      "today": "Hoje, {{time}}",
+      "yesterday": "Ontem, {{time}}",
+      "older": "{{weekday}}, {{time}}",
+      "minutes": "{{count}} min"
+    },
+    "attention": {
+      "title": "Precisa de atenção",
+      "subtitle": "Baralhos atrasados ou perdendo ritmo",
+      "overdue": "{{count}} atrasados",
+      "notStudiedDays": "sem estudar há {{count}} dias",
+      "notStudiedWeeks": "sem estudar há {{count}} semanas",
+      "lastStudied": "último estudo há {{count}} dias",
+      "lowMastery": "{{percent}}% dominado",
+      "review": "Revisar",
+      "reviewAria": "Revisar {{deck}}",
+      "insight": "Comece por {{deck}}: resolver ele primeiro é o que mais ajuda na sua retenção esta semana.",
+      "empty": "Todos os baralhos estão em dia. Bom trabalho!"
+    },
+    "progress": {
+      "title": "Progresso dos baralhos",
+      "subtitle": "Parcela de cards dominados",
+      "all": "Todos os baralhos",
+      "aria": "Domínio de {{deck}}"
+    }
+  },
+  "session": {
+    "loading": "Carregando…"
+  },
+  "shell": {
+    "mainNavigation": "Navegação principal",
+    "bottomNavigation": "Navegação inferior",
+    "home": "Início do Memora",
+    "nav": {
+      "dashboard": "Dashboard",
+      "decks": "Baralhos",
+      "study": "Estudar",
+      "settings": "Configurações"
+    },
+    "bottomNav": {
+      "home": "Início",
+      "decks": "Baralhos",
+      "study": "Estudar",
+      "account": "Conta"
+    },
+    "recentDecks": "Baralhos recentes",
+    "streakDays_one": "{{count}} dia seguido",
+    "streakDays_other": "{{count}} dias seguidos",
+    "reviewsToday": "{{reviewed}} de {{goal}} revisões hoje",
+    "titles": {
+      "dashboard": "Hoje",
+      "decks": "Baralhos",
+      "settings": "Configurações"
+    },
+    "back": "Voltar"
+  },
+  "decks": {
+    "create": {
+      "title": "Criar novo baralho",
+      "description": "Você vai adicionar os cards logo em seguida.",
+      "name": "Nome do baralho",
+      "namePlaceholder": "ex.: Português — Frases de viagem",
+      "descriptionLabel": "Descrição",
+      "optional": "Opcional",
+      "descriptionPlaceholder": "O que tem neste baralho e para que serve?",
+      "cancel": "Cancelar",
+      "submit": "Criar e adicionar cards",
+      "submitting": "Criando…",
+      "close": "Fechar",
+      "created": "Baralho “{{title}}” criado",
+      "trigger": "Novo baralho"
+    },
+    "page": {
+      "title": "Baralhos",
+      "summary": {
+        "decks_one": "{{value}} baralho",
+        "decks_other": "{{value}} baralhos",
+        "cards_one": "{{value}} card",
+        "cards_other": "{{value}} cards",
+        "due_one": "{{value}} pendente hoje",
+        "due_other": "{{value}} pendentes hoje",
+        "cards_zero": "{{value}} cards",
+        "decks_zero": "{{value}} baralhos",
+        "due_zero": "{{value}} pendentes hoje"
+      },
+      "search": "Buscar baralhos",
+      "searchPlaceholder": "Buscar por nome ou descrição",
+      "clearSearch": "Limpar busca",
+      "sortLabel": "Ordenar baralhos",
+      "sort": {
+        "recent": "Ordenar: Estudados recentemente",
+        "due": "Ordenar: Mais pendentes",
+        "name": "Ordenar: Nome (A–Z)",
+        "mastery": "Ordenar: Menos dominados",
+        "size": "Ordenar: Mais cards"
+      },
+      "view": "Visualização",
+      "grid": "Grade",
+      "list": "Lista",
+      "filtersLabel": "Filtrar baralhos",
+      "filters": {
+        "all": "Todos",
+        "due": "Pendentes hoje",
+        "attention": "Precisa de atenção",
+        "mastered": "Dominados",
+        "notStarted": "Não iniciados"
+      },
+      "cards_one": "<strong>{{value}}</strong> card",
+      "cards_other": "<strong>{{value}}</strong> cards",
+      "due_one": "{{count}} pendente",
+      "due_other": "{{count}} pendentes",
+      "upToDate": "Em dia",
+      "empty": {
+        "title": "Nenhum baralho ainda",
+        "description": "Crie um baralho para organizar o que você está aprendendo e comece a adicionar cards.",
+        "action": "Criar seu primeiro baralho"
+      },
+      "mastery": "Domínio",
+      "masteryAria": "Domínio de {{deck}}",
+      "last": {
+        "never": "Ainda não estudado",
+        "today": "Estudado hoje",
+        "yesterday": "Ontem",
+        "days": "Há {{count}} dias",
+        "oneWeek": "Há 1 semana",
+        "weeks": "Há {{count}} semanas"
+      },
+      "actions": {
+        "study": "Estudar",
+        "practice": "Praticar",
+        "addCards": "Adicionar cards"
+      },
+      "menu": {
+        "label": "Opções de {{deck}}",
+        "studyNow": "Estudar agora",
+        "addCards": "Adicionar cards",
+        "edit": "Renomear e editar",
+        "delete": "Excluir baralho"
+      },
+      "table": {
+        "deck": "Baralho",
+        "cards": "Cards",
+        "due": "Pendentes",
+        "mastery": "Domínio",
+        "lastStudied": "Último estudo",
+        "actions": "Ações"
+      },
+      "noMatch": {
+        "title": "Nenhum baralho encontrado",
+        "withQuery": "Nada corresponde a “{{query}}” com o filtro atual.",
+        "withoutQuery": "Nenhum baralho se encaixa neste filtro agora.",
+        "reset": "Limpar busca e filtros"
+      },
+      "fab": "Criar novo baralho",
+      "loading": "Carregando baralhos",
+      "loadError": "Não foi possível carregar seus baralhos. Tente novamente mais tarde.",
+      "emptyBadge": "Vazio",
+      "cards_zero": "<strong>{{value}}</strong> cards"
+    },
+    "edit": {
+      "title": "Editar baralho",
+      "description": "Renomeie o baralho ou atualize os detalhes.",
+      "submit": "Salvar alterações",
+      "saved": "Alterações salvas"
+    },
+    "delete": {
+      "title": "Excluir “{{title}}”?",
+      "description_one": "Isso remove o baralho e seu {{count}} card, incluindo o histórico de revisões. Você terá alguns segundos para desfazer.",
+      "description_other": "Isso remove o baralho e seus {{count}} cards, incluindo o histórico de revisões. Você terá alguns segundos para desfazer.",
+      "cancel": "Cancelar",
+      "confirm": "Excluir baralho",
+      "deleted": "“{{title}}” excluído",
+      "undo": "Desfazer",
+      "restored": "Baralho restaurado"
+    },
+    "editor": {
+      "backToDecks": "Todos os baralhos",
+      "editDetails": "Editar detalhes",
+      "studyNow": "Estudar agora",
+      "studyShort": "Estudar este baralho",
+      "meta": {
+        "cards_one": "{{value}} card",
+        "cards_other": "{{value}} cards",
+        "due_one": "{{count}} pendente",
+        "due_other": "{{count}} pendentes",
+        "nothingDue": "nada pendente",
+        "mastery": "{{percent}}% dominado",
+        "cards_zero": "{{value}} cards"
+      },
+      "tabsLabel": "Adicionar cards",
+      "cardsTab": "Cards",
+      "importTab": "Importação em lote",
+      "list": {
+        "title": "Todos os cards",
+        "label": "Cards deste baralho",
+        "showing": "Mostrando {{count}} recentes · mais {{hidden}} no baralho",
+        "count_one": "{{count}} card",
+        "count_other": "{{count}} cards",
+        "empty": "Baralho vazio",
+        "new": "Novo",
+        "newRow": "Novo card · ainda não salvo",
+        "untitled": "Card sem título",
+        "emptyHint": "Nenhum card ainda. Escreva o primeiro ao lado ou use a importação em lote.",
+        "count_zero": "{{count}} cards"
+      },
+      "heading": "Card {{index}} de {{total}}",
+      "newHeading": "Novo card",
+      "subheading": "Edite qualquer lado — as alterações são salvas quando você avança.",
+      "newSubheading": "Escreva a frente e o verso do card.",
+      "previous": "Card anterior",
+      "next": "Próximo card",
+      "duplicate": "Duplicar card",
+      "delete": "Excluir card",
+      "front": "Frente",
+      "back": "Verso",
+      "frontLabel": "Pergunta ou comando",
+      "backLabel": "Resposta ou explicação",
+      "frontPlaceholder": "ex.: O que significa “la sobremesa”?",
+      "backPlaceholder": "ex.: O tempo de conversa à mesa depois da refeição",
+      "counter": "{{length}}/{{max}}",
+      "save": "Salvar alterações",
+      "add": "Adicionar card",
+      "addAnother": "Adicionar outro",
+      "clear": "Limpar",
+      "messages": {
+        "saved": "Alterações salvas",
+        "previousSaved": "Card anterior salvo",
+        "added": "Card {{count}} adicionado — escreva o próximo",
+        "duplicated": "Card duplicado — edite a cópia"
+      },
+      "preview": {
+        "title": "Prévia ao vivo",
+        "side": "Lado da prévia",
+        "flip": "Virar o card da prévia",
+        "hint": "Clique para virar",
+        "note": "É exatamente assim que o card aparece no estudo.",
+        "frontEmpty": "Sua pergunta aparece aqui",
+        "backEmpty": "A resposta aparece aqui"
+      },
+      "deleteCard": {
+        "title": "Excluir este card?",
+        "description": "“{{front}}” e o histórico de revisões serão removidos deste baralho.",
+        "cancel": "Cancelar",
+        "confirm": "Excluir card"
+      },
+      "cardDeleted": "Card excluído",
+      "notFound": {
+        "title": "Baralho não encontrado",
+        "description": "Esse baralho não existe ou foi excluído.",
+        "back": "Voltar aos baralhos"
+      },
+      "loading": "Carregando baralho",
+      "loadError": "Não foi possível carregar este baralho. Tente novamente mais tarde."
+    },
+    "import": {
+      "step1": {
+        "title": "Adicione seu conteúdo",
+        "description": "Cole texto ou envie um arquivo CSV, TSV ou TXT — um card por linha."
+      },
+      "sourceLabel": "Origem da importação",
+      "paste": "Colar texto",
+      "file": "Enviar arquivo",
+      "textLabel": "Cards em texto",
+      "insertExample": "Inserir exemplo",
+      "textPlaceholder": "la ventana;a janela\nmadrugar;acordar cedo",
+      "formatHint": "Formato: <front>Frente</front>;<back>Verso</back> — tudo antes do separador vira a frente, tudo depois vira o verso.",
+      "drop": {
+        "title": "Solte um arquivo aqui ou clique para escolher",
+        "hint": "CSV, TSV ou TXT · UTF-8 · até 5 MB",
+        "input": "Escolha um arquivo CSV, TSV ou TXT para importar"
+      },
+      "noFile": "Sem arquivo à mão?",
+      "sampleCsv": "Experimente um CSV de exemplo",
+      "sampleTsv": "Experimente um TSV de exemplo",
+      "sampleCsvName": "exemplo.csv",
+      "sampleTsvName": "exemplo.tsv",
+      "fileMeta_one": "{{size}} · {{count}} linha",
+      "fileMeta_other": "{{size}} · {{count}} linhas",
+      "removeFile": "Remover arquivo",
+      "fileErrors": {
+        "fileTooLarge": "O arquivo passa de 5 MB. Divida em arquivos menores.",
+        "fileType": "Use um arquivo .csv, .tsv ou .txt."
+      },
+      "step2": {
+        "title": "Mapeie as colunas para os lados do card",
+        "description": "Escolha qual coluna vira a frente e qual vira o verso."
+      },
+      "separator": "Separador",
+      "separators": {
+        "auto": "Detectar automaticamente ({{name}})",
+        "semicolon": "Ponto e vírgula ( ; )",
+        "comma": "Vírgula ( , ) — CSV",
+        "tab": "Tab — TSV"
+      },
+      "separatorNames": {
+        "semicolon": "ponto e vírgula",
+        "comma": "vírgula",
+        "tab": "tab"
+      },
+      "header": "A primeira linha tem os nomes das colunas",
+      "frontSide": "Frente · pergunta",
+      "backSide": "Verso · resposta",
+      "frontColumn": "Coluna da frente",
+      "backColumn": "Coluna do verso",
+      "column": "Coluna {{index}}",
+      "namedColumn": "{{name}} (coluna {{index}})",
+      "sample": "ex.: “{{value}}”",
+      "swap": "Inverter frente e verso",
+      "sameColumn": "A frente e o verso estão na mesma coluna. Escolha outra coluna para um dos lados.",
+      "step3": {
+        "title": "Prévia",
+        "rows_one": "{{count}} linha encontrada",
+        "rows_other": "{{count}} linhas encontradas",
+        "ready_one": "{{count}} pronta",
+        "ready_other": "{{count}} prontas",
+        "fixing_one": "{{count}} precisa de correção",
+        "fixing_other": "{{count}} precisam de correção",
+        "rows_zero": "{{count}} linhas encontradas",
+        "ready_zero": "{{count}} prontas",
+        "fixing_zero": "{{count}} precisam de correção"
+      },
+      "rowsFilter": "Linhas exibidas",
+      "allRows": "Todas as linhas",
+      "issues": "Problemas ({{count}})",
+      "table": {
+        "label": "Prévia da importação",
+        "line": "Linha",
+        "front": "Frente · pergunta",
+        "back": "Verso · resposta",
+        "status": "Status",
+        "lineNumber": "#{{line}}"
+      },
+      "status": {
+        "ok": "Pronta",
+        "noSeparator": "Sem separador",
+        "frontEmpty": "Frente vazia",
+        "backEmpty": "Verso vazio",
+        "extraColumns": "Coluna extra ignorada"
+      },
+      "noIssues": "Nenhuma linha com problema — tudo pronto para importar.",
+      "moreRows_one": "+ {{count}} linha a mais",
+      "moreRows_other": "+ {{count}} linhas a mais",
+      "summary": {
+        "label": "Resumo da importação",
+        "into": "Pronto para importar em",
+        "cards_one": "card",
+        "cards_other": "cards",
+        "valid": "Linhas válidas",
+        "warnings": "Importadas com avisos",
+        "errors": "Malformadas — serão ignoradas",
+        "import_one": "Importar {{count}} card",
+        "import_other": "Importar {{count}} cards",
+        "nothing": "Nada para importar ainda",
+        "cancel": "Cancelar",
+        "cards_zero": "cards"
+      },
+      "guide": {
+        "title": "Guia de formatos",
+        "text": "Texto simples",
+        "textDescription": "Um card por linha. <front>Frente</front> primeiro, depois ponto e vírgula, depois o <back>verso</back>.",
+        "csv": "CSV",
+        "csvDescription": "Separado por vírgulas. Coloque entre aspas os valores que tiverem vírgula.",
+        "tsv": "TSV",
+        "tsvDescription": "Separado por tab — é o que você obtém ao copiar duas colunas de uma planilha.",
+        "tips": "Bom saber",
+        "tipsDescription": "Linhas vazias e linhas que começam com # são ignoradas. Colunas extras são ignoradas, a menos que você as mapeie."
+      },
+      "discard": {
+        "title": "Descartar esta importação?",
+        "description_one": "A {{count}} linha adicionada não será importada. Nada muda no seu baralho.",
+        "description_other": "As {{count}} linhas adicionadas não serão importadas. Nada muda no seu baralho.",
+        "keep": "Continuar editando",
+        "confirm": "Descartar importação"
+      },
+      "imported_one": "{{count}} card importado",
+      "imported_other": "{{count}} cards importados",
+      "skipped_one": "{{count}} ignorado",
+      "skipped_other": "{{count}} ignorados"
+    }
+  },
+  "study": {
+    "title": "Estudar",
+    "exit": "Sair da sessão",
+    "pause": "Pausar sessão",
+    "resume": "Retomar sessão",
+    "progress": "Progresso da sessão",
+    "counter": "Card {{index}} de {{total}} · {{time}}",
+    "practiceBadge": "Treino — não altera a agenda",
+    "remaining_zero": "{{count}} restantes",
+    "remaining_one": "{{count}} restante",
+    "remaining_other": "{{count}} restantes",
+    "ratings": {
+      "again": "De novo",
+      "hard": "Difícil",
+      "good": "Bom",
+      "easy": "Fácil"
+    },
+    "question": "Pergunta",
+    "answer": "Resposta",
+    "revealHint": "Toque no card ou aperte <kbd>Espaço</kbd> para ver a resposta",
+    "revealHintTouch": "Toque no card para ver a resposta",
+    "rateHint": "Quanto você lembrou?",
+    "revealCard": "Mostrar a resposta",
+    "answerShown": "Resposta exibida",
+    "showAnswer": "Mostrar resposta",
+    "rateGroup": "Avalie quanto você lembrou",
+    "rateAria": "{{rating}}, próxima revisão em {{interval}} (tecla {{key}})",
+    "rateAriaPractice": "{{rating}} (tecla {{key}})",
+    "hints": {
+      "space": "Espaço",
+      "esc": "Esc",
+      "reveal": "mostrar",
+      "rate": "avaliar",
+      "pause": "pausar",
+      "exit": "sair"
+    },
+    "paused": {
+      "title": "Sessão pausada",
+      "description": "O cronômetro parou em {{time}}. Seu lugar está salvo.",
+      "resume": "Retomar"
+    },
+    "exitDialog": {
+      "title": "Encerrar a sessão antes?",
+      "description": "Você revisou {{reviewed}} de {{total}} cards. As avaliações até aqui estão salvas — os {{left}} restantes continuam pendentes para mais tarde.",
+      "end": "Encerrar sessão",
+      "keep": "Continuar estudando"
+    },
+    "sessionSaved_zero": "Sessão salva · {{count}} cards revisados",
+    "sessionSaved_one": "Sessão salva · {{count}} card revisado",
+    "sessionSaved_other": "Sessão salva · {{count}} cards revisados",
+    "complete": {
+      "title": "Sessão concluída",
+      "strong": "Você terminou {{deck}}. Boa memória — esses cards vão mais longe.",
+      "weak": "Você terminou {{deck}}. Os cards que você errou voltam antes, para fixar.",
+      "practice": "Você praticou {{deck}}. O treino não altera a agenda dos cards.",
+      "reviewed": "Cards revisados",
+      "accuracy": "Acerto",
+      "time": "Tempo gasto",
+      "ratedTitle": "Como você avaliou",
+      "perCard": "{{time}} por card",
+      "ratedAria": "Avaliações: {{again}} de novo, {{hard}} difícil, {{good}} bom, {{easy}} fácil.",
+      "streak": "<strong>{{count}} dias seguidos.</strong> {{next}}",
+      "stillDue_one": "Ainda há {{count}} card pendente hoje nos seus baralhos.",
+      "stillDue_other": "Ainda há {{count}} cards pendentes hoje nos seus baralhos.",
+      "cleared": "Você zerou tudo o que vencia hoje.",
+      "backToDashboard": "Voltar ao dashboard",
+      "continue": "Continuar estudando"
+    },
+    "caughtUp": {
+      "title": "Tudo em dia!",
+      "description": "Você revisou tudo o que vencia em {{deck}}. Novas revisões aparecem nos próximos dias.",
+      "practice": "Praticar este baralho",
+      "noDecks": "Nenhum baralho tem cards pendentes agora. Volte mais tarde ou adicione novos cards.",
+      "backToDashboard": "Voltar ao dashboard"
+    },
+    "emptyDeck": {
+      "title": "Este baralho ainda não tem cards",
+      "description": "Adicione alguns cards para começar a estudar.",
+      "action": "Adicionar cards"
+    },
+    "notFound": {
+      "title": "Baralho não encontrado",
+      "description": "Esse baralho não existe ou foi excluído.",
+      "back": "Voltar aos baralhos"
+    },
+    "loadError": "Não foi possível carregar a sessão. Tente novamente mais tarde."
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Seu perfil e como o Memora agenda seus estudos.",
+    "profile": {
+      "title": "Perfil",
+      "name": "Nome",
+      "email": "E-mail",
+      "emailHint": "A troca de e-mail estará disponível em breve.",
+      "save": "Salvar perfil",
+      "saved": "Perfil salvo"
+    },
+    "appearance": {
+      "title": "Aparência",
+      "language": "Idioma",
+      "languageHint": "Idioma da interface",
+      "theme": "Tema",
+      "themeHint": "Claro, escuro ou igual ao sistema"
+    },
+    "study": {
+      "title": "Preferências de estudo",
+      "newCards": "Novos cards por dia",
+      "newCardsHint": "Apresentados junto com as suas revisões",
+      "dailyGoal": "Meta diária de revisões",
+      "dailyGoalHint": "Exibida no seu dashboard",
+      "showIntervals": "Mostrar os próximos intervalos nos botões de avaliação",
+      "showIntervalsHint": "ex.: “Bom · 4 dias”",
+      "flipAnimation": "Animação de virar o card",
+      "flipAnimationHint": "Desligue para mostrar a resposta na hora"
+    },
+    "account": {
+      "title": "Conta",
+      "signOut": "Sair",
+      "signOutHint": "Volte para a tela de login",
+      "confirmTitle": "Sair do Memora?",
+      "confirmDescription": "Você precisará entrar de novo para continuar estudando.",
+      "cancel": "Cancelar"
+    }
+  },
+  "routeError": {
+    "title": "Algo deu errado",
+    "description": "Encontramos um erro inesperado e já fomos avisados. Recarregue a página para tentar de novo.",
+    "reload": "Recarregar a página",
+    "back": "Voltar ao início"
+  }
+}

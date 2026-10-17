@@ -1,0 +1,724 @@
+{
+  "app": {
+    "name": "Memora"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language",
+    "pt-BR": "Português (Brasil)",
+    "en-US": "English (US)"
+  },
+  "signIn": {
+    "title": "Welcome back",
+    "description": "Log in to pick up today’s reviews.",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Your password",
+    "forgotPassword": "Forgot password?",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "noAccount": "New to Memora?",
+    "createAccount": "Create an account",
+    "errorTitle": "We couldn’t log you in.",
+    "invalidCredentials": "That email and password don’t match. Check for typos or reset your password.",
+    "unconfirmed": {
+      "title": "Confirm your email.",
+      "description": "Your account isn’t active yet. Click the link we sent to <email>{{email}}</email>.",
+      "resend": "Resend confirmation email",
+      "resending": "Resending…",
+      "resent": "We sent a new link to {{email}}."
+    }
+  },
+  "validation": {
+    "email": "Enter a valid email",
+    "passwordMin": "Password must be at least {{min}} characters",
+    "fullNameMin": "Enter your full name",
+    "emailRequired": "Enter your email address",
+    "passwordRequired": "Create a password",
+    "passwordNumber": "Add at least one number",
+    "confirmPasswordRequired": "Confirm your password",
+    "passwordsMismatch": "Passwords don’t match",
+    "termsRequired": "Please accept the terms to continue",
+    "passwordLoginRequired": "Enter your password",
+    "deckTitleRequired": "Give your deck a name",
+    "maxLength": "Use up to {{max}} characters",
+    "cardFrontRequired": "The front needs a question or prompt",
+    "cardBackRequired": "The back needs an answer",
+    "numberRange": "Use a number from {{min}} to {{max}}"
+  },
+  "errors": {
+    "invalidCredentials": "Invalid email or password",
+    "emailNotConfirmed": "Confirm your email before signing in",
+    "rateLimited": "Too many attempts. Try again shortly",
+    "network": "Unable to reach the server. Check your connection",
+    "unexpected": "Something went wrong. Please try again",
+    "emailAlreadyRegistered": "An account with this email already exists",
+    "weakPassword": "That password is too weak. Try another one",
+    "backendUnavailable": "This part of the app isn’t connected to the server yet."
+  },
+  "configError": {
+    "title": "Incomplete configuration",
+    "description": "Could not connect to the backend. Fill in the Supabase variables in the .env.local file and restart the server (bun dev)."
+  },
+  "authShowcase": {
+    "headline": "Remember what you learn — for good.",
+    "description": "Memora brings each card back right before you’re likely to forget it, so a few focused minutes a day outlast hours of cramming.",
+    "benefits": {
+      "timed": {
+        "title": "Reviews timed to your memory",
+        "description": "Rate each card and the next review adapts — minutes, days or weeks out."
+      },
+      "decks": {
+        "title": "Decks in seconds",
+        "description": "Type cards one by one, or import a CSV, TSV or pasted list."
+      },
+      "progress": {
+        "title": "Progress you can see",
+        "description": "Streaks, retention and the decks that need you today."
+      }
+    },
+    "card": {
+      "front": "Front",
+      "example": "la sobremesa",
+      "again": "Again · <1m",
+      "hard": "Hard · 2d",
+      "good": "Good · 4d",
+      "easy": "Easy · 9d"
+    }
+  },
+  "signUp": {
+    "title": "Create your account",
+    "description": "Spaced repetition does the scheduling. You just show up for a few minutes a day.",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Maya Costa",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "passwordHint": "8+ characters, include a number",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "passwordsMatch": "Passwords match",
+    "terms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "submit": "Create account",
+    "submitting": "Creating your account…",
+    "haveAccount": "Already have an account?",
+    "login": "Log in",
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We sent a confirmation link to <email>{{email}}</email>. Click it to activate your account.",
+      "hint": "Didn’t get it? Check your spam folder or try another email.",
+      "useAnotherEmail": "Use another email"
+    }
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password",
+    "strength": "Strength:",
+    "levels": {
+      "none": "—",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    }
+  },
+  "welcome": {
+    "title": "Email confirmed!",
+    "description": "Your Memora account is ready. Your study dashboard will show up here soon."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address you opened doesn’t exist or is still under construction.",
+    "back": "Back to start"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "loading": "Loading your dashboard",
+    "loadError": "We couldn’t load your dashboard. Please try again later.",
+    "hero": {
+      "kicker": "Today’s reviews",
+      "title_one": "{{count}} card due",
+      "title_other": "{{count}} cards due",
+      "description": "About {{minutes}} minutes across {{decks}} decks. Review today to keep your {{streak}}-day streak going.",
+      "goal": "Daily goal",
+      "goalProgress": "<strong>{{reviewed}}</strong> / {{goal}} reviews",
+      "goalAria": "Daily goal progress",
+      "start": "Start today’s reviews",
+      "startsWith": "Starts with {{deck}} · {{count}} due"
+    },
+    "stats": {
+      "totalCards": "Total flashcards",
+      "totalCardsNote": "Across {{count}} decks",
+      "due": "Due for review",
+      "dueNote": "≈ {{minutes}} min to clear",
+      "reviewed": "Reviewed today",
+      "reviewedNote": "{{percent}}% of daily goal",
+      "streak": "Study streak",
+      "streakValue_one": "{{count}} day",
+      "streakValue_other": "{{count}} days",
+      "streakNote": "Longest: {{count}} days",
+      "studyTime": "Total study time",
+      "studyTimeNote": "{{duration}} this week"
+    },
+    "duration": "{{hours}}h {{minutes}}m",
+    "weekly": {
+      "title": "Weekly activity",
+      "subtitle": "Cards reviewed per day · last 7 days",
+      "total": "{{count}} cards",
+      "change": "↑ {{percent}}%",
+      "changeSuffix": "vs. previous week",
+      "today": "Today",
+      "aria": "Bar chart of cards reviewed per day: {{days}}.",
+      "tooltip": "{{count}} cards",
+      "tooltipMinutes": "{{minutes}} min"
+    },
+    "consistency": {
+      "title": "Study consistency",
+      "subtitle": "Last {{weeks}} weeks",
+      "badge": "{{percent}}% of days",
+      "studied": "Studied {{studied}} of {{total}} days",
+      "less": "Less",
+      "more": "More",
+      "aria": "Heatmap of study days: {{studied}} of {{total}} days.",
+      "dayCards_one": "{{date}} — {{count}} card",
+      "dayCards_other": "{{date}} — {{count}} cards",
+      "dayEmpty": "{{date}} — no reviews"
+    },
+    "mastered": {
+      "title": "Cards mastered",
+      "subtitle": "Interval of 21+ days · {{weeks}} weeks",
+      "gain": "+{{count}}",
+      "since": "since {{date}}",
+      "aria": "Line chart of mastered cards, rising from {{from}} to {{to}} over {{weeks}} weeks.",
+      "tooltip": "{{count}} mastered"
+    },
+    "sessions": {
+      "title": "Recent sessions",
+      "subtitle": "Your last {{count}} study sessions",
+      "deck": "Deck",
+      "when": "When",
+      "cards": "Cards",
+      "accuracy": "Accuracy",
+      "time": "Time",
+      "today": "Today, {{time}}",
+      "yesterday": "Yesterday, {{time}}",
+      "older": "{{weekday}}, {{time}}",
+      "minutes": "{{count}}m"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "subtitle": "Overdue or slipping decks",
+      "overdue": "{{count}} overdue",
+      "notStudiedDays": "not studied in {{count}} days",
+      "notStudiedWeeks": "not studied in {{count}} weeks",
+      "lastStudied": "last studied {{count}} days ago",
+      "lowMastery": "{{percent}}% mastered",
+      "review": "Review",
+      "reviewAria": "Review {{deck}}",
+      "insight": "Start with {{deck}}: clearing it first does the most for your retention this week.",
+      "empty": "Every deck is on schedule. Nice work."
+    },
+    "progress": {
+      "title": "Deck progress",
+      "subtitle": "Share of cards mastered",
+      "all": "All decks",
+      "aria": "{{deck}} mastery"
+    }
+  },
+  "session": {
+    "loading": "Loading…"
+  },
+  "shell": {
+    "mainNavigation": "Main navigation",
+    "bottomNavigation": "Bottom navigation",
+    "home": "Memora home",
+    "nav": {
+      "dashboard": "Dashboard",
+      "decks": "Decks",
+      "study": "Study",
+      "settings": "Settings"
+    },
+    "bottomNav": {
+      "home": "Home",
+      "decks": "Decks",
+      "study": "Study",
+      "account": "Account"
+    },
+    "recentDecks": "Recent decks",
+    "streakDays_one": "{{count}}-day streak",
+    "streakDays_other": "{{count}}-day streak",
+    "reviewsToday": "{{reviewed}} of {{goal}} reviews today",
+    "titles": {
+      "dashboard": "Today",
+      "decks": "Decks",
+      "settings": "Settings"
+    },
+    "back": "Back"
+  },
+  "decks": {
+    "create": {
+      "title": "Create a new deck",
+      "description": "You’ll add cards right after.",
+      "name": "Deck name",
+      "namePlaceholder": "e.g. Portuguese — Travel Phrases",
+      "descriptionLabel": "Description",
+      "optional": "Optional",
+      "descriptionPlaceholder": "What’s in this deck, and what is it for?",
+      "cancel": "Cancel",
+      "submit": "Create & add cards",
+      "submitting": "Creating…",
+      "close": "Close",
+      "created": "Deck “{{title}}” created",
+      "trigger": "New deck"
+    },
+    "page": {
+      "title": "Decks",
+      "summary": {
+        "decks_one": "{{value}} deck",
+        "decks_other": "{{value}} decks",
+        "cards_one": "{{value}} card",
+        "cards_other": "{{value}} cards",
+        "due_one": "{{value}} due today",
+        "due_other": "{{value}} due today",
+        "cards_zero": "{{value}} cards",
+        "decks_zero": "{{value}} decks",
+        "due_zero": "{{value}} due today"
+      },
+      "search": "Search decks",
+      "searchPlaceholder": "Search by name or description",
+      "clearSearch": "Clear search",
+      "sortLabel": "Sort decks",
+      "sort": {
+        "recent": "Sort: Recently studied",
+        "due": "Sort: Most due",
+        "name": "Sort: Name (A–Z)",
+        "mastery": "Sort: Least mastered",
+        "size": "Sort: Most cards"
+      },
+      "view": "View",
+      "grid": "Grid",
+      "list": "List",
+      "filtersLabel": "Filter decks",
+      "filters": {
+        "all": "All decks",
+        "due": "Due today",
+        "attention": "Needs attention",
+        "mastered": "Mastered",
+        "notStarted": "Not started"
+      },
+      "cards_one": "<strong>{{value}}</strong> card",
+      "cards_other": "<strong>{{value}}</strong> cards",
+      "due_one": "{{count}} due",
+      "due_other": "{{count}} due",
+      "upToDate": "Up to date",
+      "empty": {
+        "title": "No decks yet",
+        "description": "Create a deck to organize what you’re learning and start adding cards.",
+        "action": "Create your first deck"
+      },
+      "mastery": "Mastery",
+      "masteryAria": "{{deck}} mastery",
+      "last": {
+        "never": "Not studied yet",
+        "today": "Studied today",
+        "yesterday": "Yesterday",
+        "days": "{{count}} days ago",
+        "oneWeek": "1 week ago",
+        "weeks": "{{count}} weeks ago"
+      },
+      "actions": {
+        "study": "Study",
+        "practice": "Practice",
+        "addCards": "Add cards"
+      },
+      "menu": {
+        "label": "Options for {{deck}}",
+        "studyNow": "Study now",
+        "addCards": "Add cards",
+        "edit": "Rename & edit details",
+        "delete": "Delete deck"
+      },
+      "table": {
+        "deck": "Deck",
+        "cards": "Cards",
+        "due": "Due",
+        "mastery": "Mastery",
+        "lastStudied": "Last studied",
+        "actions": "Actions"
+      },
+      "noMatch": {
+        "title": "No decks match",
+        "withQuery": "Nothing matches “{{query}}” with the current filter.",
+        "withoutQuery": "No decks fit this filter right now.",
+        "reset": "Clear search and filters"
+      },
+      "fab": "Create a new deck",
+      "loading": "Loading decks",
+      "loadError": "We couldn’t load your decks. Please try again later.",
+      "emptyBadge": "Empty",
+      "cards_zero": "<strong>{{value}}</strong> cards"
+    },
+    "edit": {
+      "title": "Edit deck",
+      "description": "Rename the deck or update its details.",
+      "submit": "Save changes",
+      "saved": "Deck details saved"
+    },
+    "delete": {
+      "title": "Delete “{{title}}”?",
+      "description_one": "This removes the deck and its {{count}} card, including its review history. You’ll have a few seconds to undo.",
+      "description_other": "This removes the deck and its {{count}} cards, including their review history. You’ll have a few seconds to undo.",
+      "cancel": "Cancel",
+      "confirm": "Delete deck",
+      "deleted": "“{{title}}” deleted",
+      "undo": "Undo",
+      "restored": "Deck restored"
+    },
+    "editor": {
+      "backToDecks": "All decks",
+      "editDetails": "Edit details",
+      "studyNow": "Study now",
+      "studyShort": "Study this deck",
+      "meta": {
+        "cards_one": "{{value}} card",
+        "cards_other": "{{value}} cards",
+        "due_one": "{{count}} due",
+        "due_other": "{{count}} due",
+        "nothingDue": "nothing due",
+        "mastery": "{{percent}}% mastered",
+        "cards_zero": "{{value}} cards"
+      },
+      "tabsLabel": "Add cards",
+      "cardsTab": "Cards",
+      "importTab": "Bulk import",
+      "list": {
+        "title": "All cards",
+        "label": "Cards in this deck",
+        "showing": "Showing {{count}} recent · {{hidden}} more in deck",
+        "count_one": "{{count}} card",
+        "count_other": "{{count}} cards",
+        "empty": "Empty deck",
+        "new": "New",
+        "newRow": "New card · not saved yet",
+        "untitled": "Untitled card",
+        "emptyHint": "No cards yet. Write your first one, or switch to Bulk import.",
+        "count_zero": "{{count}} cards"
+      },
+      "heading": "Card {{index}} of {{total}}",
+      "newHeading": "New card",
+      "subheading": "Edit either side — changes save when you move on.",
+      "newSubheading": "Write the front and the back of the card.",
+      "previous": "Previous card",
+      "next": "Next card",
+      "duplicate": "Duplicate card",
+      "delete": "Delete card",
+      "front": "Front",
+      "back": "Back",
+      "frontLabel": "Question or prompt",
+      "backLabel": "Answer or explanation",
+      "frontPlaceholder": "e.g. What does “la sobremesa” mean?",
+      "backPlaceholder": "e.g. Time spent chatting at the table after a meal",
+      "counter": "{{length}}/{{max}}",
+      "save": "Save changes",
+      "add": "Add card",
+      "addAnother": "Add another",
+      "clear": "Clear",
+      "messages": {
+        "saved": "Changes saved",
+        "previousSaved": "Previous card saved",
+        "added": "Card {{count}} added — write the next one",
+        "duplicated": "Card duplicated — edit the copy"
+      },
+      "preview": {
+        "title": "Live preview",
+        "side": "Preview side",
+        "flip": "Flip preview card",
+        "hint": "Click to flip",
+        "note": "This is exactly how the card appears during study.",
+        "frontEmpty": "Your question appears here",
+        "backEmpty": "The answer appears here"
+      },
+      "deleteCard": {
+        "title": "Delete this card?",
+        "description": "“{{front}}” and its review history will be removed from this deck.",
+        "cancel": "Cancel",
+        "confirm": "Delete card"
+      },
+      "cardDeleted": "Card deleted",
+      "notFound": {
+        "title": "Deck not found",
+        "description": "This deck doesn’t exist or was deleted.",
+        "back": "Back to decks"
+      },
+      "loading": "Loading deck",
+      "loadError": "We couldn’t load this deck. Please try again later."
+    },
+    "import": {
+      "step1": {
+        "title": "Add your content",
+        "description": "Paste text or upload a CSV, TSV or TXT file — one card per line."
+      },
+      "sourceLabel": "Import source",
+      "paste": "Paste text",
+      "file": "Upload file",
+      "textLabel": "Cards as text",
+      "insertExample": "Insert example",
+      "textPlaceholder": "la ventana;the window\nmadrugar;to get up early",
+      "formatHint": "Format: <front>Front</front>;<back>Back</back> — everything before the separator becomes the front, everything after becomes the back.",
+      "drop": {
+        "title": "Drop a file here, or click to browse",
+        "hint": "CSV, TSV or TXT · UTF-8 · up to 5 MB",
+        "input": "Choose a CSV, TSV or TXT file to import"
+      },
+      "noFile": "No file handy?",
+      "sampleCsv": "Try a sample CSV",
+      "sampleTsv": "Try a sample TSV",
+      "sampleCsvName": "sample.csv",
+      "sampleTsvName": "sample.tsv",
+      "fileMeta_one": "{{size}} · {{count}} line",
+      "fileMeta_other": "{{size}} · {{count}} lines",
+      "removeFile": "Remove file",
+      "fileErrors": {
+        "fileTooLarge": "The file is larger than 5 MB. Split it into smaller files.",
+        "fileType": "Use a .csv, .tsv or .txt file."
+      },
+      "step2": {
+        "title": "Map columns to card sides",
+        "description": "Choose which column becomes the front and which becomes the back."
+      },
+      "separator": "Separator",
+      "separators": {
+        "auto": "Auto-detect ({{name}})",
+        "semicolon": "Semicolon ( ; )",
+        "comma": "Comma ( , ) — CSV",
+        "tab": "Tab — TSV"
+      },
+      "separatorNames": {
+        "semicolon": "semicolon",
+        "comma": "comma",
+        "tab": "tab"
+      },
+      "header": "First row contains column names",
+      "frontSide": "Front · question",
+      "backSide": "Back · answer",
+      "frontColumn": "Column for the front",
+      "backColumn": "Column for the back",
+      "column": "Column {{index}}",
+      "namedColumn": "{{name}} (column {{index}})",
+      "sample": "e.g. “{{value}}”",
+      "swap": "Swap front and back",
+      "sameColumn": "Front and back are mapped to the same column. Pick a different column for one side.",
+      "step3": {
+        "title": "Preview",
+        "rows_one": "{{count}} row found",
+        "rows_other": "{{count}} rows found",
+        "ready_one": "{{count}} ready",
+        "ready_other": "{{count}} ready",
+        "fixing_one": "{{count}} needs fixing",
+        "fixing_other": "{{count}} need fixing",
+        "rows_zero": "{{count}} rows found",
+        "ready_zero": "{{count}} ready",
+        "fixing_zero": "{{count}} need fixing"
+      },
+      "rowsFilter": "Rows to show",
+      "allRows": "All rows",
+      "issues": "Issues ({{count}})",
+      "table": {
+        "label": "Import preview",
+        "line": "Line",
+        "front": "Front · question",
+        "back": "Back · answer",
+        "status": "Status",
+        "lineNumber": "#{{line}}"
+      },
+      "status": {
+        "ok": "Ready",
+        "noSeparator": "No separator found",
+        "frontEmpty": "Front is empty",
+        "backEmpty": "Back is empty",
+        "extraColumns": "Extra column ignored"
+      },
+      "noIssues": "No rows with issues — everything is ready to import.",
+      "moreRows_one": "+ {{count}} more row",
+      "moreRows_other": "+ {{count}} more rows",
+      "summary": {
+        "label": "Import summary",
+        "into": "Ready to import into",
+        "cards_one": "card",
+        "cards_other": "cards",
+        "valid": "Valid rows",
+        "warnings": "Imported with warnings",
+        "errors": "Malformed — will be skipped",
+        "import_one": "Import {{count}} card",
+        "import_other": "Import {{count}} cards",
+        "nothing": "Nothing to import yet",
+        "cancel": "Cancel",
+        "cards_zero": "cards"
+      },
+      "guide": {
+        "title": "Format guide",
+        "text": "Plain text",
+        "textDescription": "One card per line. <front>Front</front> first, then a semicolon, then the <back>back</back>.",
+        "csv": "CSV",
+        "csvDescription": "Comma-separated. Wrap values containing commas in double quotes.",
+        "tsv": "TSV",
+        "tsvDescription": "Tab-separated — what you get when copying two columns from a spreadsheet.",
+        "tips": "Good to know",
+        "tipsDescription": "Blank lines and lines starting with # are ignored. Extra columns are skipped unless you map them."
+      },
+      "discard": {
+        "title": "Discard this import?",
+        "description_one": "The {{count}} row you added won’t be imported. Nothing in your deck changes.",
+        "description_other": "The {{count}} rows you added won’t be imported. Nothing in your deck changes.",
+        "keep": "Keep editing",
+        "confirm": "Discard import"
+      },
+      "imported_one": "{{count}} card imported",
+      "imported_other": "{{count}} cards imported",
+      "skipped_one": "{{count}} skipped",
+      "skipped_other": "{{count}} skipped"
+    }
+  },
+  "study": {
+    "title": "Study",
+    "exit": "Exit session",
+    "pause": "Pause session",
+    "resume": "Resume session",
+    "progress": "Session progress",
+    "counter": "Card {{index}} of {{total}} · {{time}}",
+    "practiceBadge": "Practice — doesn’t change the schedule",
+    "remaining_zero": "{{count}} left",
+    "remaining_one": "{{count}} left",
+    "remaining_other": "{{count}} left",
+    "ratings": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "question": "Question",
+    "answer": "Answer",
+    "revealHint": "Tap the card or press <kbd>Space</kbd> to reveal",
+    "revealHintTouch": "Tap the card to reveal the answer",
+    "rateHint": "How well did you remember it?",
+    "revealCard": "Reveal answer",
+    "answerShown": "Answer shown",
+    "showAnswer": "Show answer",
+    "rateGroup": "Rate how well you remembered",
+    "rateAria": "{{rating}}, next review in {{interval}} (key {{key}})",
+    "rateAriaPractice": "{{rating}} (key {{key}})",
+    "hints": {
+      "space": "Space",
+      "esc": "Esc",
+      "reveal": "reveal",
+      "rate": "rate",
+      "pause": "pause",
+      "exit": "exit"
+    },
+    "paused": {
+      "title": "Session paused",
+      "description": "The timer is stopped at {{time}}. Your place is saved.",
+      "resume": "Resume"
+    },
+    "exitDialog": {
+      "title": "End this session early?",
+      "description": "You’ve reviewed {{reviewed}} of {{total}} cards. Ratings so far are saved — the remaining {{left}} stay due for later.",
+      "end": "End session",
+      "keep": "Keep studying"
+    },
+    "sessionSaved_zero": "Session saved · {{count}} cards reviewed",
+    "sessionSaved_one": "Session saved · {{count}} card reviewed",
+    "sessionSaved_other": "Session saved · {{count}} cards reviewed",
+    "complete": {
+      "title": "Session complete",
+      "strong": "You finished {{deck}}. Strong recall — these cards move further out.",
+      "weak": "You finished {{deck}}. Cards you missed will come back sooner, so they stick.",
+      "practice": "You practiced {{deck}}. Practice doesn’t change the cards’ schedule.",
+      "reviewed": "Cards reviewed",
+      "accuracy": "Accuracy",
+      "time": "Time spent",
+      "ratedTitle": "How you rated",
+      "perCard": "{{time}} per card",
+      "ratedAria": "Ratings: {{again}} again, {{hard}} hard, {{good}} good, {{easy}} easy.",
+      "streak": "<strong>{{count}}-day streak.</strong> {{next}}",
+      "stillDue_one": "{{count}} card is still due today across your decks.",
+      "stillDue_other": "{{count}} cards are still due today across your decks.",
+      "cleared": "You’ve cleared everything due today.",
+      "backToDashboard": "Back to dashboard",
+      "continue": "Continue studying"
+    },
+    "caughtUp": {
+      "title": "All caught up!",
+      "description": "You’ve reviewed everything due in {{deck}}. New reviews show up over the next days.",
+      "practice": "Practice this deck",
+      "noDecks": "No deck has cards due right now. Come back later or add new cards.",
+      "backToDashboard": "Back to dashboard"
+    },
+    "emptyDeck": {
+      "title": "This deck has no cards yet",
+      "description": "Add a few cards to start studying.",
+      "action": "Add cards"
+    },
+    "notFound": {
+      "title": "Deck not found",
+      "description": "This deck doesn’t exist or was deleted.",
+      "back": "Back to decks"
+    },
+    "loadError": "We couldn’t load this session. Please try again later."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Your profile and how Memora schedules your study.",
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "emailHint": "Changing your email will be available soon.",
+      "save": "Save profile",
+      "saved": "Profile saved"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "language": "Language",
+      "languageHint": "Interface language",
+      "theme": "Theme",
+      "themeHint": "Light, dark or match your system"
+    },
+    "study": {
+      "title": "Study preferences",
+      "newCards": "New cards per day",
+      "newCardsHint": "Introduced alongside your reviews",
+      "dailyGoal": "Daily review goal",
+      "dailyGoalHint": "Shown on your dashboard",
+      "showIntervals": "Show next intervals on rating buttons",
+      "showIntervalsHint": "e.g. “Good · 4d”",
+      "flipAnimation": "Card flip animation",
+      "flipAnimationHint": "Turn off for instant reveals"
+    },
+    "account": {
+      "title": "Account",
+      "signOut": "Sign out",
+      "signOutHint": "Return to the log-in screen",
+      "confirmTitle": "Sign out of Memora?",
+      "confirmDescription": "You’ll need to log in again to keep studying.",
+      "cancel": "Cancel"
+    }
+  },
+  "routeError": {
+    "title": "Something went wrong",
+    "description": "We hit an unexpected error and have been notified. Reload the page to try again.",
+    "reload": "Reload the page",
+    "back": "Back to home"
+  }
+}

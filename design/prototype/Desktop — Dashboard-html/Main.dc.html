@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memora — Dashboard</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=Instrument+Sans:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3346D3}a:hover{color:#2536B0}
+</style>
+</helmet>
+<div class="app {{rootCls}}" style="font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; color: #16171A; background: #F4F4F1">
+
+<!-- ============ AUTH ============ -->
+<sc-if value="{{isAuth}}" hint-placeholder-val="{{false}}">
+<div class="auth">
+  <aside class="auth-aside">
+    <div class="brand on-dark">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="18" height="19" rx="4" fill="#7F8CE6"></rect><rect x="10" y="4" width="18" height="19" rx="4" fill="#3346D3"></rect><path class="logo-check" d="M15 13.5l3 3 5.5-6"></path></svg>
+      <span class="brand-name">Memora</span>
+    </div>
+    <div class="auth-pitch">
+      <h2 class="h-display auth-headline">Remember what you learn — for good.</h2>
+      <p>Memora brings each card back right before you’re likely to forget it, so a few focused minutes a day outlast hours of cramming.</p>
+      <ul class="benefits">
+        <li><span class="bi"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clock}}"></path></svg></span><span><strong>Reviews timed to your memory</strong>Rate each card and the next review adapts — minutes, days or weeks out.</span></li>
+        <li><span class="bi"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg></span><span><strong>Decks in seconds</strong>Type cards one by one, or import a CSV, TSV or pasted list.</span></li>
+        <li><span class="bi"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trend}}"></path></svg></span><span><strong>Progress you can see</strong>Streaks, retention and the decks that need you today.</span></li>
+      </ul>
+    </div>
+    <div class="auth-visual" aria-hidden="true">
+      <div class="mini b2"></div>
+      <div class="mini b1"></div>
+      <div class="mini front">
+        <span class="side-tag side-front" style="align-self: flex-start">Front</span>
+        <p>la sobremesa</p>
+        <div class="mini-rates">
+          <span style="background: #FCEBE9; color: #94190F">Again · &lt;1m</span>
+          <span style="background: #FDF1DF; color: #7A4303">Hard · 2d</span>
+          <span style="background: #E3F3EA; color: #0F5C37">Good · 4d</span>
+          <span style="background: #E6EDFC; color: #213FA0">Easy · 9d</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-wrap">
+      <div class="auth-mbrand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="18" height="19" rx="4" fill="#A9B3EE"></rect><rect x="10" y="4" width="18" height="19" rx="4" fill="#3346D3"></rect><path class="logo-check" d="M15 13.5l3 3 5.5-6"></path></svg>
+        <span class="brand-name">Memora</span>
+      </div>
+
+      <!-- Sign up -->
+      <sc-if value="{{isSignup}}" hint-placeholder-val="{{false}}">
+      <form class="auth-form fade-in" onSubmit="{{su.submit}}" noValidate="{{true}}">
+        <div>
+          <h1 class="h-display auth-title">Create your account</h1>
+          <p class="auth-sub">Spaced repetition does the scheduling. You just show up for a few minutes a day.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="su-name">Full name</label>
+          <input id="su-name" class="input {{su.nameCls}}" type="text" autoComplete="name" placeholder="Maya Costa" value="{{su.name}}" onChange="{{su.onName}}" aria-invalid="{{su.nameInvalid}}">
+          <sc-if value="{{su.nameErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{su.nameErr}}</p></sc-if>
+        </div>
+        <div class="field">
+          <label class="label" for="su-email">Email</label>
+          <input id="su-email" class="input {{su.emailCls}}" type="email" autoComplete="email" placeholder="you@example.com" value="{{su.email}}" onChange="{{su.onEmail}}" aria-invalid="{{su.emailInvalid}}">
+          <sc-if value="{{su.emailErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{su.emailErr}}</p></sc-if>
+        </div>
+        <div class="field">
+          <label class="label" for="su-pw">Password</label>
+          <span class="input-wrap">
+            <input id="su-pw" class="input {{su.pwCls}}" type="{{su.pwType}}" autoComplete="new-password" placeholder="At least 8 characters" value="{{su.pw}}" onChange="{{su.onPw}}" aria-invalid="{{su.pwInvalid}}" aria-describedby="su-pw-help">
+            <button type="button" class="icon-btn" onClick="{{su.togglePw}}" aria-label="{{su.pwToggleLabel}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{su.pwIcon}}"></path></svg></button>
+          </span>
+          <div class="strength" aria-hidden="true">
+            <sc-for list="{{su.segs}}" as="sg" hint-placeholder-count="4"><span class="{{sg.cls}}"></span></sc-for>
+          </div>
+          <div class="strength-row" id="su-pw-help"><span>Strength: <strong>{{su.strengthLabel}}</strong></span><span>8+ characters, include a number</span></div>
+          <sc-if value="{{su.pwErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{su.pwErr}}</p></sc-if>
+        </div>
+        <div class="field">
+          <label class="label" for="su-pw2">Confirm password</label>
+          <span class="input-wrap">
+            <input id="su-pw2" class="input {{su.pw2Cls}}" type="{{su.pw2Type}}" autoComplete="new-password" placeholder="Re-enter your password" value="{{su.pw2}}" onChange="{{su.onPw2}}" aria-invalid="{{su.pw2Invalid}}">
+            <button type="button" class="icon-btn" onClick="{{su.togglePw2}}" aria-label="{{su.pw2ToggleLabel}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{su.pw2Icon}}"></path></svg></button>
+          </span>
+          <sc-if value="{{su.pw2Match}}" hint-placeholder-val="{{false}}"><p class="err" style="color: #17784A"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>Passwords match</p></sc-if>
+          <sc-if value="{{su.pw2Err}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{su.pw2Err}}</p></sc-if>
+        </div>
+        <div class="field">
+          <label class="check" for="su-terms"><input id="su-terms" type="checkbox" checked="{{su.terms}}" onChange="{{su.onTerms}}"><span>I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.</span></label>
+          <sc-if value="{{su.termsErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{su.termsErr}}</p></sc-if>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" disabled="{{su.loading}}">
+          <sc-if value="{{su.loading}}" hint-placeholder-val="{{false}}"><span class="spinner"></span>Creating your account…</sc-if>
+          <sc-if value="{{su.idle}}" hint-placeholder-val="{{true}}">Create account</sc-if>
+        </button>
+        <p class="auth-foot">Already have an account? <button type="button" class="linkish" onClick="{{toLogin}}">Log in</button></p>
+      </form>
+      </sc-if>
+
+      <!-- Login -->
+      <sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}">
+      <form class="auth-form fade-in" onSubmit="{{li.submit}}" noValidate="{{true}}">
+        <div>
+          <h1 class="h-display auth-title">Welcome back</h1>
+          <p class="auth-sub">Log in to pick up today’s reviews.</p>
+        </div>
+        <sc-if value="{{li.isError}}" hint-placeholder-val="{{false}}">
+          <div class="alert alert-error" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg><span><strong>We couldn’t log you in.</strong> That email and password don’t match. Check for typos or reset your password.</span></div>
+        </sc-if>
+        <sc-if value="{{li.isSuccess}}" hint-placeholder-val="{{false}}">
+          <div class="alert alert-success" role="status"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.checkCircle}}"></path></svg><span><strong>You’re in.</strong> Loading your dashboard…</span></div>
+        </sc-if>
+        <div class="field">
+          <label class="label" for="li-email">Email</label>
+          <span class="input-wrap">
+            <svg class="ico ico-sm lead" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.mail}}"></path></svg>
+            <input id="li-email" class="input has-lead {{li.emailCls}}" type="email" autoComplete="email" placeholder="you@example.com" value="{{li.email}}" onChange="{{li.onEmail}}" aria-invalid="{{li.emailInvalid}}">
+          </span>
+          <sc-if value="{{li.emailErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{li.emailErr}}</p></sc-if>
+        </div>
+        <div class="field">
+          <div class="label-row"><label class="label" for="li-pw">Password</label><button type="button" class="linkish" style="font-size: 13.5px" onClick="{{toForgot}}">Forgot password?</button></div>
+          <span class="input-wrap">
+            <svg class="ico ico-sm lead" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.lock}}"></path></svg>
+            <input id="li-pw" class="input has-lead {{li.pwCls}}" type="{{li.pwType}}" autoComplete="current-password" placeholder="Your password" value="{{li.pw}}" onChange="{{li.onPw}}" aria-invalid="{{li.pwInvalid}}">
+            <button type="button" class="icon-btn" onClick="{{li.togglePw}}" aria-label="{{li.pwToggleLabel}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{li.pwIcon}}"></path></svg></button>
+          </span>
+          <sc-if value="{{li.pwErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{li.pwErr}}</p></sc-if>
+        </div>
+        <label class="check" for="li-remember"><input id="li-remember" type="checkbox" checked="{{li.remember}}" onChange="{{li.onRemember}}"><span>Remember me for 30 days</span></label>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" disabled="{{li.busy}}">
+          <sc-if value="{{li.isLoading}}" hint-placeholder-val="{{false}}"><span class="spinner"></span>Logging in…</sc-if>
+          <sc-if value="{{li.isSuccess}}" hint-placeholder-val="{{false}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>Logged in</sc-if>
+          <sc-if value="{{li.isIdle}}" hint-placeholder-val="{{true}}">Log in</sc-if>
+        </button>
+        <p class="demo-hint"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.info}}"></path></svg>Prototype: any valid email + 8-character password logs in. Shorter shows the error state.</p>
+        <p class="auth-foot">New to Memora? <button type="button" class="linkish" onClick="{{toSignup}}">Create an account</button></p>
+      </form>
+      </sc-if>
+
+      <!-- Forgot -->
+      <sc-if value="{{isForgot}}" hint-placeholder-val="{{false}}">
+      <form class="auth-form fade-in" onSubmit="{{fp.submit}}" noValidate="{{true}}">
+        <button type="button" class="btn btn-ghost btn-sm" style="align-self: flex-start; margin-left: -10px" onClick="{{toLogin}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.back}}"></path></svg>Back to log in</button>
+        <div>
+          <h1 class="h-display auth-title">Reset your password</h1>
+          <p class="auth-sub">Enter the email you signed up with and we’ll send you a reset link.</p>
+        </div>
+        <sc-if value="{{fp.sent}}" hint-placeholder-val="{{false}}">
+          <div class="alert alert-success" role="status"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.mail}}"></path></svg><span><strong>Check your inbox.</strong> If an account exists for {{fp.email}}, a reset link is on its way. It expires in 30 minutes.</span></div>
+        </sc-if>
+        <div class="field">
+          <label class="label" for="fp-email">Email</label>
+          <input id="fp-email" class="input {{fp.cls}}" type="email" autoComplete="email" placeholder="you@example.com" value="{{fp.email}}" onChange="{{fp.onEmail}}">
+          <sc-if value="{{fp.err}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>{{fp.err}}</p></sc-if>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" disabled="{{fp.loading}}">
+          <sc-if value="{{fp.loading}}" hint-placeholder-val="{{false}}"><span class="spinner"></span>Sending…</sc-if>
+          <sc-if value="{{fp.idle}}" hint-placeholder-val="{{true}}">{{fp.btnLabel}}</sc-if>
+        </button>
+      </form>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</sc-if>
+
+<!-- ============ APP SHELL ============ -->
+<sc-if value="{{isShell}}" hint-placeholder-val="{{true}}">
+<div class="shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <button class="brand" onClick="{{goDashboard}}" aria-label="Memora home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="18" height="19" rx="4" fill="#A9B3EE"></rect><rect x="10" y="4" width="18" height="19" rx="4" fill="#3346D3"></rect><path class="logo-check" d="M15 13.5l3 3 5.5-6"></path></svg>
+      <span class="brand-name">Memora</span>
+    </button>
+    <nav class="nav">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+        <button class="nav-item {{n.cls}}" onClick="{{n.go}}" aria-label="{{n.label}}" aria-current="{{n.current}}" title="{{n.label}}">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+          <span class="nav-label">{{n.label}}</span>
+          <sc-if value="{{n.count}}" hint-placeholder-val="{{false}}"><span class="nav-count">{{n.count}}</span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+    <sc-if value="{{hasDecks}}" hint-placeholder-val="{{true}}">
+      <div class="side-section">Recent decks</div>
+      <div class="side-decks">
+        <sc-for list="{{sideDecks}}" as="sd" hint-placeholder-count="4">
+          <button class="side-deck" onClick="{{sd.open}}"><span class="dot" style="background: {{sd.color}}"></span><span class="t">{{sd.title}}</span><sc-if value="{{sd.due}}" hint-placeholder-val="{{false}}"><span class="n">{{sd.due}}</span></sc-if></button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div class="side-foot">
+      <div class="streak-card" title="{{streakTitle}}">
+        <span class="streak-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flame}}"></path></svg></span>
+        <span class="streak-text"><strong>{{streakLabel}}</strong><span>{{dash.reviewed}} of {{dash.goal}} reviews today</span></span>
+      </div>
+      <button class="user-row" onClick="{{goSettings}}" aria-label="Account settings">
+        <span class="avatar">{{initials}}</span>
+        <span class="user-meta"><strong>{{user.name}}</strong><span>{{user.email}}</span></span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main" ref="{{setMainEl}}">
+    <header class="mhead">
+      <sc-if value="{{mh.back}}" hint-placeholder-val="{{false}}"><button class="icon-btn" onClick="{{goDecks}}" aria-label="Back to decks"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.back}}"></path></svg></button></sc-if>
+      <sc-if value="{{mh.logo}}" hint-placeholder-val="{{true}}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="18" height="19" rx="4" fill="#A9B3EE"></rect><rect x="10" y="4" width="18" height="19" rx="4" fill="#3346D3"></rect><path class="logo-check" d="M15 13.5l3 3 5.5-6"></path></svg></sc-if>
+      <span class="mhead-title">{{mh.title}}</span>
+      <sc-if value="{{mh.study}}" hint-placeholder-val="{{false}}"><button class="icon-btn" onClick="{{ed.study}}" aria-label="Study this deck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg></button></sc-if>
+      <button class="icon-btn" onClick="{{goSettings}}" aria-label="Account settings"><span class="avatar sm">{{initials}}</span></button>
+    </header>
+
+    <!-- ===== DASHBOARD ===== -->
+    <sc-if value="{{isDashboard}}" hint-placeholder-val="{{true}}">
+    <div class="page fade-in">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">{{todayLabel}}</p>
+          <h1 class="page-title h-display">{{greeting}}, {{firstName}}</h1>
+        </div>
+        <div class="head-actions desk-only">
+          <button class="btn btn-secondary" onClick="{{openImportNew}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import</button>
+          <button class="btn btn-secondary" onClick="{{openCreate}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New deck</button>
+        </div>
+      </div>
+
+      <sc-if value="{{dashLoading}}" hint-placeholder-val="{{false}}">
+        <div aria-busy="true" aria-label="Loading your dashboard" style="display: flex; flex-direction: column; gap: 16px">
+          <div class="skel" style="height: 190px; border-radius: 20px"></div>
+          <div class="stats"><div class="skel" style="height: 104px"></div><div class="skel" style="height: 104px"></div><div class="skel" style="height: 104px"></div><div class="skel" style="height: 104px"></div><div class="skel" style="height: 104px"></div></div>
+          <div class="dash-grid"><div class="skel" style="height: 300px"></div><div class="skel" style="height: 300px"></div></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{dashEmpty}}" hint-placeholder-val="{{false}}">
+        <section class="card onboard">
+          <div class="onboard-intro">
+            <span class="badge badge-accent" style="align-self: flex-start">Getting started</span>
+            <h2 class="h-display">Build your first deck</h2>
+            <p>Memora shows each card right before you’re likely to forget it. Add a handful of cards and your first review is ready immediately.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <h3>Create a deck</h3>
+              <p>Group cards by subject — a language, an exam, a course.</p>
+              <button class="btn btn-primary btn-sm" style="align-self: flex-start" onClick="{{openCreate}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Create deck</button>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <h3>Add cards</h3>
+              <p>Type them one at a time, or import a CSV, TSV or pasted list.</p>
+              <button class="btn btn-secondary btn-sm" style="align-self: flex-start" onClick="{{openImportNew}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import cards</button>
+            </div>
+            <div class="step dim">
+              <span class="step-num">3</span>
+              <h3>Study a little every day</h3>
+              <p>Rate each answer Again, Hard, Good or Easy. Memora schedules the rest.</p>
+            </div>
+          </div>
+        </section>
+        <div class="stats">
+          <sc-for list="{{dash.tiles}}" as="t" hint-placeholder-count="5">
+            <div class="card stat {{t.cls}}"><span class="stat-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</span><span class="stat-value">{{t.value}}</span><span class="stat-note">{{t.note}}</span></div>
+          </sc-for>
+        </div>
+        <section class="card card-pad">
+          <h2 class="card-title">Weekly activity</h2>
+          <p class="card-sub">Cards reviewed per day</p>
+          <div class="ghost-chart">Your activity chart appears after your first study session.</div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{dashReady}}" hint-placeholder-val="{{true}}">
+        <section class="hero" aria-label="Today’s reviews">
+          <div class="hero-main">
+            <p class="hero-kicker"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.calendar}}"></path></svg>Today’s reviews</p>
+            <h2 class="hero-title h-display">{{dash.heroTitle}}</h2>
+            <p class="hero-text">{{dash.heroText}}</p>
+            <div class="hero-goal">
+              <div class="goal-row"><span>Daily goal</span><span><strong>{{dash.reviewed}}</strong> / {{dash.goal}} reviews</span></div>
+              <div class="progress on-dark" role="progressbar" aria-label="Daily goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{dash.goalPct}}"><span style="width: {{dash.goalPct}}%"></span></div>
+            </div>
+          </div>
+          <div class="hero-cta">
+            <button class="btn btn-lg btn-on-dark" onClick="{{startToday}}" disabled="{{dash.noneDue}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>Start today’s reviews</button>
+            <span class="hero-hint">{{dash.heroHint}}</span>
+          </div>
+        </section>
+
+        <div class="stats">
+          <sc-for list="{{dash.tiles}}" as="t" hint-placeholder-count="5">
+            <div class="card stat {{t.cls}}"><span class="stat-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</span><span class="stat-value">{{t.value}}</span><span class="stat-note">{{t.note}}</span></div>
+          </sc-for>
+        </div>
+
+        <div class="dash-grid">
+          <div class="col">
+            <section class="card card-pad">
+              <div class="card-head">
+                <div><h2 class="card-title">Weekly activity</h2><p class="card-sub">Cards reviewed per day · last 7 days</p></div>
+                <div class="big-num"><strong>{{dash.weekTotal}}</strong><span><span class="up">↑ 12%</span> vs. previous week</span></div>
+              </div>
+              <div class="chart" role="img" aria-label="{{dash.weekAria}}">
+                <div class="chart-grid">
+                  <sc-for list="{{dash.gridlines}}" as="g" hint-placeholder-count="3"><div class="gridline {{g.cls}}"><span>{{g.label}}</span></div></sc-for>
+                </div>
+                <div class="bars">
+                  <sc-for list="{{dash.bars}}" as="b" hint-placeholder-count="7">
+                    <div class="bar {{b.cls}}" tabIndex="0" aria-label="{{b.aria}}">
+                      <div class="bar-plot" style="padding-bottom: 0"><div class="bar-fill" style="height: {{b.pct}}%"><span class="tip"><strong>{{b.v}} cards</strong>{{b.sub}}</span></div></div>
+                      <span class="bar-label">{{b.label}}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </section>
+
+            <div class="two">
+              <section class="card card-pad">
+                <div class="card-head"><div><h2 class="card-title">Study consistency</h2><p class="card-sub">Last 18 weeks</p></div><span class="badge badge-ok">{{heat.pct}}% of days</span></div>
+                <div class="heat" role="img" aria-label="{{heat.aria}}">
+                  <sc-for list="{{heat.cells}}" as="h" hint-placeholder-count="126"><span class="{{h.cls}}" title="{{h.title}}"></span></sc-for>
+                </div>
+                <div class="heat-foot">
+                  <span>Studied {{heat.studied}} of {{heat.total}} days</span>
+                  <span class="heat-legend" aria-hidden="true">Less<span class="hm"></span><span class="hm l1"></span><span class="hm l2"></span><span class="hm l3"></span><span class="hm l4"></span>More</span>
+                </div>
+              </section>
+              <section class="card card-pad">
+                <div class="card-head"><div><h2 class="card-title">Cards mastered</h2><p class="card-sub">Interval of 21+ days · 8 weeks</p></div><div class="big-num"><strong>{{line.last}}</strong><span><span class="up">+{{line.gain}}</span> since {{line.firstLabel}}</span></div></div>
+                <div class="lc" role="img" aria-label="{{line.aria}}">
+                  <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="{{line.area}}"></polygon><polyline points="{{line.points}}"></polyline></svg>
+                  <div class="lc-cols">
+                    <sc-for list="{{line.cols}}" as="p" hint-placeholder-count="8">
+                      <div class="lc-col">
+                        <div class="lc-plot"><span class="lc-dot" style="bottom: {{p.pct}}%"><span class="tip"><strong>{{p.v}} mastered</strong>Week of {{p.label}}</span></span></div>
+                        <span class="lc-label">{{p.short}}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section class="card card-pad">
+              <div class="card-head"><div><h2 class="card-title">Recent sessions</h2><p class="card-sub">Your last {{dash.sessionCount}} study sessions</p></div></div>
+              <div class="rows" style="margin-top: 8px">
+                <div class="srow head"><span>Deck</span><span>When</span><span class="r">Cards</span><span class="r">Accuracy</span><span class="r">Time</span></div>
+                <sc-for list="{{dash.sessions}}" as="s" hint-placeholder-count="5">
+                  <div class="srow">
+                    <span class="t"><svg class="ico ico-sm muted" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.checkCircle}}"></path></svg><span>{{s.title}}</span></span>
+                    <span class="when muted">{{s.when}}</span>
+                    <span class="r m-hide">{{s.cards}}</span>
+                    <span class="r"><span class="badge {{s.accCls}}">{{s.acc}}%</span></span>
+                    <span class="r m-hide muted">{{s.time}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+          </div>
+
+          <div class="col dash-side">
+            <section class="card card-pad">
+              <div class="card-head"><div><h2 class="card-title">Needs attention</h2><p class="card-sub">Overdue or slipping decks</p></div><span class="badge badge-warn">{{dash.attCount}}</span></div>
+              <sc-if value="{{dash.hasAtt}}" hint-placeholder-val="{{true}}">
+                <div class="att-list">
+                  <sc-for list="{{dash.att}}" as="a" hint-placeholder-count="3">
+                    <div class="att">
+                      <span class="swatch sm" style="background: {{a.color}}" aria-hidden="true">{{a.initials}}</span>
+                      <div class="att-body"><div class="att-title">{{a.title}}</div><div class="att-reason"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alert}}"></path></svg>{{a.reason}}</div></div>
+                      <button class="btn btn-secondary btn-sm" onClick="{{a.study}}" aria-label="Review {{a.title}}">Review</button>
+                    </div>
+                  </sc-for>
+                </div>
+                <div class="insight"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><path d="{{ic.bolt}}"></path></svg><span>{{dash.insight}}</span></div>
+              </sc-if>
+              <sc-if value="{{dash.noAtt}}" hint-placeholder-val="{{false}}"><p class="help" style="margin-top: 14px">Every deck is on schedule. Nice work.</p></sc-if>
+            </section>
+            <section class="card card-pad">
+              <div class="card-head"><div><h2 class="card-title">Deck progress</h2><p class="card-sub">Share of cards mastered</p></div><button class="linkish" style="font-size: 13.5px" onClick="{{goDecks}}">All decks</button></div>
+              <div class="rows">
+                <sc-for list="{{dash.progress}}" as="d" hint-placeholder-count="5">
+                  <div class="drow">
+                    <span class="drow-name"><span class="dot" style="background: {{d.color}}"></span><button onClick="{{d.open}}">{{d.title}}</button></span>
+                    <div class="progress" role="progressbar" aria-label="{{d.title}} mastery" aria-valuenow="{{d.mastery}}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{d.mastery}}%"></span></div>
+                    <span class="drow-pct">{{d.mastery}}%</span>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ===== DECKS ===== -->
+    <sc-if value="{{isDecks}}" hint-placeholder-val="{{false}}">
+    <div class="page fade-in">
+      <div class="page-head">
+        <div><h1 class="page-title h-display desk-only">Decks</h1><p class="page-sub">{{dk.summary}}</p></div>
+        <div class="head-actions">
+          <button class="btn btn-secondary" onClick="{{openImportNew}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import</button>
+          <button class="btn btn-primary desk-only" onClick="{{openCreate}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New deck</button>
+        </div>
+      </div>
+
+      <sc-if value="{{dk.empty}}" hint-placeholder-val="{{false}}">
+        <section class="card empty">
+          <div class="empty-art" aria-hidden="true"><span></span><span></span><span><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="{{ic.plus}}"></path></svg></span></div>
+          <h2 class="h-display">No decks yet</h2>
+          <p>Create a deck and add cards by hand, or import an existing list from a spreadsheet or text file.</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" onClick="{{openCreate}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Create your first deck</button>
+            <button class="btn btn-secondary" onClick="{{openImportNew}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import from file</button>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{dk.has}}" hint-placeholder-val="{{true}}">
+        <div class="toolbar">
+          <span class="input-wrap search">
+            <svg class="ico ico-sm lead" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.search}}"></path></svg>
+            <label class="sr" for="deck-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search decks</label>
+            <input id="deck-search" class="input has-lead" type="search" placeholder="Search decks, topics or descriptions" value="{{dk.q}}" onChange="{{dk.onQ}}">
+            <sc-if value="{{dk.q}}" hint-placeholder-val="{{false}}"><button class="icon-btn" onClick="{{dk.clearQ}}" aria-label="Clear search"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></sc-if>
+          </span>
+          <span class="select-wrap">
+            <label for="deck-sort" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sort decks</label>
+            <select id="deck-sort" class="input" value="{{dk.sort}}" onChange="{{dk.onSort}}">
+              <option value="recent">Sort: Recently studied</option>
+              <option value="due">Sort: Most due</option>
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="mastery">Sort: Least mastered</option>
+              <option value="size">Sort: Most cards</option>
+            </select>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chevDown}}"></path></svg>
+          </span>
+          <div class="seg icons desk-only" role="group" aria-label="Layout">
+            <button class="{{dk.gridCls}}" onClick="{{dk.toGrid}}" aria-label="Grid view" aria-pressed="{{dk.isGrid}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.grid}}"></path></svg></button>
+            <button class="{{dk.listCls}}" onClick="{{dk.toList}}" aria-label="List view" aria-pressed="{{dk.isList}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.list}}"></path></svg></button>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter decks">
+          <sc-for list="{{dk.filters}}" as="f" hint-placeholder-count="4">
+            <button class="chip {{f.cls}}" onClick="{{f.go}}" aria-pressed="{{f.on}}">{{f.label}}<span class="count">{{f.count}}</span></button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{dk.none}}" hint-placeholder-val="{{false}}">
+          <section class="card empty">
+            <div class="empty-art" aria-hidden="true"><span></span><span></span><span><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="{{ic.search}}"></path></svg></span></div>
+            <h2 class="h-display">No decks match</h2>
+            <p>{{dk.noneText}}</p>
+            <div class="empty-actions"><button class="btn btn-secondary" onClick="{{dk.reset}}">Clear search and filters</button></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{dk.showGrid}}" hint-placeholder-val="{{true}}">
+          <div class="deck-grid">
+            <sc-for list="{{dk.items}}" as="d" hint-placeholder-count="6">
+              <article class="card deck-card {{d.openCls}}">
+                <div class="deck-top">
+                  <span class="swatch" style="background: {{d.color}}" aria-hidden="true">{{d.initials}}</span>
+                  <div class="deck-head">
+                    <button class="deck-title" onClick="{{d.open}}">{{d.title}}</button>
+                    <span class="deck-tag">{{d.tag}}</span>
+                  </div>
+                  <button class="icon-btn menu-btn" onClick="{{d.toggleMenu}}" aria-label="Options for {{d.title}}" aria-haspopup="menu" aria-expanded="{{d.menuOpen}}"><svg class="ico ico-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.dots}}"></path></svg></button>
+                </div>
+                <p class="deck-desc">{{d.desc}}</p>
+                <div class="deck-stats"><span><strong>{{d.cardsFmt}}</strong> cards</span><span class="badge {{d.dueCls}}">{{d.dueLabel}}</span></div>
+                <div>
+                  <div class="mastery-row"><span>Mastery</span><strong>{{d.mastery}}%</strong></div>
+                  <div class="progress" role="progressbar" aria-label="{{d.title}} mastery" aria-valuenow="{{d.mastery}}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{d.mastery}}%"></span></div>
+                </div>
+                <div class="deck-foot">
+                  <span class="deck-last"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clock}}"></path></svg>{{d.last}}</span>
+                  <button class="btn btn-sm {{d.studyCls}}" onClick="{{d.study}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>{{d.studyLabel}}</button>
+                </div>
+                <sc-if value="{{d.menuOpen}}" hint-placeholder-val="{{false}}">
+                  <div class="menu" role="menu" aria-label="Deck options">
+                    <button class="menu-item" role="menuitem" onClick="{{d.study}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>Study now</button>
+                    <button class="menu-item" role="menuitem" onClick="{{d.addCards}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add cards</button>
+                    <button class="menu-item" role="menuitem" onClick="{{d.importCards}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import cards</button>
+                    <button class="menu-item" role="menuitem" onClick="{{d.edit}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.edit}}"></path></svg>Rename &amp; edit details</button>
+                    <div class="menu-sep"></div>
+                    <button class="menu-item danger" role="menuitem" onClick="{{d.del}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>Delete deck</button>
+                  </div>
+                </sc-if>
+              </article>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{dk.showList}}" hint-placeholder-val="{{false}}">
+          <div class="card dl">
+            <div class="dl-row head"><span>Deck</span><span class="dl-hide-m">Cards</span><span>Due</span><span class="dl-hide-m">Mastery</span><span class="dl-hide-m dl-hide-t">Last studied</span><span></span></div>
+            <sc-for list="{{dk.items}}" as="d" hint-placeholder-count="6">
+              <div class="dl-row {{d.openCls}}">
+                <div class="dl-name"><span class="swatch sm" style="background: {{d.color}}" aria-hidden="true">{{d.initials}}</span><span class="dl-name-text"><button class="deck-title" onClick="{{d.open}}">{{d.title}}</button><span class="deck-tag">{{d.tag}}</span></span></div>
+                <span class="dl-hide-m">{{d.cardsFmt}}</span>
+                <span class="dl-hide-m"><span class="badge {{d.dueCls}}">{{d.dueLabel}}</span></span>
+                <div class="dl-prog dl-hide-m"><div class="progress"><span style="width: {{d.mastery}}%"></span></div><span style="font-size: 13px; font-weight: 650">{{d.mastery}}%</span></div>
+                <span class="dl-hide-m dl-hide-t muted">{{d.last}}</span>
+                <div class="dl-actions">
+                  <button class="btn btn-sm {{d.studyCls}}" onClick="{{d.study}}">{{d.studyLabel}}</button>
+                  <button class="icon-btn sm" onClick="{{d.toggleMenu}}" aria-label="Options for {{d.title}}" aria-haspopup="menu" aria-expanded="{{d.menuOpen}}"><svg class="ico ico-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.dots}}"></path></svg></button>
+                </div>
+                <sc-if value="{{d.menuOpen}}" hint-placeholder-val="{{false}}">
+                  <div class="menu" role="menu" aria-label="Deck options">
+                    <button class="menu-item" role="menuitem" onClick="{{d.addCards}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add cards</button>
+                    <button class="menu-item" role="menuitem" onClick="{{d.importCards}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Import cards</button>
+                    <button class="menu-item" role="menuitem" onClick="{{d.edit}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.edit}}"></path></svg>Rename &amp; edit details</button>
+                    <div class="menu-sep"></div>
+                    <button class="menu-item danger" role="menuitem" onClick="{{d.del}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>Delete deck</button>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+      <button class="fab" onClick="{{openCreate}}" aria-label="Create a new deck"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg></button>
+    </div>
+    </sc-if>
+
+    <!-- ===== DECK EDITOR ===== -->
+    <sc-if value="{{isEditor}}" hint-placeholder-val="{{false}}">
+    <div class="page fade-in" style="max-width: 1320px">
+      <div class="ed-head">
+        <button class="btn btn-ghost btn-sm back-link desk-only" onClick="{{goDecks}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.left}}"></path></svg>All decks</button>
+        <div class="ed-title-row">
+          <span class="swatch lg" style="background: {{ed.color}}" aria-hidden="true">{{ed.initials}}</span>
+          <div class="ed-title-text"><h1 class="page-title h-display">{{ed.title}}</h1><p class="page-sub">{{ed.meta}}</p></div>
+          <div class="head-actions">
+            <button class="btn btn-secondary" onClick="{{ed.editDeck}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.edit}}"></path></svg>Edit details</button>
+            <button class="btn btn-primary" onClick="{{ed.study}}" disabled="{{ed.noCards}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>Study now</button>
+          </div>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Add cards">
+        <button class="tab {{ed.cardsTabCls}}" role="tab" aria-selected="{{ed.isCards}}" onClick="{{ed.toCards}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.edit}}"></path></svg>Cards<span class="tab-count">{{ed.countFmt}}</span></button>
+        <button class="tab {{ed.importTabCls}}" role="tab" aria-selected="{{ed.isImport}}" onClick="{{ed.toImport}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Bulk import</button>
+      </div>
+
+      <!-- Manual creation -->
+      <sc-if value="{{ed.isCards}}" hint-placeholder-val="{{true}}">
+      <div class="ed-grid">
+        <section class="card ed-list" aria-label="Cards in this deck">
+          <div class="ed-list-head">
+            <div><h2 class="card-title">All cards</h2><p class="card-sub">{{ed.listNote}}</p></div>
+            <button class="btn btn-secondary btn-sm" onClick="{{ed.newCard}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>New</button>
+          </div>
+          <div class="clist">
+            <sc-for list="{{ed.items}}" as="c" hint-placeholder-count="8">
+              <button class="citem {{c.cls}}" onClick="{{c.pick}}" aria-current="{{c.current}}">
+                <span class="citem-num">{{c.num}}</span>
+                <span class="citem-text"><span class="citem-front">{{c.front}}</span><span class="citem-back">{{c.back}}</span></span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ed.isNew}}" hint-placeholder-val="{{false}}">
+              <div class="citem active"><span class="citem-num">+</span><span class="citem-text"><span class="citem-front">{{ed.newRowFront}}</span><span class="citem-back">New card · not saved yet</span></span></div>
+            </sc-if>
+            <sc-if value="{{ed.listEmpty}}" hint-placeholder-val="{{false}}"><p class="clist-note">No cards yet. Write your first one on the right, or switch to Bulk import.</p></sc-if>
+          </div>
+        </section>
+
+        <section class="card ed-main" aria-label="Card editor">
+          <div class="ed-main-head">
+            <div><h2 class="card-title">{{ed.heading}}</h2><p class="card-sub">{{ed.subheading}}</p></div>
+            <div class="ed-tools">
+              <button class="icon-btn" onClick="{{ed.prev}}" disabled="{{ed.prevOff}}" aria-label="Previous card" title="Previous card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.left}}"></path></svg></button>
+              <button class="icon-btn" onClick="{{ed.next}}" disabled="{{ed.nextOff}}" aria-label="Next card" title="Next card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.right}}"></path></svg></button>
+              <span class="sep" aria-hidden="true"></span>
+              <button class="icon-btn" onClick="{{ed.dup}}" disabled="{{ed.isNew}}" aria-label="Duplicate card" title="Duplicate card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.copy}}"></path></svg></button>
+              <button class="icon-btn" onClick="{{ed.del}}" disabled="{{ed.isNew}}" aria-label="Delete card" title="Delete card" style="color: #B42318"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg></button>
+            </div>
+          </div>
+          <div class="ed-form">
+            <div class="ed-fields">
+              <div class="field">
+                <div class="label-row"><label class="label" for="ed-front"><span class="side-tag side-front">Front</span>Question or prompt</label><span class="help">{{ed.frontLen}}/300</span></div>
+                <textarea id="ed-front" class="input {{ed.frontCls}}" rows="4" maxLength="300" placeholder="e.g. What does “la sobremesa” mean?" value="{{ed.front}}" onChange="{{ed.onFront}}"></textarea>
+                <sc-if value="{{ed.frontErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>The front needs a question or prompt</p></sc-if>
+              </div>
+              <div class="field">
+                <div class="label-row"><label class="label" for="ed-back"><span class="side-tag side-back">Back</span>Answer or explanation</label><span class="help">{{ed.backLen}}/500</span></div>
+                <textarea id="ed-back" class="input {{ed.backCls}}" rows="5" maxLength="500" placeholder="e.g. Time spent chatting at the table after a meal" value="{{ed.back}}" onChange="{{ed.onBack}}"></textarea>
+                <sc-if value="{{ed.backErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>The back needs an answer</p></sc-if>
+              </div>
+              <div class="ed-actions">
+                <button class="btn btn-primary" onClick="{{ed.save}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ed.saveIcon}}"></path></svg>{{ed.saveLabel}}</button>
+                <sc-if value="{{ed.isNew}}" hint-placeholder-val="{{false}}"><button class="btn btn-ghost" onClick="{{ed.clear}}">Clear</button></sc-if>
+                <sc-if value="{{ed.isExisting}}" hint-placeholder-val="{{true}}"><button class="btn btn-ghost" onClick="{{ed.newCard}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>Add another</button></sc-if>
+                <span class="ed-status" role="status">{{ed.status}}</span>
+              </div>
+            </div>
+            <div class="ed-preview">
+              <div class="label-row">
+                <span class="label">Live preview</span>
+                <div class="seg sm" role="group" aria-label="Preview side">
+                  <button class="{{ed.pvFrontCls}}" onClick="{{ed.pvFront}}" aria-pressed="{{ed.pvIsFront}}">Front</button>
+                  <button class="{{ed.pvBackCls}}" onClick="{{ed.pvBack}}" aria-pressed="{{ed.pvIsBack}}">Back</button>
+                </div>
+              </div>
+              <button type="button" class="scene pv-scene" onClick="{{ed.pvToggle}}" aria-label="Flip preview card">
+                <div class="flip {{ed.pvFlipCls}}">
+                  <div class="face front">
+                    <div class="face-top"><span class="side-tag side-front">Front</span><span class="face-deck">{{ed.title}}</span></div>
+                    <div class="face-body"><p class="card-text {{ed.pvFrontSize}}">{{ed.pvFrontText}}</p></div>
+                    <div class="face-hint"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.rotate}}"></path></svg>Click to flip</div>
+                  </div>
+                  <div class="face back">
+                    <div class="face-top"><span class="side-tag side-back">Back</span></div>
+                    <div class="face-body"><p class="card-q">{{ed.pvQ}}</p><hr class="face-rule"><p class="card-text {{ed.pvBackSize}}">{{ed.pvBackText}}</p></div>
+                  </div>
+                </div>
+              </button>
+              <p class="help" style="text-align: center">This is exactly how the card appears during study.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      </sc-if>
+
+      <!-- Bulk import -->
+      <sc-if value="{{ed.isImport}}" hint-placeholder-val="{{false}}">
+      <div class="imp-grid">
+        <div class="imp-main">
+          <section class="card imp-step">
+            <div class="step-head"><span class="step-num">1</span><div><h2 class="card-title">Add your content</h2><p class="card-sub">Paste text or upload a CSV, TSV or TXT file — one card per line.</p></div></div>
+            <div class="seg" role="tablist" aria-label="Import source">
+              <button class="{{im.pasteCls}}" role="tab" aria-selected="{{im.isPaste}}" onClick="{{im.toPaste}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.clipboard}}"></path></svg>Paste text</button>
+              <button class="{{im.fileCls}}" role="tab" aria-selected="{{im.isFile}}" onClick="{{im.toFile}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg>Upload file</button>
+            </div>
+            <sc-if value="{{im.isPaste}}" hint-placeholder-val="{{true}}">
+              <div class="field imp-paste">
+                <div class="label-row"><label class="label" for="imp-text">Cards as text</label><button class="btn btn-ghost btn-sm" onClick="{{im.loadSample}}">Insert example</button></div>
+                <textarea id="imp-text" class="input mono" spellCheck="false" placeholder="la ventana;the window
+madrugar;to get up early" value="{{im.text}}" onChange="{{im.onText}}"></textarea>
+                <span class="help">Format: <span class="mono"><span class="fv">Front</span>;<span class="bv">Back</span></span> — everything before the separator becomes the front, everything after becomes the back.</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{im.isFile}}" hint-placeholder-val="{{false}}">
+              <sc-if value="{{im.noFile}}" hint-placeholder-val="{{true}}">
+                <div class="drop {{im.dropCls}}" onDragOver="{{im.onDragOver}}" onDragLeave="{{im.onDragLeave}}" onDrop="{{im.onDrop}}">
+                  <input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" aria-label="Choose a CSV, TSV or TXT file to import" onChange="{{im.onFile}}">
+                  <span class="drop-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.upload}}"></path></svg></span>
+                  <strong>Drop a file here, or click to browse</strong>
+                  <span class="help">CSV, TSV or TXT · UTF-8 · up to 5 MB</span>
+                </div>
+                <div class="sample-row"><span class="help">No file handy?</span><button class="btn btn-ghost btn-sm" onClick="{{im.sampleCsv}}">Try a sample CSV</button><button class="btn btn-ghost btn-sm" onClick="{{im.sampleTsv}}">Try a sample TSV</button></div>
+              </sc-if>
+              <sc-if value="{{im.hasFile}}" hint-placeholder-val="{{false}}">
+                <div class="file-chip">
+                  <span class="fi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.file}}"></path></svg></span>
+                  <span class="fm"><strong>{{im.fileName}}</strong><span class="help">{{im.fileMeta}}</span></span>
+                  <button class="icon-btn" onClick="{{im.removeFile}}" aria-label="Remove file"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button>
+                </div>
+              </sc-if>
+            </sc-if>
+          </section>
+
+          <sc-if value="{{im.hasContent}}" hint-placeholder-val="{{false}}">
+          <section class="card imp-step fade-in">
+            <div class="step-head"><span class="step-num">2</span><div><h2 class="card-title">Map columns to card sides</h2><p class="card-sub">Choose which column becomes the front and which becomes the back.</p></div></div>
+            <div class="opt-row">
+              <div class="field">
+                <label class="label" for="imp-delim">Separator</label>
+                <span class="select-wrap">
+                  <select id="imp-delim" class="input" value="{{im.delim}}" onChange="{{im.onDelim}}">
+                    <option value="auto">{{im.autoLabel}}</option>
+                    <option value="semicolon">Semicolon ( ; )</option>
+                    <option value="comma">Comma ( , ) — CSV</option>
+                    <option value="tab">Tab — TSV</option>
+                  </select>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chevDown}}"></path></svg>
+                </span>
+              </div>
+              <label class="check" for="imp-header"><input id="imp-header" type="checkbox" checked="{{im.header}}" onChange="{{im.onHeader}}"><span>First row contains column names</span></label>
+            </div>
+            <div class="map-row">
+              <div class="map-box map-front">
+                <span class="side-tag side-front" style="align-self: flex-start">Front · question</span>
+                <span class="select-wrap">
+                  <label for="imp-front" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Column for the front</label>
+                  <select id="imp-front" class="input" value="{{im.frontCol}}" onChange="{{im.onFrontCol}}">
+                    <sc-for list="{{im.columns}}" as="col" hint-placeholder-count="2"><option value="{{col.i}}">{{col.label}}</option></sc-for>
+                  </select>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chevDown}}"></path></svg>
+                </span>
+                <span class="map-sample">e.g. “{{im.frontSample}}”</span>
+              </div>
+              <button class="icon-btn bordered swap" onClick="{{im.swap}}" aria-label="Swap front and back columns" title="Swap front and back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.swap}}"></path></svg></button>
+              <div class="map-box map-back">
+                <span class="side-tag side-back" style="align-self: flex-start">Back · answer</span>
+                <span class="select-wrap">
+                  <label for="imp-back" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Column for the back</label>
+                  <select id="imp-back" class="input" value="{{im.backCol}}" onChange="{{im.onBackCol}}">
+                    <sc-for list="{{im.columns}}" as="col" hint-placeholder-count="2"><option value="{{col.i}}">{{col.label}}</option></sc-for>
+                  </select>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chevDown}}"></path></svg>
+                </span>
+                <span class="map-sample">e.g. “{{im.backSample}}”</span>
+              </div>
+            </div>
+            <sc-if value="{{im.sameCol}}" hint-placeholder-val="{{false}}"><div class="alert alert-error" role="alert" style="margin-top: 14px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg><span>Front and back are mapped to the same column. Pick a different column for one side.</span></div></sc-if>
+          </section>
+
+          <section class="card imp-step fade-in">
+            <div class="card-head">
+              <div class="step-head" style="margin-bottom: 0"><span class="step-num">3</span><div><h2 class="card-title">Preview</h2><p class="card-sub">{{im.previewSub}}</p></div></div>
+              <div class="seg sm" role="group" aria-label="Rows to show">
+                <button class="{{im.allCls}}" onClick="{{im.showAll}}" aria-pressed="{{im.isAll}}">All rows</button>
+                <button class="{{im.issuesCls}}" onClick="{{im.showIssues}}" aria-pressed="{{im.isIssues}}">Issues ({{im.issueCount}})</button>
+              </div>
+            </div>
+            <div class="ptable" role="table" aria-label="Import preview">
+              <div class="prow head" role="row"><div role="columnheader">Line</div><div class="c-front" role="columnheader">Front · question</div><div class="c-back" role="columnheader">Back · answer</div><div role="columnheader">Status</div></div>
+              <sc-for list="{{im.rows}}" as="r" hint-placeholder-count="8">
+                <div class="prow {{r.cls}}" role="row">
+                  <div class="ln" role="cell">#{{r.n}}</div>
+                  <div class="c-front" role="cell"><span class="pl f">Front</span><span class="{{r.fCls}}">{{r.front}}</span></div>
+                  <div class="c-back" role="cell"><span class="pl b">Back</span><span class="{{r.bCls}}">{{r.back}}</span></div>
+                  <div role="cell"><span class="status {{r.stCls}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.msg}}</span></div>
+                </div>
+              </sc-for>
+              <sc-if value="{{im.noRows}}" hint-placeholder-val="{{false}}"><div class="ptable-more">No rows with issues — everything is ready to import.</div></sc-if>
+              <sc-if value="{{im.more}}" hint-placeholder-val="{{false}}"><div class="ptable-more">{{im.more}}</div></sc-if>
+            </div>
+          </section>
+          </sc-if>
+        </div>
+
+        <aside class="imp-side">
+          <section class="card sum-card" aria-live="polite">
+            <div><p class="card-sub" style="margin: 0">Ready to import into</p><p class="card-title" style="margin-top: 2px">{{ed.title}}</p></div>
+            <div><span class="sum-big">{{im.ok}}</span> <span class="muted">{{im.okWord}}</span></div>
+            <div class="sum-lines">
+              <div><span class="status st-ok"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.checkCircle}}"></path></svg>Valid rows</span><strong>{{im.ok}}</strong></div>
+              <div><span class="status st-warn"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alert}}"></path></svg>Imported with warnings</span><strong>{{im.warn}}</strong></div>
+              <div><span class="status st-err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>Malformed — will be skipped</span><strong>{{im.err}}</strong></div>
+            </div>
+            <div class="sum-actions">
+              <button class="btn btn-primary btn-block" onClick="{{im.confirm}}" disabled="{{im.cantImport}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg>{{im.confirmLabel}}</button>
+              <button class="btn btn-secondary btn-block" onClick="{{im.cancel}}">Cancel</button>
+            </div>
+          </section>
+          <section class="card card-pad guide">
+            <h2 class="card-title">Format guide</h2>
+            <div class="guide-item"><strong>Plain text</strong><p>One card per line. <span class="fv">Front</span> first, then a semicolon, then the <span class="bv">back</span>.</p><pre><span class="fv">la ventana</span>;<span class="bv">the window</span>
+<span class="fv">madrugar</span>;<span class="bv">to get up early</span></pre></div>
+            <div class="guide-item"><strong>CSV</strong><p>Comma-separated. Wrap values containing commas in double quotes.</p><pre><span class="fv">Femur</span>,<span class="bv">"Thigh bone; longest bone"</span></pre></div>
+            <div class="guide-item"><strong>TSV</strong><p>Tab-separated — what you get when copying two columns from a spreadsheet.</p></div>
+            <div class="guide-item"><strong>Good to know</strong><p>Blank lines and lines starting with # are ignored. Extra columns are skipped unless you map them.</p></div>
+          </section>
+        </aside>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ===== SETTINGS ===== -->
+    <sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+    <div class="page fade-in">
+      <div class="page-head"><div><h1 class="page-title h-display desk-only">Settings</h1><p class="page-sub">Your profile and how Memora schedules your study.</p></div></div>
+      <div class="set-wrap">
+        <section class="card">
+          <div class="set-head"><h2 class="card-title">Profile</h2></div>
+          <div class="set-profile">
+            <span class="avatar" style="width: 56px; height: 56px; font-size: 18px">{{initials}}</span>
+            <div class="two-fields">
+              <div class="field"><label class="label" for="pf-name">Name</label><input id="pf-name" class="input" value="{{pf.name}}" onChange="{{pf.onName}}"></div>
+              <div class="field"><label class="label" for="pf-email">Email</label><input id="pf-email" class="input" type="email" value="{{pf.email}}" onChange="{{pf.onEmail}}"></div>
+            </div>
+          </div>
+          <div class="set-row" style="justify-content: flex-end"><button class="btn btn-primary btn-sm" onClick="{{pf.save}}" disabled="{{pf.clean}}">Save profile</button></div>
+        </section>
+        <section class="card">
+          <div class="set-head"><h2 class="card-title">Study preferences</h2></div>
+          <div class="set-row"><span class="txt"><strong>New cards per day</strong><span>Introduced alongside your reviews</span></span><label for="pr-new" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">New cards per day</label><input id="pr-new" class="input num-input" type="number" min="0" max="200" value="{{prefs.newPerDay}}" onChange="{{pr.onNew}}"></div>
+          <div class="set-row"><span class="txt"><strong>Daily review goal</strong><span>Shown on your dashboard</span></span><label for="pr-goal" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Daily review goal</label><input id="pr-goal" class="input num-input" type="number" min="10" max="999" value="{{prefs.goal}}" onChange="{{pr.onGoal}}"></div>
+          <div class="set-row"><span class="txt"><strong>Show next intervals on rating buttons</strong><span>e.g. “Good · 4d”</span></span><span class="switch"><input type="checkbox" checked="{{prefs.showIvl}}" onChange="{{pr.onIvl}}" aria-label="Show next intervals on rating buttons"><span class="track"></span></span></div>
+          <div class="set-row"><span class="txt"><strong>Card flip animation</strong><span>Turn off for instant reveals</span></span><span class="switch"><input type="checkbox" checked="{{prefs.anim}}" onChange="{{pr.onAnim}}" aria-label="Card flip animation"><span class="track"></span></span></div>
+          <div class="set-row"><span class="txt"><strong>Daily reminder</strong><span>A nudge at 8:30 AM when cards are due</span></span><span class="switch"><input type="checkbox" checked="{{prefs.reminders}}" onChange="{{pr.onRem}}" aria-label="Daily reminder"><span class="track"></span></span></div>
+        </section>
+        <section class="card">
+          <div class="set-head"><h2 class="card-title">Prototype</h2></div>
+          <div class="set-row"><span class="txt"><strong>Sample data</strong><span>Turn off to preview the new-user empty states</span></span><span class="switch"><input type="checkbox" checked="{{hasDecks}}" onChange="{{pr.onSample}}" aria-label="Sample data"><span class="track"></span></span></div>
+          <div class="set-row"><span class="txt"><strong>Sign out</strong><span>Return to the log-in screen</span></span><button class="btn btn-secondary btn-sm" onClick="{{signOut}}"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.logout}}"></path></svg>Sign out</button></div>
+        </section>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><div class="click-away" onClick="{{closeMenu}}"></div></sc-if>
+  </div>
+
+  <nav class="bnav" aria-label="Main navigation">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+      <button class="bnav-item {{n.bcls}}" onClick="{{n.go}}" aria-current="{{n.current}}"><span class="bnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg></span>{{n.short}}</button>
+    </sc-for>
+  </nav>
+</div>
+</sc-if>
+
+<!-- ============ STUDY ============ -->
+<sc-if value="{{isStudy}}" hint-placeholder-val="{{false}}">
+<div class="study" tabIndex="-1" ref="{{setStudyEl}}" onKeyDown="{{onStudyKey}}" aria-label="Study session">
+  <header class="study-top">
+    <button class="icon-btn" onClick="{{st.exit}}" aria-label="Exit session" title="Exit (Esc)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button>
+    <div class="study-title"><div class="study-deck">{{st.title}}</div><div class="study-count">Card {{st.pos}} of {{st.total}} · {{st.time}}</div></div>
+    <button class="icon-btn" onClick="{{st.togglePause}}" aria-label="{{st.pauseLabel}}" title="{{st.pauseLabel}} (P)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{st.pauseIcon}}"></path></svg></button>
+  </header>
+  <div class="study-bar" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{st.pct}}"><span style="width: {{st.pct}}%"></span></div>
+  <main class="study-body">
+    <div class="study-meta">
+      <span class="badge badge-muted">{{st.remaining}} left</span>
+      <span class="badge badge-danger">Again {{st.r.again}}</span>
+      <span class="badge badge-warn">Hard {{st.r.hard}}</span>
+      <span class="badge badge-ok">Good {{st.r.good}}</span>
+      <span class="badge badge-accent">Easy {{st.r.easy}}</span>
+    </div>
+    <div class="study-card">
+      <button type="button" class="scene" onClick="{{st.flip}}" aria-label="{{st.sceneLabel}}">
+        <div class="flip {{st.flipCls}}">
+          <div class="face front">
+            <div class="face-top"><span class="side-tag side-front">Question</span><span class="face-deck">{{st.cardDeck}}</span></div>
+            <div class="face-body"><p class="card-text {{st.frontSize}}">{{st.front}}</p></div>
+            <div class="face-hint">Tap the card or press <span class="kbd">Space</span> to reveal</div>
+          </div>
+          <div class="face back">
+            <div class="face-top"><span class="side-tag side-back">Answer</span><span class="face-deck">{{st.cardDeck}}</span></div>
+            <div class="face-body"><p class="card-q">{{st.front}}</p><hr class="face-rule"><p class="card-text {{st.backSize}}">{{st.back}}</p></div>
+            <div class="face-hint">How well did you remember it?</div>
+          </div>
+        </div>
+      </button>
+      <sc-if value="{{st.paused}}" hint-placeholder-val="{{false}}">
+        <div class="pause-layer">
+          <span class="modal-icon" style="background: #ECEEFC; color: #3346D3"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.pause}}"></path></svg></span>
+          <h2 class="h-display">Session paused</h2>
+          <p class="muted">The timer is stopped at {{st.time}}. Your place is saved.</p>
+          <button class="btn btn-primary" onClick="{{st.togglePause}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>Resume</button>
+        </div>
+      </sc-if>
+    </div>
+    <div class="study-actions">
+      <sc-if value="{{st.showReveal}}" hint-placeholder-val="{{true}}">
+        <button class="btn btn-primary btn-lg reveal-btn" onClick="{{st.flip}}" disabled="{{st.paused}}">Show answer <span class="kbd on-accent desk-only">Space</span></button>
+      </sc-if>
+      <sc-if value="{{st.showRates}}" hint-placeholder-val="{{false}}">
+        <div class="rate-grid" role="group" aria-label="Rate how well you remembered">
+          <sc-for list="{{st.rates}}" as="r" hint-placeholder-count="4">
+            <button class="rate {{r.cls}}" onClick="{{r.go}}" aria-label="{{r.aria}}" disabled="{{st.paused}}"><span class="kbd">{{r.key}}</span><span>{{r.label}}</span><sc-if value="{{r.showIvl}}" hint-placeholder-val="{{true}}"><span class="rate-ivl">{{r.ivl}}</span></sc-if></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div class="study-hints" aria-hidden="true">
+        <span><span class="kbd">Space</span> reveal</span>
+        <span><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> rate</span>
+        <span><span class="kbd">P</span> pause</span>
+        <span><span class="kbd">Esc</span> exit</span>
+      </div>
+    </div>
+  </main>
+</div>
+</sc-if>
+
+<!-- ============ COMPLETE ============ -->
+<sc-if value="{{isComplete}}" hint-placeholder-val="{{false}}">
+<div class="done">
+  <section class="card done-card fade-in" aria-label="Session summary">
+    <span class="done-icon"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.check}}"></path></svg></span>
+    <h1 class="h-display done-title">Session complete</h1>
+    <p class="muted">{{cs.sub}}</p>
+    <div class="done-stats">
+      <div class="done-stat"><strong>{{cs.reviewed}}</strong><span>Cards reviewed</span></div>
+      <div class="done-stat"><strong>{{cs.acc}}%</strong><span>Accuracy</span></div>
+      <div class="done-stat"><strong>{{cs.time}}</strong><span>Time spent</span></div>
+    </div>
+    <div class="breakdown">
+      <div class="label-row"><span class="label">How you rated</span><span class="help">{{cs.avg}} per card</span></div>
+      <div class="stack" role="img" aria-label="{{cs.aria}}">
+        <span style="width: {{cs.pAgain}}%; background: #C0392B"></span>
+        <span style="width: {{cs.pHard}}%; background: #D88A1A"></span>
+        <span style="width: {{cs.pGood}}%; background: #1F8A55"></span>
+        <span style="width: {{cs.pEasy}}%; background: #3B63D6"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background: #C0392B"></i>Again {{cs.r.again}}</span>
+        <span><i style="background: #D88A1A"></i>Hard {{cs.r.hard}}</span>
+        <span><i style="background: #1F8A55"></i>Good {{cs.r.good}}</span>
+        <span><i style="background: #3B63D6"></i>Easy {{cs.r.easy}}</span>
+      </div>
+    </div>
+    <div class="done-streak"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flame}}"></path></svg><span><strong>{{cs.streak}}-day streak.</strong> {{cs.next}}</span></div>
+    <div class="done-actions">
+      <button class="btn btn-secondary btn-lg" onClick="{{cs.toDash}}">Back to dashboard</button>
+      <button class="btn btn-primary btn-lg" onClick="{{cs.again}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.play}}"></path></svg>Continue studying</button>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ============ MODALS ============ -->
+<sc-if value="{{mdDeck}}" hint-placeholder-val="{{false}}">
+<div class="overlay" onClick="{{closeModal}}">
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="md-deck-title" onClick="{{stop}}" onSubmit="{{md.submitDeck}}" noValidate="{{true}}">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="modal-head"><div><h2 id="md-deck-title" class="modal-title h-display">{{md.deckHeading}}</h2><p class="help">{{md.deckSub}}</p></div><button type="button" class="icon-btn" onClick="{{closeModal}}" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button></div>
+    <div class="field">
+      <label class="label" for="md-title">Deck name</label>
+      <input id="md-title" class="input {{md.titleCls}}" maxLength="80" placeholder="e.g. Portuguese — Travel Phrases" value="{{md.title}}" onChange="{{md.onTitle}}" autoFocus="{{true}}">
+      <sc-if value="{{md.titleErr}}" hint-placeholder-val="{{false}}"><p class="err"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alertCircle}}"></path></svg>Give your deck a name</p></sc-if>
+    </div>
+    <div class="field">
+      <div class="label-row"><label class="label" for="md-desc">Description</label><span class="help">Optional</span></div>
+      <textarea id="md-desc" class="input" rows="3" maxLength="160" placeholder="What’s in this deck, and what is it for?" value="{{md.desc}}" onChange="{{md.onDesc}}" style="min-height: 84px"></textarea>
+    </div>
+    <div class="field">
+      <label class="label" for="md-tag">Category</label>
+      <span class="select-wrap">
+        <select id="md-tag" class="input" value="{{md.tag}}" onChange="{{md.onTag}}">
+          <sc-for list="{{tags}}" as="tg" hint-placeholder-count="6"><option value="{{tg}}">{{tg}}</option></sc-for>
+        </select>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.chevDown}}"></path></svg>
+      </span>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" onClick="{{closeModal}}">Cancel</button>
+      <button type="submit" class="btn btn-primary">{{md.deckCta}}</button>
+    </div>
+  </form>
+</div>
+</sc-if>
+
+<sc-if value="{{mdDelDeck}}" hint-placeholder-val="{{false}}">
+<div class="overlay" onClick="{{closeModal}}">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="md-del-title" onClick="{{stop}}">
+    <span class="grab" aria-hidden="true"></span>
+    <span class="modal-icon danger"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg></span>
+    <h2 id="md-del-title" class="modal-title h-display">Delete “{{md.delTitle}}”?</h2>
+    <p class="modal-text">This removes the deck and its {{md.delCards}} cards, including their review history. You’ll have a few seconds to undo.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onClick="{{closeModal}}">Cancel</button>
+      <button class="btn btn-danger" onClick="{{md.confirmDelDeck}}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>Delete deck</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{mdDelCard}}" hint-placeholder-val="{{false}}">
+<div class="overlay" onClick="{{closeModal}}">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="md-delc-title" onClick="{{stop}}">
+    <span class="grab" aria-hidden="true"></span>
+    <span class="modal-icon danger"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.trash}}"></path></svg></span>
+    <h2 id="md-delc-title" class="modal-title h-display">Delete this card?</h2>
+    <p class="modal-text">“{{md.delCardFront}}” and its review history will be removed from this deck.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onClick="{{closeModal}}">Cancel</button>
+      <button class="btn btn-danger" onClick="{{md.confirmDelCard}}">Delete card</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{mdExit}}" hint-placeholder-val="{{false}}">
+<div class="overlay" onClick="{{md.keepStudying}}">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="md-exit-title" onClick="{{stop}}">
+    <span class="grab" aria-hidden="true"></span>
+    <span class="modal-icon warn"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alert}}"></path></svg></span>
+    <h2 id="md-exit-title" class="modal-title h-display">End this session early?</h2>
+    <p class="modal-text">You’ve reviewed {{md.exitDone}} of {{md.exitTotal}} cards. Ratings so far are saved — the remaining {{md.exitLeft}} stay due for later today.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onClick="{{md.endSession}}">End session</button>
+      <button class="btn btn-primary" onClick="{{md.keepStudying}}">Keep studying</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{mdDiscard}}" hint-placeholder-val="{{false}}">
+<div class="overlay" onClick="{{closeModal}}">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="md-disc-title" onClick="{{stop}}">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 id="md-disc-title" class="modal-title h-display">Discard this import?</h2>
+    <p class="modal-text">The {{md.discardRows}} rows you added won’t be imported. Nothing in your deck changes.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onClick="{{closeModal}}">Keep editing</button>
+      <button class="btn btn-danger" onClick="{{md.discard}}">Discard import</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+  <div class="toast {{toastCls}}" role="status" aria-live="polite">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{toastIcon}}"></path></svg>
+    <span>{{toast.msg}}</span>
+    <sc-if value="{{toast.actionLabel}}" hint-placeholder-val="{{false}}"><button class="toast-action" onClick="{{toastAction}}">{{toast.actionLabel}}</button></sc-if>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","options":["dashboard","login","signup","forgot","empty","decks","editor","import","study","study-revealed","complete","settings"],"default":"dashboard"},"$preview":{"width":1440,"height":960}}'>
+const IC = {
+  home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  decks:'M8 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM6 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1',
+  play:'M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.3-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z',
+  settings:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',
+  plus:'M12 5v14M5 12h14',
+  dots:'M5 12h.01M12 12h.01M19 12h.01',
+  edit:'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+  trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  upload:'M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
+  file:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6',
+  left:'M15 18l-6-6 6-6',
+  right:'M9 6l6 6-6 6',
+  back:'M19 12H5M11 18l-6-6 6-6',
+  x:'M6 6l12 12M18 6 6 18',
+  eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  eyeOff:'M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  check:'M5 12.5l4.5 4.5L19 7.5',
+  alert:'M12 9v4M12 16.5h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  alertCircle:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v5M12 16h.01',
+  flame:'M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  swap:'M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4',
+  pause:'M9 5v14M15 5v14',
+  logout:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  layers:'M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
+  clipboard:'M9 3h6v4H9zM9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  bolt:'M13 3 4 14h7l-1 7 9-11h-7z',
+  chevDown:'M6 9l6 6 6-6',
+  checkCircle:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l2.8 2.8L16 10',
+  rotate:'M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5',
+  mail:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6',
+  lock:'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4',
+  trend:'M3 17l6-6 4 4 8-8M15 7h6v6',
+  calendar:'M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4'
+};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const TAGS = ['Languages','Medicine','Programming','Science','Certification','Geography','Music','History','Other'];
+const COLORS = ['#3346D3','#0F7B6C','#9A5508','#B23A62','#6B46C1','#24689A','#5B6B2F'];
+const IVL = [['<1m','8m','1d','3d'],['<1m','1d','3d','7d'],['10m','2d','5d','12d'],['10m','4d','9d','21d'],['<1m','12h','2d','5d']];
+const NEW_IVL = ['<1m','6m','10m','4d'];
+const RAW = {
+  es: [
+    ['la ventana','the window — Abre la ventana, por favor.'],
+    ['madrugar','to get up early — Los lunes tengo que madrugar.'],
+    ['la sobremesa','time spent chatting at the table after a meal'],
+    ['aprovechar','to make the most of — Aprovecha el buen tiempo.'],
+    ['echar de menos','to miss (someone or something) — Te echo de menos.'],
+    ['el desayuno','breakfast'],
+    ['quizás','maybe, perhaps — often followed by the subjunctive'],
+    ['la huelga','the strike (labor)'],
+    ['disfrutar','to enjoy — Disfruto mucho leyendo.'],
+    ['el ayuntamiento','the town hall / city council']
+  ],
+  anat: [
+    ['Which bone forms the point of the elbow?','The olecranon process of the ulna.'],
+    ['How many bones are in the adult human body?','206'],
+    ['What type of joint is the hip?','A ball-and-socket synovial joint between the femoral head and the acetabulum.'],
+    ['Name the seven tarsal bones.','Calcaneus, talus, navicular, cuboid, and the medial, intermediate and lateral cuneiforms.'],
+    ['Which bone does not articulate with any other bone?','The hyoid bone.'],
+    ['What is the longest bone in the body?','The femur.']
+  ],
+  js: [
+    ['What does typeof null return?','"object" — a long-standing quirk of the language.'],
+    ['What is a closure?','A function bundled with references to its surrounding scope, so it can still read those variables after the outer function returns.'],
+    ['Microtask vs. macrotask: which runs first?','Microtasks (Promise callbacks, queueMicrotask) run before the next macrotask (setTimeout, I/O).'],
+    ['== vs. ===','== compares after type coercion; === compares value and type with no coercion.'],
+    ['What does Array.prototype.flatMap do?','Maps each element, then flattens the result by one level.'],
+    ['What is hoisting?','Declarations are processed before code runs: var is initialised as undefined, let and const stay in the temporal dead zone.']
+  ],
+  chem: [
+    ['Which reagent oxidises a primary alcohol to an aldehyde without going further?','PCC (pyridinium chlorochromate) in CH₂Cl₂.'],
+    ['SN1 or SN2: which gives inversion of configuration?','SN2 — backside attack causes Walden inversion.'],
+    ['What does a Diels–Alder reaction produce?','A substituted cyclohexene, from a conjugated diene and a dienophile.'],
+    ['Markovnikov’s rule','In HX addition to an alkene, H goes to the carbon with more hydrogens; X goes to the more substituted carbon.'],
+    ['Grignard reagent + ketone gives…','A tertiary alcohol, after acidic workup.']
+  ],
+  aws: [
+    ['Cheapest S3 class for rarely accessed data, retrievable within 12 hours?','S3 Glacier Deep Archive.'],
+    ['Maximum size of a single S3 object?','5 TB — multipart upload is required above 5 GB.'],
+    ['Security group vs. network ACL?','Security groups are stateful and attach to instances; NACLs are stateless and apply to subnets.'],
+    ['Which service decouples components with a managed message queue?','Amazon SQS.'],
+    ['What does Multi-AZ give Amazon RDS?','A synchronous standby in another Availability Zone for automatic failover — availability, not read scaling.']
+  ],
+  geo: [
+    ['Capital of Australia','Canberra'],['Capital of Canada','Ottawa'],['Capital of Kazakhstan','Astana'],['Capital of Nigeria','Abuja'],['Capital of Myanmar','Naypyidaw']
+  ],
+  music: [
+    ['How many semitones are in a perfect fifth?','7'],['Notes of a C major triad','C – E – G'],['Relative minor of G major','E minor'],['Key signature with three sharps','A major / F♯ minor (F♯, C♯, G♯)'],['What is a tritone?','An interval of three whole tones (six semitones), e.g. F to B.']
+  ]
+};
+const DECKS0 = [
+  {id:'es',title:'Spanish — Core Vocabulary',desc:'The 1,000 most frequent words, each with an example sentence.',tag:'Languages',cards:420,due:38,mastery:62,lastDays:0,color:'#3346D3'},
+  {id:'anat',title:'Human Anatomy: Skeletal System',desc:'Bones, landmarks and joints for the first-year anatomy exam.',tag:'Medicine',cards:186,due:24,mastery:48,lastDays:1,color:'#0F7B6C'},
+  {id:'js',title:'JavaScript Fundamentals',desc:'Closures, the event loop, prototypes and modern syntax.',tag:'Programming',cards:142,due:12,mastery:81,lastDays:2,color:'#9A5508'},
+  {id:'chem',title:'Organic Chemistry: Reactions',desc:'Mechanisms, reagents and named reactions.',tag:'Science',cards:88,due:31,mastery:29,lastDays:9,color:'#B23A62'},
+  {id:'aws',title:'AWS Solutions Architect',desc:'Core services, limits and design patterns for the associate exam.',tag:'Certification',cards:260,due:17,mastery:55,lastDays:5,color:'#6B46C1'},
+  {id:'geo',title:'World Capitals',desc:'Every sovereign state and its capital city.',tag:'Geography',cards:197,due:0,mastery:94,lastDays:3,color:'#24689A'},
+  {id:'music',title:'Music Theory Basics',desc:'Intervals, chords, scales and key signatures.',tag:'Music',cards:64,due:6,mastery:70,lastDays:14,color:'#5B6B2F'}
+];
+const SESSIONS0 = [
+  {title:'Spanish — Core Vocabulary',when:'Today, 8:42 AM',cards:46,acc:91,time:'15m'},
+  {title:'Human Anatomy: Skeletal System',when:'Yesterday, 9:15 PM',cards:32,acc:78,time:'12m'},
+  {title:'JavaScript Fundamentals',when:'Wed, 7:30 AM',cards:28,acc:93,time:'9m'},
+  {title:'World Capitals',when:'Tue, 6:05 PM',cards:40,acc:97,time:'8m'},
+  {title:'AWS Solutions Architect',when:'Sun, 10:20 AM',cards:35,acc:71,time:'16m'}
+];
+const WEEK0 = [
+  {d:'Sat',date:'Oct 10',v:34,m:12},{d:'Sun',date:'Oct 11',v:18,m:7},{d:'Mon',date:'Oct 12',v:62,m:21},
+  {d:'Tue',date:'Oct 13',v:55,m:18},{d:'Wed',date:'Oct 14',v:71,m:24},{d:'Thu',date:'Oct 15',v:48,m:16},{d:'Fri',date:'Oct 16',v:0,m:15,today:true}
+];
+const MASTERED = [
+  {label:'Aug 28',v:410},{label:'Sep 4',v:468},{label:'Sep 11',v:515},{label:'Sep 18',v:560},
+  {label:'Sep 25',v:622},{label:'Oct 2',v:688},{label:'Oct 9',v:741},{label:'Oct 16',v:802}
+];
+const SAMPLE_PASTE = 'la ventana;the window\nmadrugar;to get up early\nla sobremesa;time spent chatting at the table after a meal\naprovechar;to make the most of\nel ordenador portátil\nquizás;maybe, perhaps\n;to wish, to want\nla huelga;the strike (labor)\necharse una siesta;to take a nap\nel ayuntamiento;the town hall;formal\nla madrugada;the early hours of the morning\ndespistado;absent-minded, scatterbrained';
+const SAMPLE_CSV = 'Term,Definition\nScapula,"Shoulder blade; a flat, triangular bone"\nClavicle,Collarbone connecting the arm to the trunk\nSternum,"Breastbone; flat bone at the front of the chest"\nPatella,Kneecap\nTibia,\nFibula,Slender lateral bone of the lower leg\nCarpals,Eight small bones of the wrist\n"Metacarpals","Five bones of the palm"';
+const SAMPLE_TSV = 'hablar\tto speak\ncomer\tto eat\nvivir\tto live\nquerer\tto want, to love\npoder\tto be able to, can\nsaber\tto know (facts)\nconocer\tto know (people, places)';
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+let UID = 1;
+function uid(p){ UID += 1; return p + UID + Date.now().toString(36); }
+function buildCards(){ const o = {}; Object.keys(RAW).forEach(function(k){ o[k] = RAW[k].map(function(p, i){ return {id:k+'-'+i, deck:k, front:p[0], back:p[1], ivl:IVL[i % IVL.length]}; }); }); return o; }
+function sizeCls(t){ const n = (t || '').length; return n > 120 ? 'sm' : (n > 48 ? 'md' : ''); }
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || '').trim()); }
+function fmtNum(n){ return Number(n || 0).toLocaleString('en-US'); }
+function initialsOf(t){ const w = String(t || '').replace(/[^A-Za-zÀ-ÿ0-9 ]/g, ' ').split(/\s+/).filter(Boolean); return (((w[0] || '')[0] || '') + ((w[1] || '')[0] || '')).toUpperCase() || 'D'; }
+function lastLabel(n){ if (n === null || n === undefined) return 'Not studied yet'; if (n === 0) return 'Studied today'; if (n === 1) return 'Yesterday'; if (n < 7) return n + ' days ago'; if (n < 14) return '1 week ago'; return Math.floor(n / 7) + ' weeks ago'; }
+function fmtClock(ms){ const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function fmtDur(ms){ const s = Math.max(1, Math.round(ms / 1000)); if (s < 60) return s + 's'; const m = Math.floor(s / 60); return m + 'm ' + String(s % 60).padStart(2, '0') + 's'; }
+function fmtHM(min){ const h = Math.floor(min / 60), m = min % 60; return h ? (h + 'h ' + m + 'm') : (m + 'm'); }
+function fmtSize(b){ return b < 1024 ? (b + ' B') : (b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB'); }
+function emptyImp(){ return {source:'paste', text:'', fileName:'', fileSize:'', delim:'auto', header:false, frontCol:0, backCol:1, issuesOnly:false}; }
+function splitLine(line, d){
+  if (d !== ',') return line.split(d).map(function(s){ return s.trim(); });
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') { q = false; } else { cur += ch; } }
+    else if (ch === '"') { q = true; } else if (ch === ',') { out.push(cur.trim()); cur = ''; } else { cur += ch; }
+  }
+  out.push(cur.trim()); return out;
+}
+function detectDelim(lines){
+  let t = 0, s = 0, c = 0;
+  lines.forEach(function(l){ if (l.indexOf('\t') >= 0) t++; if (l.indexOf(';') >= 0) s++; if (l.indexOf(',') >= 0) c++; });
+  if (t > 0 && t >= s && t >= c) return '\t';
+  if (s > 0 && s >= c * 0.5) return ';';
+  if (c > 0) return ',';
+  return ';';
+}
+const DELIM_NAME = {';':'Semicolon', ',':'Comma', '\t':'Tab'};
+function parseImport(imp){
+  const raw = (imp.text || '').split(/\r?\n/);
+  const lines = [];
+  raw.forEach(function(l, i){ const t = l.trim(); if (!t || t.charAt(0) === '#') return; lines.push({n:i + 1, l:l}); });
+  const d = imp.delim === 'auto' ? detectDelim(lines.map(function(x){ return x.l; })) : ({semicolon:';', comma:',', tab:'\t'})[imp.delim];
+  let header = null, body = lines;
+  if (imp.header && lines.length) { header = splitLine(lines[0].l, d); body = lines.slice(1); }
+  const parsed = body.map(function(x){ return {n:x.n, raw:x.l.trim(), cols:splitLine(x.l, d)}; });
+  let colCount = 2; if (header) colCount = Math.max(colCount, header.length);
+  parsed.forEach(function(p){ if (p.cols.length > colCount) colCount = p.cols.length; });
+  const fc = Number(imp.frontCol), bc = Number(imp.backCol);
+  const rows = parsed.map(function(p){
+    const f = (p.cols[fc] || '').trim(), b = (p.cols[bc] || '').trim();
+    let status = 'ok', msg = 'Ready';
+    if (p.cols.length < 2) { status = 'error'; msg = 'No separator found'; }
+    else if (!f) { status = 'error'; msg = 'Front is empty'; }
+    else if (!b) { status = 'error'; msg = 'Back is empty'; }
+    else if (p.cols.length > 2) { status = 'warn'; msg = 'Extra column ignored'; }
+    return {n:p.n, front:p.cols.length < 2 ? p.raw : f, back:p.cols.length < 2 ? '' : b, status:status, msg:msg};
+  });
+  const columns = [];
+  for (let i = 0; i < colCount; i++) {
+    const sample = parsed[0] ? (parsed[0].cols[i] || '') : '';
+    const name = header && header[i] ? header[i] : ('Column ' + (i + 1));
+    columns.push({i:String(i), label: header && header[i] ? (name + ' (column ' + (i + 1) + ')') : name, sample:sample});
+  }
+  const ok = rows.filter(function(r){ return r.status === 'ok'; }).length;
+  const warn = rows.filter(function(r){ return r.status === 'warn'; }).length;
+  const err = rows.filter(function(r){ return r.status === 'error'; }).length;
+  return {rows:rows, ok:ok, warn:warn, err:err, delim:d, columns:columns, sameCol: fc === bc};
+}
+function buildHeat(){
+  const today = new Date(2026, 9, 16);
+  const dow = (today.getDay() + 6) % 7;
+  const start = new Date(2026, 9, 16 - (17 * 7 + dow));
+  let seed = 11; const rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const cells = []; let studied = 0, total = 0;
+  for (let i = 0; i < 18 * 7; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const diff = Math.round((today - d) / 86400000);
+    if (diff < 0) { cells.push({cls:'hm future', title:''}); continue; }
+    total++;
+    let lvl;
+    if (diff < 23) lvl = 1 + Math.floor(rnd() * 3.99);
+    else { const r = rnd(); lvl = r < 0.17 ? 0 : (r < 0.38 ? 1 : (r < 0.7 ? 2 : (r < 0.9 ? 3 : 4))); }
+    if (diff === 0) lvl = 2;
+    const n = lvl === 0 ? 0 : [0, 10, 26, 44, 70][lvl] + Math.floor(rnd() * 12);
+    if (lvl > 0) studied++;
+    const label = DAYS[d.getDay()].slice(0, 3) + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+    cells.push({cls:'hm l' + lvl, title: lvl ? (label + ' — ' + n + ' cards') : (label + ' — no reviews')});
+  }
+  return {cells:cells, studied:studied, total:total, pct:Math.round(studied / total * 100), aria:'Calendar heatmap: studied on ' + studied + ' of the last ' + total + ' days, with a current streak of 23 days.'};
+}
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.heat = buildHeat();
+    this.state = this.initState(props.startScreen || 'dashboard');
+    this.setStudyEl = (el) => { this.studyEl = el; if (el) { try { el.focus({preventScroll:true}); } catch (e) {} } };
+    this.setMainEl = (el) => { this.mainEl = el; };
+  }
+  componentDidMount(){
+    this.tick = setInterval(() => { const s = this.state.sess; if (this.state.screen === 'study' && s && !s.paused) this.forceUpdate(); }, 1000);
+  }
+  componentWillUnmount(){ clearInterval(this.tick); clearTimeout(this.tt); clearTimeout(this.t1); clearTimeout(this.t2); }
+  componentDidUpdate(prevProps, prevState){
+    if (prevProps.startScreen !== this.props.startScreen) { this.setState(this.initState(this.props.startScreen || 'dashboard')); return; }
+    if (prevState.screen !== this.state.screen && this.mainEl) this.mainEl.scrollTop = 0;
+    if (this.state.screen === 'study' && this.studyEl && !this.state.modal) {
+      const a = document.activeElement;
+      if (!a || a === document.body || !this.studyEl.contains(a)) { try { this.studyEl.focus({preventScroll:true}); } catch (e) {} }
+    }
+  }
+
+  initState(start){
+    const s = {
+      screen:'dashboard', authMode:'login',
+      su:{name:'', email:'', pw:'', pw2:'', terms:false}, suShow:false, suShow2:false, suTried:false, suLoading:false,
+      li:{email:'maya.costa@example.com', pw:'', remember:true}, liShow:false, liTried:false, liStatus:'idle',
+      fp:{email:'', tried:false, status:'idle'},
+      user:{name:'Maya Costa', email:'maya.costa@example.com'}, pf:{name:'Maya Costa', email:'maya.costa@example.com'},
+      decks:clone(DECKS0), cards:buildCards(), reviewedToday:46, studyMin:3680, streak:23, sessions:clone(SESSIONS0),
+      dashLoading:false, q:'', sort:'recent', filter:'all', view:'grid', menuFor:null, modal:null,
+      deckId:'es', tab:'cards', sel:0, draft:{front:'', back:''}, dirty:false, edTried:false, pvBack:false, edMsg:'',
+      imp:emptyImp(), dragOver:false, sess:null, summary:null, returnTo:'dashboard',
+      prefs:{newPerDay:20, goal:80, showIvl:true, anim:true, reminders:true}, toast:null
+    };
+    if (start === 'login' || start === 'signup' || start === 'forgot') { s.screen = 'auth'; s.authMode = start; }
+    else if (start === 'empty') { Object.assign(s, {decks:[], cards:{}, reviewedToday:0, studyMin:0, streak:0, sessions:[]}); }
+    else if (start === 'decks' || start === 'settings') { s.screen = start; }
+    else if (start === 'editor' || start === 'import') {
+      s.screen = 'editor'; s.deckId = 'es'; s.tab = start === 'import' ? 'import' : 'cards';
+      s.sel = 2; s.draft = {front:s.cards.es[2].front, back:s.cards.es[2].back};
+      if (start === 'import') s.imp = Object.assign(emptyImp(), {text:SAMPLE_PASTE});
+    }
+    else if (start === 'study' || start === 'study-revealed') {
+      s.screen = 'study'; s.sess = this.makeSession(s, 'es');
+      if (start === 'study-revealed') { Object.assign(s.sess, {idx:3, reviewed:3, flipped:true, r:{again:0, hard:1, good:2, easy:0}, start:Date.now() - 72000}); }
+    }
+    else if (start === 'complete') {
+      s.screen = 'complete';
+      s.summary = {title:'Spanish — Core Vocabulary', deckId:'es', reviewed:12, r:{again:2, hard:2, good:6, easy:2}, ms:402000, acc:83, completed:true};
+    }
+    return s;
+  }
+
+  makeSession(st, deckId){
+    let cards = [], title;
+    if (deckId) { const d = st.decks.find(function(x){ return x.id === deckId; }); cards = (st.cards[deckId] || []).slice(0, 10); title = d ? d.title : 'Study'; }
+    else {
+      title = 'Today’s reviews';
+      st.decks.filter(function(d){ return d.due > 0; }).sort(function(a, b){ return b.due - a.due; }).slice(0, 4).forEach(function(d){ cards = cards.concat((st.cards[d.id] || []).slice(0, 3)); });
+    }
+    return {deckId:deckId || null, title:title, mixed:!deckId, queue:cards.map(function(c){ return Object.assign({}, c); }), idx:0, flipped:false, paused:false, autoPaused:false, start:Date.now(), pausedAt:0, pausedTotal:0, r:{again:0, hard:0, good:0, easy:0}, requeued:{}, reviewed:0, perDeck:{}};
+  }
+  elapsed(s){ const now = s.paused ? s.pausedAt : Date.now(); return Math.max(0, now - s.start - s.pausedTotal); }
+
+  showToast(msg, kind, actionLabel, action){
+    clearTimeout(this.tt);
+    this.toastFn = action || null;
+    this.setState({toast:{msg:msg, kind:kind || 'success', actionLabel:actionLabel || ''}});
+    this.tt = setTimeout(() => this.setState({toast:null}), actionLabel ? 5000 : 3000);
+  }
+  go(screen){ this.setState({screen:screen, menuFor:null, modal:null}); }
+  deckById(id){ return this.state.decks.find(function(d){ return d.id === id; }); }
+  bumpDeck(decks, id, patch){ return decks.map(function(d){ return d.id === id ? Object.assign({}, d, patch(d)) : d; }); }
+
+  // ---- study
+  startStudy(deckId){
+    const st = this.state;
+    const sess = this.makeSession(st, deckId);
+    if (!sess.queue.length) {
+      if (deckId) { this.openEditor(deckId, 'cards'); this.showToast('Add a few cards before studying this deck', 'neutral'); }
+      else this.showToast('You’re all caught up — nothing is due right now', 'neutral');
+      return;
+    }
+    const back = (st.screen === 'study' || st.screen === 'complete') ? st.returnTo : st.screen;
+    this.setState({screen:'study', sess:sess, modal:null, menuFor:null, returnTo:back === 'auth' ? 'dashboard' : back});
+  }
+  flip(){ const s = this.state.sess; if (!s || s.flipped || s.paused) return; this.setState({sess:Object.assign({}, s, {flipped:true})}); }
+  togglePause(){
+    const s = this.state.sess; if (!s) return;
+    if (s.paused) this.setState({sess:Object.assign({}, s, {paused:false, autoPaused:false, pausedTotal:s.pausedTotal + (Date.now() - s.pausedAt)})});
+    else this.setState({sess:Object.assign({}, s, {paused:true, pausedAt:Date.now()})});
+  }
+  rate(k){
+    const s = this.state.sess; if (!s || !s.flipped || s.paused) return;
+    const card = s.queue[s.idx];
+    const r = Object.assign({}, s.r); r[k] += 1;
+    const queue = s.queue.slice(); const requeued = Object.assign({}, s.requeued);
+    if (k === 'again' && !requeued[card.id]) { requeued[card.id] = true; queue.push(Object.assign({}, card, {ivl:['<1m','6m','10m','1d']})); }
+    const perDeck = Object.assign({}, s.perDeck); perDeck[card.deck] = (perDeck[card.deck] || 0) + 1;
+    const next = Object.assign({}, s, {r:r, queue:queue, requeued:requeued, perDeck:perDeck, idx:s.idx + 1, flipped:false, reviewed:s.reviewed + 1});
+    if (next.idx >= queue.length) this.finish(next, true); else this.setState({sess:next});
+  }
+  finish(s, completed){
+    const st = this.state; const ms = this.elapsed(s);
+    const decks = st.decks.map(function(d){ const n = s.perDeck[d.id]; return n ? Object.assign({}, d, {due:Math.max(0, d.due - n), lastDays:0, mastery:Math.min(100, d.mastery + 1)}) : d; });
+    const acc = s.reviewed ? Math.round((s.reviewed - s.r.again) / s.reviewed * 100) : 0;
+    const summary = {title:s.title, deckId:s.deckId, reviewed:s.reviewed, r:s.r, ms:ms, acc:acc, completed:completed};
+    const sessions = [{title:s.title, when:'Just now', cards:s.reviewed, acc:acc, time:Math.max(1, Math.round(ms / 60000)) + 'm'}].concat(st.sessions).slice(0, 6);
+    const streak = (st.reviewedToday === 0 && s.reviewed > 0) ? st.streak + 1 : st.streak;
+    this.setState({decks:decks, summary:summary, sessions:sessions, streak:streak, reviewedToday:st.reviewedToday + s.reviewed, studyMin:st.studyMin + Math.max(1, Math.round(ms / 60000)), sess:null, modal:null, screen:completed ? 'complete' : st.returnTo});
+    if (!completed) this.showToast('Session saved · ' + s.reviewed + (s.reviewed === 1 ? ' card' : ' cards') + ' reviewed', 'success');
+  }
+  requestExit(){
+    const s = this.state.sess; if (!s) return;
+    if (s.reviewed === 0) { this.setState({screen:this.state.returnTo || 'dashboard', sess:null, modal:null}); return; }
+    const paused = s.paused ? s : Object.assign({}, s, {paused:true, pausedAt:Date.now(), autoPaused:true});
+    this.setState({sess:paused, modal:{type:'exit'}});
+  }
+  keepStudying(){
+    const s = this.state.sess;
+    if (s && s.autoPaused) this.setState({modal:null, sess:Object.assign({}, s, {paused:false, autoPaused:false, pausedTotal:s.pausedTotal + (Date.now() - s.pausedAt)})});
+    else this.setState({modal:null});
+  }
+  onStudyKey(e){
+    const k = e.key; const s = this.state.sess; if (!s) return;
+    const tag = e.target && e.target.tagName;
+    if ((k === 'Enter' || k === ' ') && tag === 'BUTTON' && e.target !== this.studyEl) return;
+    if (this.state.modal) { if (k === 'Escape') { e.preventDefault(); this.keepStudying(); } return; }
+    if (k === 'Escape') { e.preventDefault(); this.requestExit(); return; }
+    if (k === 'p' || k === 'P') { e.preventDefault(); this.togglePause(); return; }
+    if (s.paused) { if (k === ' ' || k === 'Enter') { e.preventDefault(); this.togglePause(); } return; }
+    if (!s.flipped) { if (k === ' ' || k === 'Enter') { e.preventDefault(); this.flip(); } return; }
+    const map = {'1':'again', '2':'hard', '3':'good', '4':'easy'};
+    if (map[k]) { e.preventDefault(); this.rate(map[k]); }
+    else if (k === ' ' || k === 'Enter') { e.preventDefault(); this.rate('good'); }
+  }
+
+  // ---- editor
+  openEditor(id, tab, newCard){
+    const cards = this.state.cards[id] || [];
+    const sel = (newCard || !cards.length) ? -1 : 0;
+    const draft = sel === 0 ? {front:cards[0].front, back:cards[0].back} : {front:'', back:''};
+    this.setState({screen:'editor', deckId:id, tab:tab || 'cards', sel:sel, draft:draft, dirty:false, edTried:false, pvBack:false, edMsg:'', imp:emptyImp(), menuFor:null, modal:null});
+  }
+  autosave(){
+    const st = this.state; if (!st.dirty || st.sel < 0) return null;
+    const f = st.draft.front.trim(), b = st.draft.back.trim(); if (!f || !b) return null;
+    const list = (st.cards[st.deckId] || []).slice(); list[st.sel] = Object.assign({}, list[st.sel], {front:f, back:b});
+    const cards = Object.assign({}, st.cards); cards[st.deckId] = list; return cards;
+  }
+  selectCard(i){
+    const saved = this.autosave(); const cards = saved || this.state.cards;
+    const list = cards[this.state.deckId] || []; const c = list[i]; if (!c) return;
+    this.setState({cards:cards, sel:i, draft:{front:c.front, back:c.back}, dirty:false, edTried:false, pvBack:false, edMsg:saved ? 'Previous card saved' : ''});
+  }
+  newCard(){ const saved = this.autosave(); this.setState({cards:saved || this.state.cards, sel:-1, draft:{front:'', back:''}, dirty:false, edTried:false, pvBack:false, edMsg:saved ? 'Previous card saved' : ''}); }
+  saveCard(){
+    const st = this.state; const f = st.draft.front.trim(), b = st.draft.back.trim();
+    if (!f || !b) { this.setState({edTried:true}); return; }
+    const list = (st.cards[st.deckId] || []).slice(); const cards = Object.assign({}, st.cards);
+    if (st.sel === -1) {
+      list.push({id:uid('c'), deck:st.deckId, front:f, back:b, ivl:NEW_IVL}); cards[st.deckId] = list;
+      const decks = this.bumpDeck(st.decks, st.deckId, function(d){ return {cards:d.cards + 1, due:d.due + 1}; });
+      const total = (decks.find(function(d){ return d.id === st.deckId; }) || {}).cards;
+      this.setState({cards:cards, decks:decks, draft:{front:'', back:''}, dirty:false, edTried:false, pvBack:false, edMsg:'Card ' + fmtNum(total) + ' added — write the next one'});
+    } else {
+      list[st.sel] = Object.assign({}, list[st.sel], {front:f, back:b}); cards[st.deckId] = list;
+      this.setState({cards:cards, dirty:false, edTried:false, edMsg:'Changes saved'});
+    }
+  }
+  dupCard(){
+    const st = this.state; if (st.sel < 0) return;
+    const list = (st.cards[st.deckId] || []).slice(); const src = Object.assign({}, list[st.sel], {front:st.draft.front, back:st.draft.back});
+    const copy = Object.assign({}, src, {id:uid('c'), ivl:NEW_IVL}); list.splice(st.sel + 1, 0, copy);
+    const cards = Object.assign({}, st.cards); cards[st.deckId] = list;
+    this.setState({cards:cards, decks:this.bumpDeck(st.decks, st.deckId, function(d){ return {cards:d.cards + 1, due:d.due + 1}; }), sel:st.sel + 1, draft:{front:copy.front, back:copy.back}, dirty:false, edMsg:'Card duplicated — edit the copy'});
+  }
+  confirmDelCard(){
+    const st = this.state; const list = (st.cards[st.deckId] || []).slice(); list.splice(st.sel, 1);
+    const cards = Object.assign({}, st.cards); cards[st.deckId] = list;
+    const sel = list.length ? Math.min(st.sel, list.length - 1) : -1;
+    const draft = sel >= 0 ? {front:list[sel].front, back:list[sel].back} : {front:'', back:''};
+    this.setState({cards:cards, decks:this.bumpDeck(st.decks, st.deckId, function(d){ return {cards:Math.max(0, d.cards - 1)}; }), sel:sel, draft:draft, dirty:false, modal:null, edMsg:''});
+    this.showToast('Card deleted', 'neutral');
+  }
+
+  // ---- decks
+  openCreate(after){ this.setState({menuFor:null, modal:{type:'deck', mode:'create', title:'', desc:'', tag:'Languages', tried:false, after:after || 'cards'}}); }
+  openEdit(id){ const d = this.deckById(id); if (!d) return; this.setState({menuFor:null, modal:{type:'deck', mode:'edit', id:id, title:d.title, desc:d.desc, tag:d.tag, tried:false}}); }
+  submitDeck(e){
+    if (e) e.preventDefault();
+    const st = this.state; const m = st.modal; const title = (m.title || '').trim();
+    if (!title) { this.setState({modal:Object.assign({}, m, {tried:true})}); return; }
+    if (m.mode === 'create') {
+      const id = uid('d');
+      const deck = {id:id, title:title, desc:(m.desc || '').trim() || 'No description yet.', tag:m.tag, cards:0, due:0, mastery:0, lastDays:null, color:COLORS[st.decks.length % COLORS.length]};
+      const cards = Object.assign({}, st.cards); cards[id] = [];
+      this.setState({decks:[deck].concat(st.decks), cards:cards, modal:null}, () => { this.openEditor(id, m.after === 'import' ? 'import' : 'cards', true); });
+      this.showToast('Deck “' + title + '” created');
+    } else {
+      this.setState({decks:this.bumpDeck(st.decks, m.id, function(){ return {title:title, desc:(m.desc || '').trim(), tag:m.tag}; }), modal:null});
+      this.showToast('Deck details saved');
+    }
+  }
+  confirmDelDeck(){
+    const st = this.state; const id = st.modal.id; const idx = st.decks.findIndex(function(d){ return d.id === id; }); const deck = st.decks[idx];
+    const decks = st.decks.filter(function(d){ return d.id !== id; });
+    this.setState({decks:decks, modal:null, menuFor:null, screen:st.screen === 'editor' && st.deckId === id ? 'decks' : st.screen});
+    this.showToast('“' + deck.title + '” deleted', 'neutral', 'Undo', () => {
+      const cur = this.state.decks.slice(); cur.splice(Math.min(idx, cur.length), 0, deck);
+      this.setState({decks:cur, toast:null}); this.showToast('Deck restored');
+    });
+  }
+
+  // ---- import
+  setImp(patch){ this.setState({imp:Object.assign({}, this.state.imp, patch)}); }
+  readFile(file){
+    if (!file) return;
+    if (!/\.(csv|tsv|txt)$/i.test(file.name)) { this.showToast('Unsupported file — use .csv, .tsv or .txt', 'error'); return; }
+    if (file.size > 5 * 1048576) { this.showToast('That file is larger than 5 MB', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      this.setImp({text:String(reader.result || ''), fileName:file.name, fileSize:fmtSize(file.size), delim:ext === 'tsv' ? 'tab' : (ext === 'csv' ? 'comma' : 'auto'), header:false, frontCol:0, backCol:1, issuesOnly:false});
+      this.setState({dragOver:false});
+    };
+    reader.onerror = () => this.showToast('Couldn’t read that file. Try saving it as UTF-8.', 'error');
+    reader.readAsText(file);
+  }
+  confirmImport(parsed){
+    const st = this.state; const good = parsed.rows.filter(function(r){ return r.status !== 'error'; });
+    if (!good.length || parsed.sameCol) return;
+    const list = (st.cards[st.deckId] || []).concat(good.map(function(r){ return {id:uid('c'), deck:st.deckId, front:r.front, back:r.back, ivl:NEW_IVL}; }));
+    const cards = Object.assign({}, st.cards); cards[st.deckId] = list;
+    const decks = this.bumpDeck(st.decks, st.deckId, function(d){ return {cards:d.cards + good.length, due:d.due + good.length}; });
+    const sel = list.length - good.length;
+    this.setState({cards:cards, decks:decks, tab:'cards', imp:emptyImp(), sel:sel, draft:{front:list[sel].front, back:list[sel].back}, dirty:false, edMsg:''});
+    this.showToast(good.length + ' cards imported' + (parsed.err ? ' · ' + parsed.err + ' skipped' : ''));
+  }
+
+  renderVals(){
+    const st = this.state; const self = this;
+    const val = function(e){ return e.target.type === 'checkbox' ? e.target.checked : e.target.value; };
+    const decks = st.decks;
+    const firstName = (st.user.name || 'there').split(' ')[0];
+    const inits = initialsOf(st.user.name);
+    const totalCards = decks.reduce(function(a, d){ return a + d.cards; }, 0);
+    const totalDue = decks.reduce(function(a, d){ return a + d.due; }, 0);
+    const scr = st.screen;
+    const isShell = scr !== 'auth' && scr !== 'study' && scr !== 'complete';
+    const hasDecks = decks.length > 0;
+
+    // ---- auth
+    const su = st.su; const suE = st.suTried ? this.validateSignup(su) : {};
+    const sc = function(err, v){ return err ? 'invalid' : (st.suTried && v ? 'valid' : ''); };
+    const strength = (function(pw){ let s = 0; if (pw.length >= 8) s++; if (/\d/.test(pw)) s++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++; if (/[^A-Za-z0-9]/.test(pw) || pw.length >= 14) s++; return pw.length ? Math.max(1, s) : 0; })(su.pw);
+    const setSu = function(k){ return function(e){ self.setState({su:Object.assign({}, self.state.su, (function(){ const o = {}; o[k] = val(e); return o; })())}); }; };
+    const suVals = {
+      name:su.name, email:su.email, pw:su.pw, pw2:su.pw2, terms:su.terms,
+      nameErr:suE.name || '', emailErr:suE.email || '', pwErr:suE.pw || '', pw2Err:suE.pw2 || '', termsErr:suE.terms || '',
+      nameCls:sc(suE.name, su.name), emailCls:sc(suE.email, su.email), pwCls:sc(suE.pw, su.pw), pw2Cls:sc(suE.pw2, su.pw2),
+      nameInvalid:!!suE.name, emailInvalid:!!suE.email, pwInvalid:!!suE.pw, pw2Invalid:!!suE.pw2,
+      pw2Match:!!su.pw2 && su.pw2 === su.pw && su.pw.length >= 8,
+      onName:setSu('name'), onEmail:setSu('email'), onPw:setSu('pw'), onPw2:setSu('pw2'), onTerms:setSu('terms'),
+      pwType:st.suShow ? 'text' : 'password', pw2Type:st.suShow2 ? 'text' : 'password',
+      pwIcon:st.suShow ? IC.eyeOff : IC.eye, pw2Icon:st.suShow2 ? IC.eyeOff : IC.eye,
+      pwToggleLabel:st.suShow ? 'Hide password' : 'Show password', pw2ToggleLabel:st.suShow2 ? 'Hide password' : 'Show password',
+      togglePw:function(){ self.setState({suShow:!self.state.suShow}); }, togglePw2:function(){ self.setState({suShow2:!self.state.suShow2}); },
+      segs:[0, 1, 2, 3].map(function(i){ return {cls:i < strength ? 's' + strength : ''}; }),
+      strengthLabel:['—', 'Weak', 'Fair', 'Good', 'Strong'][strength],
+      loading:st.suLoading, idle:!st.suLoading,
+      submit:function(e){
+        e.preventDefault(); const errs = self.validateSignup(self.state.su);
+        if (Object.keys(errs).length) { self.setState({suTried:true}); return; }
+        self.setState({suTried:true, suLoading:true});
+        self.t1 = setTimeout(function(){
+          const f = self.state.su;
+          self.setState({suLoading:false, screen:'dashboard', user:{name:f.name.trim(), email:f.email.trim()}, pf:{name:f.name.trim(), email:f.email.trim()}, decks:[], cards:{}, reviewedToday:0, studyMin:0, streak:0, sessions:[], dashLoading:false});
+          self.showToast('Account created — welcome to Memora');
+        }, 1200);
+      }
+    };
+    const li = st.li; const liE = {};
+    if (st.liTried) { if (!emailOk(li.email)) liE.email = li.email ? 'Enter a valid email address' : 'Enter your email address'; if (!li.pw) liE.pw = 'Enter your password'; }
+    const setLi = function(k){ return function(e){ const o = Object.assign({}, self.state.li); o[k] = val(e); self.setState({li:o, liStatus:self.state.liStatus === 'error' ? 'idle' : self.state.liStatus}); }; };
+    const liVals = {
+      email:li.email, pw:li.pw, remember:li.remember,
+      emailErr:liE.email || '', pwErr:liE.pw || '', emailCls:liE.email || st.liStatus === 'error' ? 'invalid' : '', pwCls:liE.pw || st.liStatus === 'error' ? 'invalid' : '',
+      emailInvalid:!!liE.email, pwInvalid:!!liE.pw,
+      onEmail:setLi('email'), onPw:setLi('pw'), onRemember:setLi('remember'),
+      pwType:st.liShow ? 'text' : 'password', pwIcon:st.liShow ? IC.eyeOff : IC.eye, pwToggleLabel:st.liShow ? 'Hide password' : 'Show password',
+      togglePw:function(){ self.setState({liShow:!self.state.liShow}); },
+      isLoading:st.liStatus === 'loading', isSuccess:st.liStatus === 'success', isError:st.liStatus === 'error', isIdle:st.liStatus === 'idle' || st.liStatus === 'error',
+      busy:st.liStatus === 'loading' || st.liStatus === 'success',
+      submit:function(e){
+        e.preventDefault(); const l = self.state.li;
+        if (!emailOk(l.email) || !l.pw) { self.setState({liTried:true}); return; }
+        self.setState({liTried:true, liStatus:'loading'});
+        self.t1 = setTimeout(function(){
+          if (self.state.li.pw.length < 8) { self.setState({liStatus:'error'}); return; }
+          self.setState({liStatus:'success'});
+          self.t2 = setTimeout(function(){
+            self.setState({screen:'dashboard', liStatus:'idle', dashLoading:true, li:Object.assign({}, self.state.li, {pw:''}), liTried:false});
+            self.t1 = setTimeout(function(){ self.setState({dashLoading:false}); }, 900);
+          }, 700);
+        }, 1100);
+      }
+    };
+    const fp = st.fp;
+    const fpErr = fp.tried && !emailOk(fp.email) ? (fp.email ? 'Enter a valid email address' : 'Enter your email address') : '';
+    const fpVals = {
+      email:fp.email, err:fpErr, cls:fpErr ? 'invalid' : '', sent:fp.status === 'sent', loading:fp.status === 'loading', idle:fp.status !== 'loading',
+      btnLabel:fp.status === 'sent' ? 'Resend link' : 'Send reset link',
+      onEmail:function(e){ self.setState({fp:Object.assign({}, self.state.fp, {email:e.target.value})}); },
+      submit:function(e){
+        e.preventDefault(); const f = self.state.fp;
+        if (!emailOk(f.email)) { self.setState({fp:Object.assign({}, f, {tried:true})}); return; }
+        self.setState({fp:Object.assign({}, f, {tried:true, status:'loading'})});
+        self.t1 = setTimeout(function(){ self.setState({fp:Object.assign({}, self.state.fp, {status:'sent'})}); }, 1000);
+      }
+    };
+
+    // ---- nav
+    const navActive = scr === 'editor' ? 'decks' : scr;
+    const nav = [
+      {id:'dashboard', label:'Dashboard', short:'Home', icon:IC.home},
+      {id:'decks', label:'Decks', short:'Decks', icon:IC.decks},
+      {id:'study', label:'Study', short:'Study', icon:IC.play, count:totalDue ? String(totalDue) : ''},
+      {id:'settings', label:'Settings', short:'Account', icon:IC.settings}
+    ].map(function(n){
+      const on = navActive === n.id;
+      return Object.assign({count:''}, n, {cls:on ? 'active' : '', bcls:(on ? 'active' : '') + (n.id === 'study' ? ' primary' : ''), current:on ? 'page' : undefined,
+        go:function(){ if (n.id === 'study') self.startStudy(null); else self.go(n.id); }});
+    });
+    const recentSort = function(a, b){ const x = a.lastDays === null ? 999 : a.lastDays, y = b.lastDays === null ? 999 : b.lastDays; return x - y; };
+    const sideDecks = decks.slice().sort(recentSort).slice(0, 5).map(function(d){ return {title:d.title, color:d.color, due:d.due ? String(d.due) : '', open:function(){ self.openEditor(d.id, 'cards'); }}; });
+
+    // ---- dashboard
+    const goal = Number(st.prefs.goal) || 80;
+    const goalPct = Math.min(100, Math.round(st.reviewedToday / goal * 100));
+    const dueDecks = decks.filter(function(d){ return d.due > 0; });
+    const nextDeck = dueDecks.slice().sort(function(a, b){ return b.due - a.due; })[0];
+    const mins = Math.max(1, Math.round(totalDue * 8 / 60));
+    const week = WEEK0.map(function(w){ return w.today ? Object.assign({}, w, {v:st.reviewedToday}) : w; });
+    const wMax = Math.max(80, Math.ceil(Math.max.apply(null, week.map(function(w){ return w.v; })) / 20) * 20);
+    const weekTotal = week.reduce(function(a, w){ return a + w.v; }, 0);
+    const att = decks.filter(function(d){ return (d.lastDays !== null && d.lastDays >= 7) || (d.due >= 15 && d.lastDays >= 1) || (d.cards > 0 && d.mastery < 35 && d.lastDays !== null); })
+      .map(function(d){
+        const parts = []; if (d.due) parts.push(d.due + ' overdue'); if (d.lastDays >= 7) parts.push('not studied in ' + (d.lastDays >= 14 ? Math.floor(d.lastDays / 7) + ' weeks' : d.lastDays + ' days')); else if (d.lastDays >= 1) parts.push('last studied ' + lastLabel(d.lastDays).toLowerCase()); if (d.mastery < 35) parts.push(d.mastery + '% mastered');
+        return {d:d, score:d.due + (d.lastDays || 0) * 3 + (d.mastery < 35 ? 20 : 0), reason:parts.join(' · ')};
+      }).sort(function(a, b){ return b.score - a.score; }).slice(0, 3)
+      .map(function(x){ return {title:x.d.title, color:x.d.color, initials:initialsOf(x.d.title), reason:x.reason.charAt(0).toUpperCase() + x.reason.slice(1), study:function(){ self.startStudy(x.d.id); }}; });
+    const lo = 300, hi = 900;
+    const lpts = MASTERED.map(function(m, i){ return {x:(i + 0.5) / MASTERED.length * 100, y:40 - (m.v - lo) / (hi - lo) * 40}; });
+    const lineVals = {
+      points:lpts.map(function(p){ return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' '),
+      area:lpts.map(function(p){ return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + ' ' + lpts[lpts.length - 1].x.toFixed(2) + ',40 ' + lpts[0].x.toFixed(2) + ',40',
+      cols:MASTERED.map(function(m, i){ return {v:m.v, label:m.label, short:(i % 2 === 1 || i === MASTERED.length - 1) ? m.label : '', pct:((m.v - lo) / (hi - lo) * 100).toFixed(1)}; }),
+      last:fmtNum(MASTERED[MASTERED.length - 1].v), gain:MASTERED[MASTERED.length - 1].v - MASTERED[0].v, firstLabel:MASTERED[0].label,
+      aria:'Line chart of mastered cards, rising from ' + MASTERED[0].v + ' to ' + MASTERED[MASTERED.length - 1].v + ' over 8 weeks.'
+    };
+    const empty = !hasDecks;
+    const tiles = [
+      {label:'Total flashcards', icon:IC.layers, value:fmtNum(totalCards), note:empty ? 'Create a deck to begin' : ('Across ' + decks.length + (decks.length === 1 ? ' deck' : ' decks'))},
+      {label:'Due for review', icon:IC.clock, value:fmtNum(totalDue), note:totalDue ? ('≈ ' + mins + ' min to clear') : 'Nothing due'},
+      {label:'Reviewed today', icon:IC.check, value:String(st.reviewedToday), note:goalPct + '% of daily goal'},
+      {label:'Study streak', icon:IC.flame, value:st.streak + (st.streak === 1 ? ' day' : ' days'), note:empty ? 'Study once to start one' : 'Longest: 31 days'},
+      {label:'Total study time', icon:IC.trend, value:fmtHM(st.studyMin), note:empty ? 'Tracked automatically' : '4h 52m this week', cls:'wide'}
+    ];
+    const hour = new Date().getHours();
+    const dash = {
+      reviewed:st.reviewedToday, goal:goal, goalPct:goalPct, tiles:tiles, noneDue:totalDue === 0,
+      heroTitle:totalDue ? (fmtNum(totalDue) + ' cards due') : 'All caught up',
+      heroText:totalDue ? ('About ' + mins + ' minutes across ' + dueDecks.length + (dueDecks.length === 1 ? ' deck' : ' decks') + '. Review today to keep your ' + st.streak + '-day streak going.') : 'Nothing is due right now. New reviews unlock tomorrow morning — or add new cards to a deck.',
+      heroHint:nextDeck ? ('Starts with ' + nextDeck.title + ' · ' + nextDeck.due + ' due') : 'Come back tomorrow',
+      weekTotal:fmtNum(weekTotal) + ' cards', weekAria:'Bar chart of cards reviewed per day this week: ' + week.map(function(w){ return w.d + ' ' + w.v; }).join(', ') + '.',
+      gridlines:[{label:String(wMax), cls:''}, {label:String(wMax / 2), cls:''}, {label:'0', cls:'base'}],
+      bars:week.map(function(w){ return {label:w.today ? 'Today' : w.d, v:w.v, pct:(w.v / wMax * 100).toFixed(1), cls:w.today ? 'today' : '', sub:w.date + ' · ' + w.m + ' min', aria:w.date + ': ' + w.v + ' cards in ' + w.m + ' minutes'}; }),
+      sessions:st.sessions.map(function(s){ return Object.assign({}, s, {accCls:s.acc >= 85 ? 'badge-ok' : (s.acc >= 75 ? 'badge-muted' : 'badge-warn')}); }),
+      sessionCount:st.sessions.length,
+      att:att, attCount:String(att.length), hasAtt:att.length > 0, noAtt:att.length === 0,
+      insight:att.length ? ('Start with ' + att[0].title + ': clearing it first does the most for your retention this week.') : '',
+      progress:decks.slice().sort(recentSort).slice(0, 6).map(function(d){ return {title:d.title, color:d.color, mastery:d.mastery, open:function(){ self.openEditor(d.id, 'cards'); }}; })
+    };
+
+    // ---- decks page
+    const q = st.q.trim().toLowerCase();
+    const isAtt = function(d){ return (d.lastDays !== null && d.lastDays >= 7) || (d.due >= 15 && d.lastDays >= 1) || (d.cards > 0 && d.mastery < 35 && d.lastDays !== null); };
+    const fdefs = [
+      {id:'all', label:'All decks', test:function(){ return true; }},
+      {id:'due', label:'Due today', test:function(d){ return d.due > 0; }},
+      {id:'attention', label:'Needs attention', test:isAtt},
+      {id:'mastered', label:'Mastered', test:function(d){ return d.mastery >= 85; }},
+      {id:'new', label:'Not started', test:function(d){ return d.lastDays === null; }}
+    ];
+    const ftest = (fdefs.find(function(f){ return f.id === st.filter; }) || fdefs[0]).test;
+    const sorters = {
+      recent:recentSort, due:function(a, b){ return b.due - a.due; }, name:function(a, b){ return a.title.localeCompare(b.title); },
+      mastery:function(a, b){ return a.mastery - b.mastery; }, size:function(a, b){ return b.cards - a.cards; }
+    };
+    const list = decks.filter(function(d){ return (!q || (d.title + ' ' + d.desc + ' ' + d.tag).toLowerCase().indexOf(q) >= 0) && ftest(d); }).slice().sort(sorters[st.sort] || recentSort);
+    const items = list.map(function(d){
+      const open = st.menuFor === d.id;
+      return {
+        title:d.title, desc:d.desc, tag:d.tag, color:d.color, initials:initialsOf(d.title), cardsFmt:fmtNum(d.cards), mastery:d.mastery, last:lastLabel(d.lastDays),
+        dueLabel:d.due ? (d.due + ' due') : (d.cards ? 'Up to date' : 'Empty'), dueCls:d.due ? (d.due >= 25 ? 'badge-warn' : 'badge-accent') : (d.cards ? 'badge-ok' : 'badge-muted'),
+        studyCls:d.due ? 'btn-primary' : 'btn-secondary', studyLabel:d.cards ? (d.due ? 'Study' : 'Practice') : 'Add cards',
+        menuOpen:open, openCls:open ? 'menu-open' : '',
+        open:function(){ self.openEditor(d.id, 'cards'); },
+        study:function(){ if (!d.cards) self.openEditor(d.id, 'cards', true); else self.startStudy(d.id); },
+        toggleMenu:function(e){ if (e) e.stopPropagation(); self.setState({menuFor:open ? null : d.id}); },
+        addCards:function(){ self.openEditor(d.id, 'cards', true); },
+        importCards:function(){ self.openEditor(d.id, 'import'); },
+        edit:function(){ self.openEdit(d.id); },
+        del:function(){ self.setState({menuFor:null, modal:{type:'delDeck', id:d.id}}); }
+      };
+    });
+    const dk = {
+      summary:hasDecks ? (decks.length + (decks.length === 1 ? ' deck' : ' decks') + ' · ' + fmtNum(totalCards) + ' cards · ' + fmtNum(totalDue) + ' due today') : 'Organise what you’re learning into decks.',
+      empty:!hasDecks, has:hasDecks, q:st.q, sort:st.sort,
+      onQ:function(e){ self.setState({q:e.target.value}); }, clearQ:function(){ self.setState({q:''}); },
+      onSort:function(e){ self.setState({sort:e.target.value}); },
+      isGrid:st.view === 'grid', isList:st.view === 'list', gridCls:st.view === 'grid' ? 'active' : '', listCls:st.view === 'list' ? 'active' : '',
+      toGrid:function(){ self.setState({view:'grid', menuFor:null}); }, toList:function(){ self.setState({view:'list', menuFor:null}); },
+      filters:fdefs.map(function(f){ const on = st.filter === f.id; return {label:f.label, count:String(decks.filter(f.test).length), cls:on ? 'active' : '', on:on, go:function(){ self.setState({filter:f.id, menuFor:null}); }}; }),
+      items:items, none:hasDecks && !items.length, showGrid:items.length > 0 && st.view === 'grid', showList:items.length > 0 && st.view === 'list',
+      noneText:q ? ('Nothing matches “' + st.q.trim() + '” with the current filter.') : 'No decks fit this filter right now.',
+      reset:function(){ self.setState({q:'', filter:'all'}); }
+    };
+
+    // ---- editor
+    const deck = this.deckById(st.deckId) || {title:'', cards:0, due:0, mastery:0, color:'#3346D3', tag:'', lastDays:null};
+    const ecards = st.cards[st.deckId] || [];
+    const isNew = st.sel === -1;
+    const dF = st.draft.front, dB = st.draft.back;
+    const setDraft = function(k){ return function(e){ const o = Object.assign({}, self.state.draft); o[k] = e.target.value; self.setState({draft:o, dirty:true, edMsg:''}); }; };
+    const hiddenCount = Math.max(0, deck.cards - ecards.length);
+    const ed = {
+      title:deck.title, color:deck.color, initials:initialsOf(deck.title), countFmt:fmtNum(deck.cards), noCards:ecards.length === 0,
+      meta:deck.tag + ' · ' + fmtNum(deck.cards) + ' cards · ' + (deck.due ? deck.due + ' due' : 'nothing due') + ' · ' + deck.mastery + '% mastered',
+      isCards:st.tab === 'cards', isImport:st.tab === 'import', cardsTabCls:st.tab === 'cards' ? 'active' : '', importTabCls:st.tab === 'import' ? 'active' : '',
+      toCards:function(){ self.setState({tab:'cards'}); }, toImport:function(){ self.setState({tab:'import'}); },
+      study:function(){ self.startStudy(st.deckId); }, editDeck:function(){ self.openEdit(st.deckId); },
+      listNote:ecards.length ? (hiddenCount ? ('Showing ' + ecards.length + ' recent · ' + fmtNum(hiddenCount) + ' more in deck') : (ecards.length + (ecards.length === 1 ? ' card' : ' cards'))) : 'Empty deck',
+      items:ecards.map(function(c, i){ return {num:String(i + 1), front:c.front, back:c.back, cls:st.sel === i ? 'active' : '', current:st.sel === i ? 'true' : undefined, pick:function(){ self.selectCard(i); }}; }),
+      listEmpty:ecards.length === 0 && !isNew, isNew:isNew, isExisting:!isNew, newRowFront:dF.trim() || 'Untitled card',
+      heading:isNew ? 'New card' : ('Card ' + (st.sel + 1) + ' of ' + ecards.length),
+      subheading:isNew ? 'Write the front, then the back. Add as many as you like in a row.' : 'Edit either side — changes save when you move on.',
+      prevOff:isNew ? ecards.length === 0 : st.sel <= 0, nextOff:isNew || st.sel >= ecards.length - 1,
+      prev:function(){ if (isNew) self.selectCard(ecards.length - 1); else self.selectCard(st.sel - 1); },
+      next:function(){ self.selectCard(st.sel + 1); },
+      dup:function(){ self.dupCard(); }, del:function(){ self.setState({modal:{type:'delCard'}}); },
+      newCard:function(){ self.newCard(); }, clear:function(){ self.setState({draft:{front:'', back:''}, edTried:false, dirty:false}); },
+      front:dF, back:dB, onFront:setDraft('front'), onBack:setDraft('back'), frontLen:dF.length, backLen:dB.length,
+      frontErr:st.edTried && !dF.trim(), backErr:st.edTried && !dB.trim(),
+      frontCls:st.edTried && !dF.trim() ? 'invalid' : '', backCls:st.edTried && !dB.trim() ? 'invalid' : '',
+      save:function(){ self.saveCard(); }, saveLabel:isNew ? 'Add card' : 'Save changes', saveIcon:isNew ? IC.plus : IC.check,
+      status:st.edMsg || (st.dirty ? 'Unsaved changes' : ''),
+      pvFlipCls:st.pvBack ? 'is-flipped' : '', pvIsFront:!st.pvBack, pvIsBack:st.pvBack, pvFrontCls:st.pvBack ? '' : 'active', pvBackCls:st.pvBack ? 'active' : '',
+      pvFront:function(e){ if (e) e.stopPropagation(); self.setState({pvBack:false}); }, pvBack:function(e){ if (e) e.stopPropagation(); self.setState({pvBack:true}); },
+      pvToggle:function(){ self.setState({pvBack:!self.state.pvBack}); },
+      pvFrontText:dF.trim() || 'Your question appears here', pvFrontSize:(dF.trim() ? sizeCls(dF) : 'md') + (dF.trim() ? '' : ' placeholder'),
+      pvBackText:dB.trim() || 'The answer appears here', pvBackSize:(dB.trim() ? sizeCls(dB) : 'md') + (dB.trim() ? '' : ' placeholder'),
+      pvQ:dF.trim() || 'Question'
+    };
+
+    // ---- import
+    const imp = st.imp; const parsed = parseImport(imp);
+    const hasContent = imp.text.trim().length > 0;
+    const shown = parsed.rows.filter(function(r){ return !imp.issuesOnly || r.status !== 'ok'; });
+    const issueCount = parsed.err + parsed.warn;
+    const importable = parsed.ok + parsed.warn;
+    const colFor = function(i){ const c = parsed.columns[Number(i)]; return c ? (c.sample || '—') : '—'; };
+    const im = {
+      isPaste:imp.source === 'paste', isFile:imp.source === 'file', pasteCls:imp.source === 'paste' ? 'active' : '', fileCls:imp.source === 'file' ? 'active' : '',
+      toPaste:function(){ if (self.state.imp.source !== 'paste') self.setState({imp:Object.assign(emptyImp(), {source:'paste'})}); },
+      toFile:function(){ if (self.state.imp.source !== 'file') self.setState({imp:Object.assign(emptyImp(), {source:'file'})}); },
+      text:imp.text, onText:function(e){ self.setImp({text:e.target.value}); },
+      loadSample:function(){ self.setImp({text:SAMPLE_PASTE, delim:'auto', header:false, frontCol:0, backCol:1}); },
+      noFile:!imp.fileName, hasFile:!!imp.fileName, fileName:imp.fileName,
+      fileMeta:imp.fileSize + ' · ' + (parsed.rows.length + (imp.header ? 1 : 0)) + ' lines · ' + DELIM_NAME[parsed.delim] + '-separated',
+      dropCls:st.dragOver ? 'over' : '',
+      onDragOver:function(e){ e.preventDefault(); if (!self.state.dragOver) self.setState({dragOver:true}); },
+      onDragLeave:function(){ self.setState({dragOver:false}); },
+      onDrop:function(e){ e.preventDefault(); self.setState({dragOver:false}); self.readFile(e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null); },
+      onFile:function(e){ self.readFile(e.target.files && e.target.files[0]); e.target.value = ''; },
+      sampleCsv:function(){ self.setImp({text:SAMPLE_CSV, fileName:'anatomy_terms.csv', fileSize:'0.4 KB', delim:'comma', header:true, frontCol:0, backCol:1}); },
+      sampleTsv:function(){ self.setImp({text:SAMPLE_TSV, fileName:'spanish_verbs.tsv', fileSize:'0.2 KB', delim:'tab', header:false, frontCol:0, backCol:1}); },
+      removeFile:function(){ self.setImp({text:'', fileName:'', fileSize:''}); },
+      hasContent:hasContent, delim:imp.delim, autoLabel:'Auto-detect' + (hasContent ? ' (' + DELIM_NAME[parsed.delim] + ')' : ''),
+      onDelim:function(e){ self.setImp({delim:e.target.value}); }, header:imp.header, onHeader:function(e){ self.setImp({header:e.target.checked}); },
+      columns:parsed.columns, frontCol:String(imp.frontCol), backCol:String(imp.backCol),
+      onFrontCol:function(e){ self.setImp({frontCol:Number(e.target.value)}); }, onBackCol:function(e){ self.setImp({backCol:Number(e.target.value)}); },
+      swap:function(){ self.setImp({frontCol:self.state.imp.backCol, backCol:self.state.imp.frontCol}); },
+      frontSample:colFor(imp.frontCol), backSample:colFor(imp.backCol), sameCol:parsed.sameCol,
+      previewSub:parsed.rows.length + ' rows found · ' + importable + ' ready · ' + parsed.err + (parsed.err === 1 ? ' needs' : ' need') + ' fixing',
+      isAll:!imp.issuesOnly, isIssues:imp.issuesOnly, allCls:imp.issuesOnly ? '' : 'active', issuesCls:imp.issuesOnly ? 'active' : '', issueCount:issueCount,
+      showAll:function(){ self.setImp({issuesOnly:false}); }, showIssues:function(){ self.setImp({issuesOnly:true}); },
+      rows:shown.slice(0, 50).map(function(r){
+        return {n:r.n, front:r.front || 'empty', back:r.back || 'empty', fCls:r.front ? '' : 'empty-val', bCls:r.back ? '' : 'empty-val', msg:r.msg,
+          cls:r.status === 'error' ? 'error' : '', stCls:r.status === 'error' ? 'st-err' : (r.status === 'warn' ? 'st-warn' : 'st-ok'),
+          icon:r.status === 'error' ? IC.alertCircle : (r.status === 'warn' ? IC.alert : IC.checkCircle)};
+      }),
+      noRows:imp.issuesOnly && shown.length === 0, more:shown.length > 50 ? ('+ ' + (shown.length - 50) + ' more rows not shown') : '',
+      ok:importable, warn:parsed.warn, err:parsed.err, okWord:importable === 1 ? 'card' : 'cards',
+      cantImport:!importable || parsed.sameCol, confirmLabel:importable ? ('Import ' + importable + (importable === 1 ? ' card' : ' cards')) : 'Nothing to import yet',
+      confirm:function(){ self.confirmImport(parsed); },
+      cancel:function(){ if (self.state.imp.text.trim()) self.setState({modal:{type:'discard', rows:parsed.rows.length}}); else self.setState({tab:'cards'}); }
+    };
+
+    // ---- settings
+    const pf = st.pf;
+    const pfVals = {
+      name:pf.name, email:pf.email, clean:pf.name === st.user.name && pf.email === st.user.email,
+      onName:function(e){ self.setState({pf:Object.assign({}, self.state.pf, {name:e.target.value})}); },
+      onEmail:function(e){ self.setState({pf:Object.assign({}, self.state.pf, {email:e.target.value})}); },
+      save:function(){ const p = self.state.pf; if (!p.name.trim() || !emailOk(p.email)) { self.showToast('Enter a name and a valid email', 'error'); return; } self.setState({user:{name:p.name.trim(), email:p.email.trim()}}); self.showToast('Profile saved'); }
+    };
+    const setPref = function(k, num){ return function(e){ const o = Object.assign({}, self.state.prefs); o[k] = num ? Math.max(0, parseInt(e.target.value || '0', 10)) : e.target.checked; self.setState({prefs:o}); }; };
+    const pr = {
+      onNew:setPref('newPerDay', true), onGoal:setPref('goal', true), onIvl:setPref('showIvl'), onAnim:setPref('anim'), onRem:setPref('reminders'),
+      onSample:function(e){
+        if (e.target.checked) { self.setState({decks:clone(DECKS0), cards:buildCards(), reviewedToday:46, studyMin:3680, streak:23, sessions:clone(SESSIONS0)}); self.showToast('Sample decks loaded'); }
+        else { self.setState({decks:[], cards:{}, reviewedToday:0, studyMin:0, streak:0, sessions:[]}); self.showToast('Showing the new-user experience', 'neutral'); }
+      }
+    };
+
+    // ---- study
+    let stv = {};
+    const s = st.sess;
+    if (s) {
+      const card = s.queue[Math.min(s.idx, s.queue.length - 1)] || {front:'', back:'', ivl:NEW_IVL, deck:''};
+      const cd = this.deckById(card.deck);
+      const rdefs = [{k:'again', label:'Again', key:'1', cls:'rate-again'}, {k:'hard', label:'Hard', key:'2', cls:'rate-hard'}, {k:'good', label:'Good', key:'3', cls:'rate-good'}, {k:'easy', label:'Easy', key:'4', cls:'rate-easy'}];
+      stv = {
+        title:s.title, pos:Math.min(s.idx + 1, s.queue.length), total:s.queue.length, time:fmtClock(this.elapsed(s)),
+        pct:Math.round(s.idx / Math.max(1, s.queue.length) * 100), remaining:s.queue.length - s.idx, r:s.r,
+        front:card.front, back:card.back, frontSize:sizeCls(card.front), backSize:sizeCls(card.back), cardDeck:cd ? cd.title : '',
+        flipCls:s.flipped ? 'is-flipped' : '', showReveal:!s.flipped, showRates:s.flipped, paused:s.paused,
+        sceneLabel:s.flipped ? 'Answer shown' : 'Reveal answer',
+        pauseLabel:s.paused ? 'Resume session' : 'Pause session', pauseIcon:s.paused ? IC.play : IC.pause,
+        flip:function(){ self.flip(); }, togglePause:function(){ self.togglePause(); }, exit:function(){ self.requestExit(); },
+        rates:rdefs.map(function(r, i){ return {label:r.label, key:r.key, cls:r.cls, ivl:card.ivl[i], showIvl:st.prefs.showIvl, aria:r.label + ', next review in ' + card.ivl[i] + ' (key ' + r.key + ')', go:function(){ self.rate(r.k); }}; })
+      };
+    }
+
+    // ---- complete
+    let cs = {};
+    const sm = st.summary;
+    if (sm) {
+      const t = Math.max(1, sm.reviewed); const remaining = totalDue;
+      cs = {
+        reviewed:sm.reviewed, acc:sm.acc, time:fmtDur(sm.ms), r:sm.r, avg:fmtDur(sm.ms / t),
+        pAgain:(sm.r.again / t * 100).toFixed(1), pHard:(sm.r.hard / t * 100).toFixed(1), pGood:(sm.r.good / t * 100).toFixed(1), pEasy:(sm.r.easy / t * 100).toFixed(1),
+        aria:'Ratings: ' + sm.r.again + ' again, ' + sm.r.hard + ' hard, ' + sm.r.good + ' good, ' + sm.r.easy + ' easy.',
+        sub:'You finished ' + sm.title + '. ' + (sm.acc >= 85 ? 'Strong recall — these cards move further out.' : 'Cards you missed will come back sooner, so they stick.'),
+        streak:st.streak, next:remaining ? (fmtNum(remaining) + ' cards are still due today across your decks.') : 'You’ve cleared everything due today.',
+        toDash:function(){ self.setState({screen:'dashboard', summary:null}); },
+        again:function(){ self.startStudy(sm.deckId); }
+      };
+    }
+
+    // ---- modals
+    const m = st.modal || {};
+    const mDeck = m.type === 'delDeck' ? this.deckById(m.id) : null;
+    const cur = (st.cards[st.deckId] || [])[st.sel];
+    const setM = function(k){ return function(e){ const o = Object.assign({}, self.state.modal); o[k] = e.target.value; self.setState({modal:o}); }; };
+    const md = {
+      deckHeading:m.mode === 'edit' ? 'Edit deck' : 'Create a new deck', deckSub:m.mode === 'edit' ? 'Rename the deck or update its details.' : (m.after === 'import' ? 'Name the deck first — then bring in your cards.' : 'You’ll add cards right after.'),
+      deckCta:m.mode === 'edit' ? 'Save changes' : (m.after === 'import' ? 'Create & import' : 'Create & add cards'),
+      title:m.title || '', desc:m.desc || '', tag:m.tag || 'Languages', titleErr:!!m.tried && !(m.title || '').trim(), titleCls:m.tried && !(m.title || '').trim() ? 'invalid' : '',
+      onTitle:setM('title'), onDesc:setM('desc'), onTag:setM('tag'), submitDeck:function(e){ self.submitDeck(e); },
+      delTitle:mDeck ? mDeck.title : '', delCards:mDeck ? fmtNum(mDeck.cards) : '0', confirmDelDeck:function(){ self.confirmDelDeck(); },
+      delCardFront:cur ? cur.front : '', confirmDelCard:function(){ self.confirmDelCard(); },
+      exitDone:s ? s.reviewed : 0, exitTotal:s ? s.queue.length : 0, exitLeft:s ? s.queue.length - s.idx : 0,
+      endSession:function(){ self.finish(self.state.sess, false); }, keepStudying:function(){ self.keepStudying(); },
+      discardRows:m.rows || 0, discard:function(){ self.setState({modal:null, imp:emptyImp(), tab:'cards'}); }
+    };
+
+    const titles = {dashboard:'Today', decks:'Decks', editor:deck.title, settings:'Settings'};
+    const tk = st.toast ? st.toast.kind : 'success';
+    const d0 = new Date();
+    return {
+      ic:IC, tags:TAGS, rootCls:st.prefs.anim ? '' : 'no-anim',
+      isAuth:scr === 'auth', isSignup:st.authMode === 'signup', isLogin:st.authMode === 'login', isForgot:st.authMode === 'forgot',
+      toLogin:function(){ self.setState({authMode:'login', liStatus:'idle'}); }, toSignup:function(){ self.setState({authMode:'signup'}); }, toForgot:function(){ self.setState({authMode:'forgot', fp:{email:self.state.li.email, tried:false, status:'idle'}}); },
+      su:suVals, li:liVals, fp:fpVals,
+      isShell:isShell, isDashboard:scr === 'dashboard', isDecks:scr === 'decks', isEditor:scr === 'editor', isSettings:scr === 'settings', isStudy:scr === 'study' && !!s, isComplete:scr === 'complete' && !!sm,
+      nav:nav, sideDecks:sideDecks, hasDecks:hasDecks, user:st.user, initials:inits, firstName:firstName,
+      streakLabel:st.streak + '-day streak', streakTitle:'Study streak: ' + st.streak + ' days',
+      mh:{title:titles[scr] || 'Memora', back:scr === 'editor', logo:scr === 'dashboard', study:scr === 'editor' && ecards.length > 0},
+      goDashboard:function(){ self.go('dashboard'); }, goDecks:function(){ self.go('decks'); }, goSettings:function(){ self.go('settings'); },
+      openCreate:function(){ self.openCreate('cards'); }, openImportNew:function(){ self.openCreate('import'); },
+      startToday:function(){ self.startStudy(null); },
+      todayLabel:DAYS[d0.getDay()] + ', ' + MONTHS[d0.getMonth()] + ' ' + d0.getDate(), greeting:hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening'),
+      dashLoading:st.dashLoading, dashEmpty:!st.dashLoading && !hasDecks, dashReady:!st.dashLoading && hasDecks,
+      dash:dash, heat:this.heat, line:lineVals, dk:dk, ed:ed, im:im, pf:pfVals, pr:pr, prefs:st.prefs, st:stv, cs:cs, md:md,
+      signOut:function(){ self.setState({screen:'auth', authMode:'login', liStatus:'idle', li:Object.assign({}, self.state.li, {pw:''}), liTried:false}); },
+      menuOpen:!!st.menuFor, closeMenu:function(){ self.setState({menuFor:null}); },
+      onStudyKey:function(e){ self.onStudyKey(e); }, setStudyEl:this.setStudyEl, setMainEl:this.setMainEl,
+      mdDeck:m.type === 'deck', mdDelDeck:m.type === 'delDeck' && !!mDeck, mdDelCard:m.type === 'delCard' && !!cur, mdExit:m.type === 'exit' && !!s, mdDiscard:m.type === 'discard',
+      closeModal:function(){ self.setState({modal:null}); }, stop:function(e){ e.stopPropagation(); },
+      toast:st.toast, toastCls:tk === 'neutral' ? 'neutral' : (tk === 'error' ? 'neutral' : '') + (isShell ? '' : ' top'),
+      toastIcon:tk === 'error' ? IC.alertCircle : (tk === 'neutral' ? IC.info : IC.checkCircle),
+      toastAction:function(){ const fn = self.toastFn; self.toastFn = null; clearTimeout(self.tt); self.setState({toast:null}); if (fn) fn(); }
+    };
+  }
+
+  validateSignup(f){
+    const e = {};
+    if (f.name.trim().length < 2) e.name = 'Enter your full name';
+    if (!emailOk(f.email)) e.email = f.email.trim() ? 'That doesn’t look like a valid email address' : 'Enter your email address';
+    if (f.pw.length < 8) e.pw = f.pw ? 'Use at least 8 characters' : 'Create a password';
+    else if (!/\d/.test(f.pw)) e.pw = 'Add at least one number';
+    if (!f.pw2) e.pw2 = 'Confirm your password';
+    else if (f.pw2 !== f.pw) e.pw2 = 'Passwords don’t match';
+    if (!f.terms) e.terms = 'Please accept the terms to continue';
+    return e;
+  }
+}
+</script>
+</body>
+</html>

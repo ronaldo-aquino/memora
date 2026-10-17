@@ -1,0 +1,5 @@
+export const AUTH_INPUT_CLASS = 'h-11.5 rounded-[10px] px-3.5 text-[15px] md:text-[15px]'
+export const AUTH_INPUT_GROUP_CLASS = 'h-11.5 rounded-[10px] [&_input]:text-[15px] md:[&_input]:text-[15px]'
+export const AUTH_LABEL_CLASS = 'text-[13.5px] font-semibold'
+export const AUTH_BUTTON_CLASS = 'h-13 w-full rounded-xl text-base font-semibold'
+export const AUTH_LINK_CLASS = 'font-semibold text-primary hover:underline'
