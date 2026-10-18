@@ -398,7 +398,7 @@ Página pública de apresentação (sem print no `design/`; segue a identidade d
 
 Aberta pelo usuário (barra lateral e avatar do topo no mobile) e pelo item "Configurações"/"Conta". Design `design/pages/07-configuracoes` (só desktop; o mobile segue o padrão do app: título na barra do topo, cards empilhados, campos de 46px e botões de 52px em largura total).
 
-- **Perfil:** avatar com iniciais, **Nome** editável (salvo em `user_metadata.full_name` via `auth.updateProfile`) e **E-mail** somente leitura. "Salvar perfil" só fica ativo com alteração; aviso "Perfil salvo"; erros traduzidos.
+- **Perfil:** avatar com iniciais, **Nome** editável (salvo em `user_metadata.full_name` via `auth.updateProfile`) e **E-mail** preenchido e desabilitado. "Salvar perfil" só fica ativo com alteração; aviso "Perfil salvo"; erros traduzidos.
 - **Aparência:** **Idioma** (pt-BR/en-US) e **Tema** (claro/escuro/sistema) com o `Select` do shadcn.
 - **Preferências de estudo** (salvas ao sair do campo ou ao trocar o switch):
   - **Novos cards por dia** (padrão 20, 0–999) → limite de novos na sessão de estudo;
@@ -654,6 +654,7 @@ Entradas mais recentes primeiro.
 
 ### 2026-10-18
 
+- **Configurações:** o campo de e-mail fica preenchido e desabilitado, sem o aviso "A troca de e-mail estará disponível em breve.".
 - **Backend — configurações:** tabela `user_preferences` (uma linha por usuário, RLS, padrões quando não há linha) e `createSupabasePreferencesRepository` (`upsert` só do campo alterado); RLS verificado no banco real. A seção de preferências avisa quando não carrega ou não salva (antes falhava em silêncio) e a lógica de salvar foi para o hook `useStudyPreferences`. Idioma e tema continuam por aparelho.
 - **Backend — estudo:** tabela `reviews` (histórico imutável, RLS por usuário), coluna `decks.last_studied_at` e função `save_review` que grava revisão + estado FSRS + último estudo numa transação (treino não altera a agenda). `saveReview`/`listReviews` no Supabase; RLS verificado no banco real. A tela de estudo avisa quando uma avaliação não foi salva e não trava mais a sessão.
 - **Dashboard real (inicial):** no modo real o resumo vem dos baralhos/cards do Supabase (`createDecksDashboardRepository` + `buildDashboardSummary`), com as métricas de revisão vazias até o histórico existir. Novos estados vazios: boas-vindas para conta sem baralhos, "Tudo em dia!", convite para começar a sequência e explicações nos gráficos/listas sem dados; plurais do zero corrigidos.

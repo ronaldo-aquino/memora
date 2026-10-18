@@ -44,12 +44,13 @@ describe('SettingsPage', () => {
     expect(await screen.findByLabelText('Nome')).toHaveValue('Maya Costa')
   })
 
-  it('saves the name and keeps the e-mail read-only', async () => {
+  it('saves the name and shows the e-mail filled in but disabled', async () => {
     const { user, services } = renderSettings()
     const name = await screen.findByLabelText('Nome')
     const save = screen.getByRole('button', { name: 'Salvar perfil' })
 
-    expect(screen.getByLabelText('E-mail')).toHaveAttribute('readonly')
+    expect(screen.getByLabelText('E-mail')).toBeDisabled()
+    expect(screen.queryByText('A troca de e-mail estará disponível em breve.')).not.toBeInTheDocument()
     expect(screen.getByLabelText('E-mail')).toHaveValue('maya@memora.app')
     expect(save).toBeDisabled()
 

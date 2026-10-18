@@ -714,7 +714,6 @@
       "title": "Profile",
       "name": "Name",
       "email": "Email",
-      "emailHint": "Changing your email will be available soon.",
       "save": "Save profile",
       "saved": "Profile saved"
     },

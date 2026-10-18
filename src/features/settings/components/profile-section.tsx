@@ -101,17 +101,7 @@ function ProfileForm({ user }: { user: AuthUser }) {
               <FieldLabel htmlFor="profile-email" className="text-[13.5px] font-semibold">
                 {t('settings.profile.email')}
               </FieldLabel>
-              <Input
-                id="profile-email"
-                type="email"
-                readOnly
-                value={user.email}
-                aria-describedby="profile-email-hint"
-                className={`${INPUT_CLASS} bg-muted text-muted-foreground`}
-              />
-              <span id="profile-email-hint" className="text-[12.5px] text-muted-foreground">
-                {t('settings.profile.emailHint')}
-              </span>
+              <Input id="profile-email" type="email" disabled value={user.email} className={INPUT_CLASS} />
             </Field>
           </div>
         </div>

@@ -714,7 +714,6 @@
       "title": "Perfil",
       "name": "Nome",
       "email": "E-mail",
-      "emailHint": "A troca de e-mail estará disponível em breve.",
       "save": "Salvar perfil",
       "saved": "Perfil salvo"
     },
