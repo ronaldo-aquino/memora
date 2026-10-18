@@ -634,21 +634,35 @@ bun run format
 
 ## 15. Pendências e próximos passos
 
-- [ ] Integrações com o backend restantes: editar/excluir/restaurar baralho (hoje recusam com `errors.backendUnavailable`). ✅ Feito: baralhos (listar/criar/abrir), cards (listar/adicionar/importar/editar/duplicar/excluir), revisões do estudo, dashboard (baralhos) e preferências de estudo. `createUnavailableRepository` não é mais usado por nenhum serviço (fica para integrações futuras).
-- [ ] Persistir no Supabase o estado FSRS dos cards e o histórico de revisões; otimizar os parâmetros do FSRS pelo histórico de cada usuário (servidor).
+**Backend**
+
+- [ ] Editar, excluir e restaurar baralho no Supabase (hoje recusam com `errors.backendUnavailable`). É o que falta da integração; `createUnavailableRepository` não é mais usado por nenhum serviço.
+- [ ] Dashboard: calcular as métricas de revisão a partir da tabela `reviews` (revisados hoje, sequência e recorde, tempo de estudo, atividade semanal, consistência, cards dominados por semana, sessões recentes). Também alimentam a barra lateral e a tela de conclusão do estudo.
+- [ ] Otimizar os parâmetros do FSRS pelo histórico de cada usuário (servidor).
+
+**Deploy (Vercel)**
+
+- [ ] Trocar `VITE_USE_MOCK_DATA` para `false` em Production e fazer redeploy (hoje está `true`: o site publicado mostra os dados de demonstração).
+- [ ] Criar `vercel.json` com rewrite de todas as rotas para `index.html` (recarregar `/decks`, `/dashboard` etc. dá 404 sem isso).
+- [ ] Build de produção com `bun run build:release` só em Production (via `VERCEL_ENV`), mantendo o build comum nos previews; a chave `POSTHOG_CLI_API_KEY` (Secret) e as demais `POSTHOG_CLI_*` já estão na Vercel.
+- [ ] Cadastrar as `VITE_*` também em Preview, se for usar deploys de preview.
+- [ ] Supabase (nuvem): cadastrar o domínio da Vercel como Site URL e `https://<domínio>/welcome` como Redirect URL; conferir Confirm email e política de senha (seção 2).
+
+**Produto**
+
+- [ ] Páginas de recuperar senha, Termos de Uso e Política de Privacidade (hoje levam à página de não encontrada).
+- [ ] Redirecionar usuários logados para fora de `/login` e `/signup`.
 - [ ] Estudo: "aprender mais novas" e "treinar difíceis" quando estiver tudo em dia.
 - [ ] Configurações: troca de e-mail.
-- [ ] Preencher `VITE_PUBLIC_POSTHOG_KEY` no `.env.local`.
-- [ ] Configurar no Supabase (nuvem): Site URL, Redirect URL `/welcome`, Confirm email e política de senha (seção 2).
-- [ ] Próximas páginas do design (recuperar senha...).
-- [ ] Dashboard: preencher as métricas de revisão (revisados hoje, sequência, tempo, atividade, consistência, cards dominados por semana, sessões recentes) a partir da tabela `reviews`, que já existe. ✅ Feito: baralhos/cards reais, último estudo e estados vazios.
-- [ ] Trocar os repositórios mock de baralhos e cards por Supabase (migrations `decks`, `cards` + RLS, com o estado FSRS) e unificar com os dados do dashboard e da barra lateral; categoria/etiquetas.
-- [ ] Redirecionar usuários logados para fora de `/login` e `/signup`.
-- [ ] Páginas de Termos de Uso e Política de Privacidade.
-- [ ] Ao migrar para o plano Pro do Supabase: ligar **Prevent use of leaked passwords** (HaveIBeenPwned) em Authentication → Sign In / Providers → Email. Indisponível no Free (aviso do Security Advisor). O app já trata o erro `weak_password`; opcionalmente criar mensagem específica para o motivo `pwned`.
+- [ ] Baralhos: categoria/etiquetas.
+- [ ] Preferências: quando salvar um campo numérico falha, voltar a caixa ao valor anterior (o switch já volta).
 - [ ] Revisar os textos em pt-BR das páginas de cadastro e login.
+
+**Segurança e qualidade**
+
+- [ ] Tirar `SUPABASE_BANCO_PASSWORD` do `.env.local` (guardar num gerenciador de senhas; é usada só para aplicar migrations) e trocar a senha do banco.
+- [ ] Senhas vazadas: ligar **Prevent use of leaked passwords** ao migrar para o plano Pro do Supabase (Authentication → Sign In / Providers → Email; indisponível no Free, aviso do Security Advisor) ou checar no cadastro pela API Pwned Passwords (k-anonimato). O app já trata `weak_password`.
 - [ ] Code splitting (o bundle principal passa de 500 kB).
-- [ ] Error tracking: criar a chave pessoal no PostHog e configurar `POSTHOG_CLI_*` no CI/deploy para usar `bun run build:release` (o script já existe).
 
 ## 16. Histórico de alterações
 
@@ -656,6 +670,7 @@ Entradas mais recentes primeiro.
 
 ### 2026-10-18
 
+- **Documentação:** pendências revisadas e agrupadas (backend, deploy, produto, segurança); removidos os itens já feitos (estado FSRS e histórico no banco, chave do PostHog, troca dos mocks por Supabase) e adicionados os do deploy na Vercel.
 - **Backend — cards:** editar, duplicar e excluir card no Supabase (RLS verificado: outro usuário não edita nem exclui). O editor localiza o card duplicado pelo id (no banco a cópia vai para o fim da lista).
 - **Error tracking — source maps:** `@posthog/cli` + `bun run build:release` (envia os source maps ao PostHog e os apaga do `dist`). Variáveis `POSTHOG_CLI_*` documentadas no `.env.example`.
 - **Configurações:** o campo de e-mail fica preenchido e desabilitado, sem o aviso "A troca de e-mail estará disponível em breve.".
