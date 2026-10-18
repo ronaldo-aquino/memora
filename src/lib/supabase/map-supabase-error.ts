@@ -4,6 +4,7 @@ type SupabaseErrorLike = {
   name?: string
   code?: string
   status?: number
+  message?: string
 }
 
 const CODE_MAP: Record<string, ErrorKey> = {
@@ -14,10 +15,13 @@ const CODE_MAP: Record<string, ErrorKey> = {
   user_already_exists: 'errors.emailAlreadyRegistered',
   email_exists: 'errors.emailAlreadyRegistered',
   weak_password: 'errors.weakPassword',
+  '42501': 'errors.forbidden',
 }
 
 export function mapSupabaseError(error: SupabaseErrorLike): AppError {
-  if (error.name === 'AuthRetryableFetchError') return new AppError('errors.network', { cause: error })
+  if (error.name === 'AuthRetryableFetchError' || error.message?.includes('Failed to fetch')) {
+    return new AppError('errors.network', { cause: error })
+  }
 
   const code = (error.code && CODE_MAP[error.code]) || (error.status === 429 ? 'errors.rateLimited' : undefined)
   return new AppError(code ?? 'errors.unexpected', { cause: error })

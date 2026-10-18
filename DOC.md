@@ -3,7 +3,7 @@
 > Documento vivo: descreve o **estado atual** do projeto e é atualizado a cada alteração (ver Regra 6 do [CLAUDE.md](./CLAUDE.md)).
 > As regras de como desenvolver ficam no `CLAUDE.md`; aqui fica **o que existe e como funciona**.
 
-Última atualização: 2026-10-17
+Última atualização: 2026-10-18
 
 ## Sumário
 
@@ -459,28 +459,43 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 - **Auth:** e-mail e senha, com **confirmação de e-mail obrigatória**. Nome completo salvo em `user_metadata.full_name` (ainda sem tabela de perfis).
 - **Modelo de card (já pronto para o banco):** `id`, `deckId`, `front`, `back`, `createdAt` e `schedule` (estado FSRS: `state`, `due`, `stability`, `difficulty`, `scheduledDays`, `learningSteps`, `reps`, `lapses`, `lastReview`). **Histórico de revisões:** `cardId`, `deckId`, `rating`, `kind` (`review`/`learning`/`practice`), `reviewedAt`, `durationMs`, `scheduledDays`.
 - **Modo dos dados (`VITE_USE_MOCK_DATA`):** `createServices` escolhe, para cada repositório de dados, a implementação **mock** ou a **real**. Repositórios reais ainda não conectados usam `createUnavailableRepository()`, que recusa as chamadas com `errors.backendUnavailable` ("Esta parte do app ainda não está conectada ao servidor."), e as telas mostram o aviso de erro de carregamento. Hoje: auth real; dashboard, baralhos e cards ainda indisponíveis no modo real.
-- **Tabelas:** nenhuma ainda. `database.types.ts` é um placeholder até a primeira migration + `bun run db:types`.
+- **Tabelas:**
+
+| Tabela  | Colunas           | Regras                                                   |
+| ------- | ----------------- | -------------------------------------------------------- |
+| `decks` | `DecksRepository` | `features/decks/api/mock-decks-repository.ts` (**mock**) | `listDecks`, `getDeck`, `createDeck`, `updateDeck`, `deleteDeck`, `restoreDeck` |
+
+- **RLS verificado no banco real (2026-10-18):** sem login, `select` volta vazio e `insert` é recusado (`42501`), mesmo com `user_id` forjado; logado, o dono é preenchido sozinho, criar para outro usuário e trocar o dono são recusados e baralhos de outros não aparecem (teste em transação desfeita).
+- **Aplicar migrations e gerar tipos sem Docker** (conexão direta com o banco; a senha nunca vai para variáveis `VITE_*`):
+
+```bash
+bunx supabase db push --db-url "postgresql://postgres:<senha-url-encoded>@db.<ref>.supabase.co:5432/postgres"
+bunx supabase gen types typescript --db-url "<mesma url>" --schema public > src/lib/supabase/database.types.ts
+bun run format
+```
+
 - **Repositórios:**
 
-| Serviço       | Contrato                | Adapter                                                                                    | Métodos                                                                                                            |
-| ------------- | ----------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `auth`        | `AuthRepository`        | `features/auth/api/supabase-auth-repository.ts`                                            | `signInWithPassword`, `signUp`, `signOut`, `getCurrentUser`, `onAuthChange`, `resendConfirmation`, `updateProfile` |
-| `preferences` | `PreferencesRepository` | `features/settings/api/mock-preferences-repository.ts` (**mock**, `localStorage`)          | `getPreferences`, `updatePreferences`                                                                              |
-| `dashboard`   | `DashboardRepository`   | `features/dashboard/api/mock-dashboard-repository.ts` (**mock**, sem Supabase)             | `getSummary`                                                                                                       |
-| `decks`       | `DecksRepository`       | `features/decks/api/mock-decks-repository.ts` (**mock**)                                   | `listDecks`, `getDeck`, `createDeck`, `updateDeck`, `deleteDeck`, `restoreDeck`                                    |
-| `cards`       | `CardsRepository`       | `features/decks/api/mock-cards-repository.ts` (**mock**, mesmo armazenamento dos baralhos) | `listCards`, `createCard`, `updateCard`, `duplicateCard`, `deleteCard`, `importCards`, `saveReview`, `listReviews` |
+| Serviço       | Contrato                | Adapter                                                                                                                                                                                                                                            | Métodos                                                                                                            |
+| ------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `auth`        | `AuthRepository`        | `features/auth/api/supabase-auth-repository.ts`                                                                                                                                                                                                    | `signInWithPassword`, `signUp`, `signOut`, `getCurrentUser`, `onAuthChange`, `resendConfirmation`, `updateProfile` |
+| `preferences` | `PreferencesRepository` | `features/settings/api/mock-preferences-repository.ts` (**mock**, `localStorage`)                                                                                                                                                                  | `getPreferences`, `updatePreferences`                                                                              |
+| `dashboard`   | `DashboardRepository`   | `features/dashboard/api/mock-dashboard-repository.ts` (**mock**, sem Supabase)                                                                                                                                                                     | `getSummary`                                                                                                       |
+| `decks`       | `DecksRepository`       | `features/decks/api/supabase-decks-repository.ts` (real: `listDecks` — só os do usuário, pelo RLS, mais novos primeiro —, `createDeck`, `getDeck`; demais métodos recusam com `errors.backendUnavailable`) · `mock-decks-repository.ts` (**mock**) | `listDecks`, `getDeck`, `createDeck`, `updateDeck`, `deleteDeck`, `restoreDeck`                                    |
+| `cards`       | `CardsRepository`       | `features/decks/api/mock-cards-repository.ts` (**mock**, mesmo armazenamento dos baralhos)                                                                                                                                                         | `listCards`, `createCard`, `updateCard`, `duplicateCard`, `deleteCard`, `importCards`, `saveReview`, `listReviews` |
 
 - **Erros mapeados** ([map-supabase-error.ts](src/lib/supabase/map-supabase-error.ts)):
 
-| Origem                                                            | `AppError.code`                 |
-| ----------------------------------------------------------------- | ------------------------------- |
-| `invalid_credentials`                                             | `errors.invalidCredentials`     |
-| `email_not_confirmed`                                             | `errors.emailNotConfirmed`      |
-| `user_already_exists`, `email_exists`                             | `errors.emailAlreadyRegistered` |
-| `weak_password`                                                   | `errors.weakPassword`           |
-| `over_request_rate_limit`, `over_email_send_rate_limit`, HTTP 429 | `errors.rateLimited`            |
-| `AuthRetryableFetchError` (falha de rede)                         | `errors.network`                |
-| Qualquer outro                                                    | `errors.unexpected`             |
+| Origem                                                                  | `AppError.code`                 |
+| ----------------------------------------------------------------------- | ------------------------------- |
+| `invalid_credentials`                                                   | `errors.invalidCredentials`     |
+| `email_not_confirmed`                                                   | `errors.emailNotConfirmed`      |
+| `user_already_exists`, `email_exists`                                   | `errors.emailAlreadyRegistered` |
+| `weak_password`                                                         | `errors.weakPassword`           |
+| `over_request_rate_limit`, `over_email_send_rate_limit`, HTTP 429       | `errors.rateLimited`            |
+| `AuthRetryableFetchError` ou mensagem `Failed to fetch` (falha de rede) | `errors.network`                |
+| `42501` (recusado pelo RLS / sem permissão)                             | `errors.forbidden`              |
+| Qualquer outro                                                          | `errors.unexpected`             |
 
 - `supabase/config.toml` (Supabase local): `site_url` = `http://127.0.0.1:5173`, redirect para `/welcome`, `enable_confirmations = true`, senha mínima 8 com `letters_digits`.
 
@@ -585,6 +600,8 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 | Error tracking configurado à mão (sem `npx @posthog/wizard error-tracking`)              | O wizard edita `main.tsx` fora da arquitetura; a captura fica no adapter e no contrato `Analytics`                                      |
 | Rolagem suave da home em JavaScript (`scrollIntoView`), não com `scroll-behavior` global | Não afeta a rolagem das outras páginas e respeita `prefers-reduced-motion`                                                              |
 | Home pública em `/` (antes redirecionava para o cadastro)                                | Explica o produto antes de pedir a conta; logado, a home leva ao app em vez de redirecionar                                             |
+| Dono do baralho definido pelo banco (`user_id default auth.uid()` + RLS)                 | O app não consegue criar baralho para outra pessoa, nem com requisição forjada                                                          |
+| Cor do baralho sorteada pelo banco (padrão da coluna `color`)                            | O insert só envia título e descrição; a paleta fica junto da regra que a valida                                                         |
 | Página de não encontrada para `/terms` e `/privacy`                                      | Links mantidos até as páginas existirem, sem tela em branco nem texto fixo em inglês                                                    |
 
 ## 15. Pendências e próximos passos
@@ -603,13 +620,16 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 - [ ] Páginas de Termos de Uso e Política de Privacidade.
 - [ ] Ao migrar para o plano Pro do Supabase: ligar **Prevent use of leaked passwords** (HaveIBeenPwned) em Authentication → Sign In / Providers → Email. Indisponível no Free (aviso do Security Advisor). O app já trata o erro `weak_password`; opcionalmente criar mensagem específica para o motivo `pwned`.
 - [ ] Revisar os textos em pt-BR das páginas de cadastro e login.
-- [ ] Primeira migration e geração de `database.types.ts`.
 - [ ] Code splitting (o bundle principal passa de 500 kB).
 - [ ] Error tracking: enviar os source maps do build de produção ao PostHog (`@posthog/cli sourcemap`, com chave pessoal só no CI) para ver o código original nas stack traces.
 
 ## 16. Histórico de alterações
 
 Entradas mais recentes primeiro.
+
+### 2026-10-18
+
+- **Supabase configurado:** primeira migration (`decks` com RLS por usuário) aplicada no Supabase da nuvem sem Docker (`db push --db-url`), tipos gerados do banco, novo erro `errors.forbidden` (`42501`) e falhas de rede do banco mapeadas para `errors.network`. RLS verificado no banco real.
 
 ### 2026-10-17
 

@@ -131,6 +131,8 @@ componente → hook → useServices() → Repository (contrato) → adapter Supa
 - **Banco:** toda mudança de schema é feita por migration (`bun run db:migration <nome>`), versionada em `supabase/migrations/`. Nunca altere o banco pelo dashboard sem migration.
 - **RLS ligado em todas as tabelas**, com policies na mesma migration que cria a tabela. O frontend usa apenas a publishable key; a `service_role`/secret key nunca vai para o frontend nem para variáveis `VITE_*`.
 - Depois de qualquer migration rode `bun run db:types` e use `Database` (`@/lib/supabase/database.types`) nos adapters. Não edite esse arquivo à mão.
+- Sem Docker (Supabase local indisponível), aplique a migration com `bunx supabase db push --db-url <url>` e gere os tipos com `bunx supabase gen types typescript --db-url <url> --schema public` (comandos completos no `DOC.md`, seção Backend). Rode antes com `--dry-run`. Nunca imprima a senha do banco.
+- Toda tabela nova tem `user_id uuid not null default auth.uid()` e policies `(select auth.uid()) = user_id` para select/insert/update/delete; o app nunca envia `user_id`. Depois de aplicar, verifique o RLS no banco real.
 - Variáveis de ambiente são validadas com Zod em `src/config/env.ts`; variável nova entra no schema, em `src/vite-env.d.ts` e no `.env.example`. `.env.local` nunca é commitado.
 
 ## Regra 5 — Analytics com PostHog, sempre atrás do contrato `Analytics`

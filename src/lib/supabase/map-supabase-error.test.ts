@@ -17,6 +17,16 @@ describe('mapSupabaseError', () => {
     expect(mapSupabaseError({ name: 'AuthRetryableFetchError' }).code).toBe('errors.network')
   })
 
+  it('maps a row level security refusal to forbidden', () => {
+    expect(mapSupabaseError({ code: '42501', message: 'new row violates row-level security policy' }).code).toBe(
+      'errors.forbidden',
+    )
+  })
+
+  it('maps a database request that could not reach the server to network error', () => {
+    expect(mapSupabaseError({ code: '', message: 'TypeError: Failed to fetch' }).code).toBe('errors.network')
+  })
+
   it('falls back to unexpected and keeps the original error as cause', () => {
     const original = { code: 'something_else' }
     const error = mapSupabaseError(original)

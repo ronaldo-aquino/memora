@@ -60,7 +60,8 @@
     "unexpected": "Algo deu errado. Tente novamente",
     "emailAlreadyRegistered": "Já existe uma conta com este e-mail",
     "weakPassword": "Essa senha é fraca demais. Tente outra",
-    "backendUnavailable": "Esta parte do app ainda não está conectada ao servidor."
+    "backendUnavailable": "Esta parte do app ainda não está conectada ao servidor.",
+    "forbidden": "Você não tem permissão para fazer isso"
   },
   "configError": {
     "title": "Configuração incompleta",
