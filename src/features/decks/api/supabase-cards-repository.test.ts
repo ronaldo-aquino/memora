@@ -33,8 +33,9 @@ function createQueryMock(response: unknown) {
     single: vi.fn().mockResolvedValue(response),
   }
   const from = vi.fn(() => query)
-  const client = { from } as unknown as AppSupabaseClient
-  return { client, from, query }
+  const rpc = vi.fn().mockResolvedValue(response)
+  const client = { from, rpc } as unknown as AppSupabaseClient
+  return { client, from, query, rpc }
 }
 
 const repository = (client: AppSupabaseClient) => createSupabaseCardsRepository(client, { now: () => NOW })
@@ -153,14 +154,108 @@ describe('createSupabaseCardsRepository.importCards', () => {
   })
 })
 
-describe('createSupabaseCardsRepository (not connected yet)', () => {
-  it.each(['updateCard', 'duplicateCard', 'deleteCard', 'saveReview', 'listReviews'] as const)(
-    '%s fails clearly',
-    async (method) => {
-      const { client } = createQueryMock({ data: null, error: null })
-      const cards = repository(client) as unknown as Record<string, () => Promise<unknown>>
+describe('createSupabaseCardsRepository.saveReview', () => {
+  const schedule = {
+    state: 'review' as const,
+    due: new Date('2026-10-21T12:00:00.000Z'),
+    stability: 3.2,
+    difficulty: 5.1,
+    scheduledDays: 3,
+    learningSteps: 0,
+    reps: 1,
+    lapses: 0,
+    lastReview: NOW,
+  }
 
-      await expect(cards[method]()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
-    },
-  )
+  it('saves the review and the new FSRS state in a single database call', async () => {
+    const { client, rpc } = createQueryMock({ data: null, error: null })
+
+    await repository(client).saveReview({
+      cardId: 'c1',
+      schedule,
+      rating: 'good',
+      kind: 'learning',
+      reviewedAt: NOW,
+      durationMs: 4200,
+    })
+
+    expect(rpc).toHaveBeenCalledWith('save_review', {
+      p_card_id: 'c1',
+      p_rating: 'good',
+      p_kind: 'learning',
+      p_reviewed_at: NOW.toISOString(),
+      p_duration_ms: 4200,
+      p_state: 'review',
+      p_due: '2026-10-21T12:00:00.000Z',
+      p_stability: 3.2,
+      p_difficulty: 5.1,
+      p_scheduled_days: 3,
+      p_learning_steps: 0,
+      p_reps: 1,
+      p_lapses: 0,
+      p_last_review: NOW.toISOString(),
+    })
+  })
+
+  it('throws a translated error when the review cannot be saved', async () => {
+    const { client } = createQueryMock({ data: null, error: { code: '', message: 'TypeError: Failed to fetch' } })
+
+    await expect(
+      repository(client).saveReview({
+        cardId: 'c1',
+        schedule,
+        rating: 'good',
+        kind: 'review',
+        reviewedAt: NOW,
+        durationMs: 1,
+      }),
+    ).rejects.toMatchObject({ code: 'errors.network' })
+  })
+})
+
+describe('createSupabaseCardsRepository.listReviews', () => {
+  it('lists the review history of a deck in order', async () => {
+    const { client, from, query } = createQueryMock({
+      data: [
+        {
+          id: 'r1',
+          card_id: 'c1',
+          deck_id: DECK_ID,
+          rating: 'hard',
+          kind: 'review',
+          reviewed_at: '2026-10-18T10:00:00.000Z',
+          duration_ms: 3100,
+          scheduled_days: 4,
+        },
+      ],
+      error: null,
+    })
+
+    const reviews = await repository(client).listReviews(DECK_ID)
+
+    expect(from).toHaveBeenCalledWith('reviews')
+    expect(query.eq).toHaveBeenCalledWith('deck_id', DECK_ID)
+    expect(query.order).toHaveBeenCalledWith('reviewed_at', { ascending: true })
+    expect(reviews).toEqual([
+      {
+        id: 'r1',
+        cardId: 'c1',
+        deckId: DECK_ID,
+        rating: 'hard',
+        kind: 'review',
+        reviewedAt: new Date('2026-10-18T10:00:00.000Z'),
+        durationMs: 3100,
+        scheduledDays: 4,
+      },
+    ])
+  })
+})
+
+describe('createSupabaseCardsRepository (not connected yet)', () => {
+  it.each(['updateCard', 'duplicateCard', 'deleteCard'] as const)('%s fails clearly', async (method) => {
+    const { client } = createQueryMock({ data: null, error: null })
+    const cards = repository(client) as unknown as Record<string, () => Promise<unknown>>
+
+    await expect(cards[method]()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
+  })
 })

@@ -27,17 +27,43 @@ isOneToOne: false
                   ]
                 },"decks": {
                   Row: {
-                    "color": string,"created_at": string,"description": string,"id": string,"title": string,"updated_at": string,"user_id": string
+                    "color": string,"created_at": string,"description": string,"id": string,"last_studied_at": string | null,"title": string,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "color"?: string,"created_at"?: string,"description"?: string,"id"?: string,"title": string,"updated_at"?: string,"user_id"?: string
+                    "color"?: string,"created_at"?: string,"description"?: string,"id"?: string,"last_studied_at"?: string | null,"title": string,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "color"?: string,"created_at"?: string,"description"?: string,"id"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string
+                    "color"?: string,"created_at"?: string,"description"?: string,"id"?: string,"last_studied_at"?: string | null,"title"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
+                  ]
+                },"reviews": {
+                  Row: {
+                    "card_id": string,"created_at": string,"deck_id": string,"duration_ms": number,"id": string,"kind": string,"rating": string,"reviewed_at": string,"scheduled_days": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "card_id": string,"created_at"?: string,"deck_id": string,"duration_ms": number,"id"?: string,"kind": string,"rating": string,"reviewed_at": string,"scheduled_days": number,"user_id"?: string
+                  }
+                  Update: {
+                    "card_id"?: string,"created_at"?: string,"deck_id"?: string,"duration_ms"?: number,"id"?: string,"kind"?: string,"rating"?: string,"reviewed_at"?: string,"scheduled_days"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reviews_card_id_fkey"
+      columns: ["card_id"]
+isOneToOne: false
+      referencedRelation: "cards"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_deck_id_fkey"
+      columns: ["deck_id"]
+isOneToOne: false
+      referencedRelation: "decks"
+      referencedColumns: ["id"]
+    }
                   ]
                 }
           }
@@ -45,7 +71,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "save_review":
+{ Args: { "p_card_id": string,"p_difficulty": number,"p_due": string,"p_duration_ms": number,"p_kind": string,"p_lapses": number,"p_last_review": string,"p_learning_steps": number,"p_rating": string,"p_reps": number,"p_reviewed_at": string,"p_scheduled_days": number,"p_stability": number,"p_state": string }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never

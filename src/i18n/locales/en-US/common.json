@@ -704,7 +704,8 @@
       "back": "Back to decks"
     },
     "loadError": "We couldn’t load this session. Please try again later.",
-    "loading": "Loading study session"
+    "loading": "Loading study session",
+    "saveFailed": "This rating could not be saved. {{reason}}"
   },
   "settings": {
     "title": "Settings",

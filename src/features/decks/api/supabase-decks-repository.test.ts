@@ -4,8 +4,14 @@ import { createSupabaseDecksRepository } from './supabase-decks-repository'
 
 const NOW = new Date('2026-10-18T12:00:00.000Z')
 const COUNTED_COLUMNS =
-  'id, title, description, color, card_count:cards(count), due_count:cards(count), mastered_count:cards(count)'
-const ROW = { id: 'd1b2c3d4-0000-4000-8000-000000000001', title: 'Inglês', description: 'Frases', color: '#3346D3' }
+  'id, title, description, color, last_studied_at, card_count:cards(count), due_count:cards(count), mastered_count:cards(count)'
+const ROW = {
+  id: 'd1b2c3d4-0000-4000-8000-000000000001',
+  title: 'Inglês',
+  description: 'Frases',
+  color: '#3346D3',
+  last_studied_at: null as string | null,
+}
 
 function createQueryMock(response: unknown) {
   const query = {
@@ -44,9 +50,12 @@ describe('createSupabaseDecksRepository.createDeck', () => {
 
     expect(from).toHaveBeenCalledWith('decks')
     expect(query.insert).toHaveBeenCalledWith({ title: 'Inglês', description: 'Frases' })
-    expect(query.select).toHaveBeenCalledWith('id, title, description, color')
+    expect(query.select).toHaveBeenCalledWith('id, title, description, color, last_studied_at')
     expect(deck).toEqual({
-      ...ROW,
+      id: ROW.id,
+      title: ROW.title,
+      description: ROW.description,
+      color: ROW.color,
       cardCount: 0,
       dueCount: 0,
       mastery: 0,
@@ -81,6 +90,15 @@ describe('createSupabaseDecksRepository.getDeck', () => {
     expect(query.eq).toHaveBeenCalledWith('id', ROW.id)
     expectCountFilters(query)
     expect(deck).toMatchObject({ id: ROW.id, title: 'Inglês', cardCount: 4, dueCount: 3, mastery: 25 })
+  })
+
+  it('tells when the deck was last studied', async () => {
+    const { client } = createQueryMock({
+      data: { ...withCounts(1, 0, 0), last_studied_at: '2026-10-18T08:00:00.000Z' },
+      error: null,
+    })
+
+    expect((await repository(client).getDeck(ROW.id))?.lastStudiedAt).toEqual(new Date('2026-10-18T08:00:00.000Z'))
   })
 
   it('returns null when the deck does not exist or belongs to someone else', async () => {

@@ -4,12 +4,12 @@ import type { Tables } from '@/lib/supabase/database.types'
 import { mapSupabaseError } from '@/lib/supabase/map-supabase-error'
 import type { Deck, DecksRepository } from './decks-repository'
 
-const DECK_COLUMNS = 'id, title, description, color'
+const DECK_COLUMNS = 'id, title, description, color, last_studied_at'
 const COUNTED_COLUMNS = `${DECK_COLUMNS}, card_count:cards(count), due_count:cards(count), mastered_count:cards(count)`
 const MASTERED_MIN_DAYS = 21
 const INVALID_ID = '22P02'
 
-type DeckRow = Pick<Tables<'decks'>, 'id' | 'title' | 'description' | 'color'>
+type DeckRow = Pick<Tables<'decks'>, 'id' | 'title' | 'description' | 'color' | 'last_studied_at'>
 type CountedDeckRow = DeckRow & {
   card_count: { count: number }[]
   due_count: { count: number }[]
@@ -20,8 +20,14 @@ type Options = {
   now?: () => Date
 }
 
-function toDeck(row: DeckRow): Deck {
-  return { ...row, cardCount: 0, dueCount: 0, mastery: 0, lastStudiedAt: null }
+function toDeck({ last_studied_at, ...row }: DeckRow): Deck {
+  return {
+    ...row,
+    cardCount: 0,
+    dueCount: 0,
+    mastery: 0,
+    lastStudiedAt: last_studied_at ? new Date(last_studied_at) : null,
+  }
 }
 
 function toCountedDeck({ card_count, due_count, mastered_count, ...row }: CountedDeckRow): Deck {

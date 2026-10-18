@@ -7,7 +7,9 @@ import { ROUTES } from '@/config/routes'
 import type { Deck } from '@/features/decks'
 import { usePreferences } from '@/features/settings'
 import { useLanguage } from '@/i18n/use-language'
+import { useTranslateError } from '@/i18n/use-translate-error'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { toAppError } from '@/lib/errors/app-error'
 import { invalidateLearningData, queryKeys } from '@/lib/query/query-keys'
 import { applyRating, previewRatings, RATINGS, type CardSchedule, type Rating } from '@/lib/scheduling/scheduler'
 import { useServices } from '@/services/use-services'
@@ -32,6 +34,7 @@ type LoadState =
 export function useStudySession(deckId: string, mode: StudyMode) {
   const { t } = useTranslation()
   const { language } = useLanguage()
+  const translateError = useTranslateError()
   const { decks, cards, analytics } = useServices()
   const queryClient = useQueryClient()
   const { status: preferencesStatus, preferences } = usePreferences()
@@ -129,12 +132,16 @@ export function useStudySession(deckId: string, mode: StudyMode) {
       }),
     )
     await invalidateLearningData(queryClient)
-    const all = await queryClient.fetchQuery({
-      queryKey: queryKeys.deckList(),
-      queryFn: () => decks.listDecks(),
-      staleTime: 0,
-    })
-    setRemainingDue(all.reduce((sum, deck) => sum + deck.dueCount, 0))
+    try {
+      const all = await queryClient.fetchQuery({
+        queryKey: queryKeys.deckList(),
+        queryFn: () => decks.listDecks(),
+        staleTime: 0,
+      })
+      setRemainingDue(all.reduce((sum, deck) => sum + deck.dueCount, 0))
+    } catch {
+      setRemainingDue(0)
+    }
   }
 
   const rate = async (rating: Rating) => {
@@ -147,14 +154,18 @@ export function useStudySession(deckId: string, mode: StudyMode) {
     const reviewedAt = new Date(at)
     const result = mode === 'review' ? applyRating(currentSchedule, rating, reviewedAt).schedule : currentSchedule
     setSchedules((previous) => new Map(previous).set(current.id, result))
-    await cards.saveReview({
-      cardId: current.id,
-      schedule: result,
-      rating,
-      kind: mode === 'practice' ? 'practice' : currentSchedule.state === 'review' ? 'review' : 'learning',
-      reviewedAt,
-      durationMs: at - session.cardStartedAt,
-    })
+    try {
+      await cards.saveReview({
+        cardId: current.id,
+        schedule: result,
+        rating,
+        kind: mode === 'practice' ? 'practice' : currentSchedule.state === 'review' ? 'review' : 'learning',
+        reviewedAt,
+        durationMs: at - session.cardStartedAt,
+      })
+    } catch (error) {
+      toast.error(t('study.saveFailed', { reason: translateError(toAppError(error).code) }))
+    }
     void invalidateLearningData(queryClient, { refetchActive: false })
     if (next.finished) await finish(next)
   }

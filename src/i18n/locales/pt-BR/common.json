@@ -704,7 +704,8 @@
       "back": "Voltar aos baralhos"
     },
     "loadError": "Não foi possível carregar a sessão. Tente novamente mais tarde.",
-    "loading": "Carregando sessão de estudo"
+    "loading": "Carregando sessão de estudo",
+    "saveFailed": "Não foi possível salvar esta avaliação. {{reason}}"
   },
   "settings": {
     "title": "Configurações",

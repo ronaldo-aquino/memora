@@ -1,15 +1,17 @@
 import { AppError } from '@/lib/errors/app-error'
-import { createNewSchedule, type CardSchedule, type ScheduleState } from '@/lib/scheduling/scheduler'
+import { createNewSchedule, type CardSchedule, type Rating, type ScheduleState } from '@/lib/scheduling/scheduler'
 import type { AppSupabaseClient } from '@/lib/supabase/client'
 import type { Tables, TablesInsert } from '@/lib/supabase/database.types'
 import { mapSupabaseError } from '@/lib/supabase/map-supabase-error'
-import type { Card, CardInput, CardsRepository } from './cards-repository'
+import type { Card, CardInput, CardsRepository, ReviewKind, ReviewRecord } from './cards-repository'
 
 const CARD_COLUMNS =
   'id, deck_id, front, back, created_at, state, due, stability, difficulty, scheduled_days, learning_steps, reps, lapses, last_review'
+const REVIEW_COLUMNS = 'id, card_id, deck_id, rating, kind, reviewed_at, duration_ms, scheduled_days'
 const INVALID_ID = '22P02'
 
 type CardRow = Omit<Tables<'cards'>, 'user_id' | 'updated_at'>
+type ReviewRow = Omit<Tables<'reviews'>, 'user_id' | 'created_at'>
 
 type Options = {
   now?: () => Date
@@ -33,6 +35,19 @@ function toCard(row: CardRow): Card {
       lapses: row.lapses,
       lastReview: row.last_review ? new Date(row.last_review) : null,
     },
+  }
+}
+
+function toReview(row: ReviewRow): ReviewRecord {
+  return {
+    id: row.id,
+    cardId: row.card_id,
+    deckId: row.deck_id,
+    rating: row.rating as Rating,
+    kind: row.kind as ReviewKind,
+    reviewedAt: new Date(row.reviewed_at),
+    durationMs: row.duration_ms,
+    scheduledDays: row.scheduled_days,
   }
 }
 
@@ -102,10 +117,41 @@ export function createSupabaseCardsRepository(
       return data.map(toCard).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
     },
 
+    async saveReview({ cardId, schedule, rating, kind, reviewedAt, durationMs }) {
+      const columns = toScheduleColumns(schedule)
+      const { error } = await client.rpc('save_review', {
+        p_card_id: cardId,
+        p_rating: rating,
+        p_kind: kind,
+        p_reviewed_at: reviewedAt.toISOString(),
+        p_duration_ms: durationMs,
+        p_state: columns.state,
+        p_due: columns.due,
+        p_stability: columns.stability,
+        p_difficulty: columns.difficulty,
+        p_scheduled_days: columns.scheduled_days,
+        p_learning_steps: columns.learning_steps,
+        p_reps: columns.reps,
+        p_lapses: columns.lapses,
+        p_last_review: columns.last_review ?? reviewedAt.toISOString(),
+      })
+      if (error) throw mapSupabaseError(error)
+    },
+
+    async listReviews(deckId) {
+      const { data, error } = await client
+        .from('reviews')
+        .select(REVIEW_COLUMNS)
+        .eq('deck_id', deckId)
+        .order('reviewed_at', { ascending: true })
+      if (error?.code === INVALID_ID) return []
+      if (error) throw mapSupabaseError(error)
+
+      return data.map(toReview)
+    },
+
     updateCard: notConnectedYet,
     duplicateCard: notConnectedYet,
     deleteCard: notConnectedYet,
-    saveReview: notConnectedYet,
-    listReviews: notConnectedYet,
   }
 }

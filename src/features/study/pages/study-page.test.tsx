@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import { ROUTES, practiceDeckRoute, studyDeckRoute } from '@/config/routes'
+import { AppError } from '@/lib/errors/app-error'
 import { createQueryClient } from '@/lib/query/query-client'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, waitFor, within } from '@/test/render'
@@ -97,6 +98,27 @@ describe('StudyPage', () => {
     expect(screen.getByText('Card 2 de 10 · 00:00')).toBeInTheDocument()
     expect(screen.getByText('Bom 1')).toBeInTheDocument()
     expect(screen.getAllByText('madrugar').length).toBeGreaterThan(0)
+  })
+
+  it('warns when a rating could not be saved and keeps the session going to the end', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    services.cards.saveReview.mockRejectedValue(new AppError('errors.network'))
+    const { user } = renderStudy(studyDeckRoute('js'), services)
+
+    await user.click(await screen.findByRole('button', { name: 'Mostrar resposta' }))
+    await user.click(screen.getByRole('button', { name: /^Fácil/ }))
+
+    expect(
+      await screen.findByText(
+        'Não foi possível salvar esta avaliação. Sem conexão com o servidor. Verifique sua internet',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Card 2 de 2 · 00:00')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Mostrar resposta' }))
+    await user.click(screen.getByRole('button', { name: /^Fácil/ }))
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Sessão concluída' })).toBeInTheDocument()
   })
 
   it('sends a forgotten card back to the end of the session', async () => {
