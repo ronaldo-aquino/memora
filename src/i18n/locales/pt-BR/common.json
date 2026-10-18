@@ -676,7 +676,8 @@
       "description": "Esse baralho não existe ou foi excluído.",
       "back": "Voltar aos baralhos"
     },
-    "loadError": "Não foi possível carregar a sessão. Tente novamente mais tarde."
+    "loadError": "Não foi possível carregar a sessão. Tente novamente mais tarde.",
+    "loading": "Carregando sessão de estudo"
   },
   "settings": {
     "title": "Configurações",
@@ -705,7 +706,8 @@
       "showIntervals": "Mostrar os próximos intervalos nos botões de avaliação",
       "showIntervalsHint": "ex.: “Bom · 4 dias”",
       "flipAnimation": "Animação de virar o card",
-      "flipAnimationHint": "Desligue para mostrar a resposta na hora"
+      "flipAnimationHint": "Desligue para mostrar a resposta na hora",
+      "loading": "Carregando preferências"
     },
     "account": {
       "title": "Conta",

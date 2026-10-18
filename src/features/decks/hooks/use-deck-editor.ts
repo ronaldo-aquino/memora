@@ -1,11 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useCallback, useEffect, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useTranslateError } from '@/i18n/use-translate-error'
 import { safeTrack } from '@/lib/analytics/safe-track'
 import { toAppError } from '@/lib/errors/app-error'
+import { invalidateLearningData, queryKeys } from '@/lib/query/query-keys'
 import { useServices } from '@/services/use-services'
 import type { Card } from '../api/cards-repository'
 import type { Deck } from '../api/decks-repository'
@@ -21,30 +23,46 @@ type EditorState =
 const EMPTY_CARD: CardValues = { front: '', back: '' }
 const NEW_CARD = -1
 
+type QueryResult<T> = { data: T | undefined; isError: boolean; isSuccess: boolean }
+
+function toEditorState(deckQuery: QueryResult<Deck | null>, cardsQuery: QueryResult<Card[]>): EditorState {
+  if (deckQuery.isError || cardsQuery.isError) return { status: 'error', deck: null, cards: [] }
+  if (deckQuery.isSuccess && !deckQuery.data) return { status: 'notFound', deck: null, cards: [] }
+  if (deckQuery.data && cardsQuery.data) return { status: 'ready', deck: deckQuery.data, cards: cardsQuery.data }
+  return { status: 'loading', deck: null, cards: [] }
+}
+
+function toValues(card: Card | undefined): CardValues {
+  return card ? { front: card.front, back: card.back } : EMPTY_CARD
+}
+
 export function useDeckEditor(deckId: string) {
   const { t } = useTranslation()
   const translateError = useTranslateError()
   const { decks, cards: cardsRepository, analytics } = useServices()
-  const [state, setState] = useState<EditorState>({ status: 'loading', deck: null, cards: [] })
-  const [selected, setSelected] = useState(NEW_CARD)
+  const queryClient = useQueryClient()
+  const deckQuery = useQuery({ queryKey: queryKeys.deck(deckId), queryFn: () => decks.getDeck(deckId) })
+  const cardsQuery = useQuery({ queryKey: queryKeys.cards(deckId), queryFn: () => cardsRepository.listCards(deckId) })
+  const state = toEditorState(deckQuery, cardsQuery)
+  const [chosen, setSelected] = useState<number | null>(null)
+  const selected = chosen ?? (state.cards.length ? 0 : NEW_CARD)
+  const initialized = useRef(false)
   const [message, setMessage] = useState<{ type: EditorMessage; count?: number } | null>(null)
   const [previewSide, setPreviewSide] = useState<PreviewSide>('front')
   const [deleting, setDeleting] = useState<Card | null>(null)
-  const form = useForm<CardValues>({ resolver: zodResolver(cardSchema), defaultValues: EMPTY_CARD })
+  const form = useForm<CardValues>({ resolver: zodResolver(cardSchema), defaultValues: toValues(state.cards[0]) })
   const values = useWatch({ control: form.control })
 
-  const fetchAll = useCallback(
-    () => Promise.all([decks.getDeck(deckId), cardsRepository.listCards(deckId)]),
-    [decks, cardsRepository, deckId],
-  )
-
-  const applyLoaded = useCallback((deck: Deck | null, cards: Card[]) => {
-    setState(deck ? { status: 'ready', deck, cards } : { status: 'notFound', deck: null, cards: [] })
-  }, [])
-
   const refresh = async () => {
-    const [deck, cards] = await fetchAll()
-    applyLoaded(deck, cards)
+    await invalidateLearningData(queryClient, { refetchActive: false })
+    const [deck, cards] = await Promise.all([
+      queryClient.fetchQuery({ queryKey: queryKeys.deck(deckId), queryFn: () => decks.getDeck(deckId), staleTime: 0 }),
+      queryClient.fetchQuery({
+        queryKey: queryKeys.cards(deckId),
+        queryFn: () => cardsRepository.listCards(deckId),
+        staleTime: 0,
+      }),
+    ])
     return { deck, cards }
   }
 
@@ -52,24 +70,15 @@ export function useDeckEditor(deckId: string) {
     const card = cards[index]
     setSelected(card ? index : NEW_CARD)
     setPreviewSide('front')
-    form.reset(card ? { front: card.front, back: card.back } : EMPTY_CARD)
+    form.reset(toValues(card))
   }
 
+  const firstCard = state.status === 'ready' ? state.cards[0] : undefined
   useEffect(() => {
-    let active = true
-    fetchAll()
-      .then(([deck, cards]) => {
-        if (!active) return
-        applyLoaded(deck, cards)
-        const first = cards[0]
-        setSelected(first ? 0 : NEW_CARD)
-        form.reset(first ? { front: first.front, back: first.back } : EMPTY_CARD)
-      })
-      .catch(() => active && setState({ status: 'error', deck: null, cards: [] }))
-    return () => {
-      active = false
-    }
-  }, [fetchAll, applyLoaded, form])
+    if (initialized.current || state.status !== 'ready') return
+    initialized.current = true
+    form.reset(toValues(firstCard))
+  }, [state.status, firstCard, form])
 
   const autosave = async () => {
     const card = state.cards[selected]

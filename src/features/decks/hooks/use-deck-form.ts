@@ -1,8 +1,10 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { invalidateLearningData } from '@/lib/query/query-keys'
 import { toAppError } from '@/lib/errors/app-error'
 import { useServices } from '@/services/use-services'
 import type { Deck } from '../api/decks-repository'
@@ -16,6 +18,7 @@ type UseDeckFormOptions = {
 export function useDeckForm({ deck, onSaved }: UseDeckFormOptions) {
   const { t } = useTranslation()
   const { decks, analytics } = useServices()
+  const queryClient = useQueryClient()
   const form = useForm<DeckValues>({
     resolver: zodResolver(deckSchema),
     defaultValues: { title: deck?.title ?? '', description: deck?.description ?? '' },
@@ -29,6 +32,7 @@ export function useDeckForm({ deck, onSaved }: UseDeckFormOptions) {
       form.setError('root', { message: toAppError(error).code })
       return
     }
+    void invalidateLearningData(queryClient)
 
     if (deck) {
       safeTrack(() => analytics.capture('deck_updated', {}))

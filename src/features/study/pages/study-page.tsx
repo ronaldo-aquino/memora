@@ -1,7 +1,6 @@
 import { CircleAlert, Layers2, PartyPopper } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { PageLoader } from '@/components/page-loader'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { deckRoute, practiceDeckRoute, ROUTES } from '@/config/routes'
@@ -14,6 +13,7 @@ import { PauseOverlay } from '../components/pause-overlay'
 import { SessionComplete } from '../components/session-complete'
 import { StudyActions } from '../components/study-actions'
 import { StudyCard } from '../components/study-card'
+import { StudySkeleton } from '../components/study-skeleton'
 import { StudyHeader } from '../components/study-header'
 import { StudyMessage } from '../components/study-message'
 import { StudyMeta } from '../components/study-meta'
@@ -46,7 +46,7 @@ export function StudyPage() {
     onExit: study.requestExit,
   })
 
-  if (study.status === 'loading') return <PageLoader />
+  if (study.status === 'loading') return <StudySkeleton />
 
   return (
     <div className="flex h-svh flex-col overflow-y-auto bg-background text-foreground">

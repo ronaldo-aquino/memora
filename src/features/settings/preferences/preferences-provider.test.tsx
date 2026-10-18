@@ -11,7 +11,7 @@ describe('PreferencesProvider / usePreferences', () => {
     await waitFor(() => expect(result.current.status).toBe('ready'))
     await act(() => result.current.update({ newCardsPerDay: 5 }))
 
-    expect(result.current.preferences.newCardsPerDay).toBe(5)
+    await waitFor(() => expect(result.current.preferences.newCardsPerDay).toBe(5))
     expect(services.preferences.updatePreferences).toHaveBeenCalledWith({ newCardsPerDay: 5 })
   })
 

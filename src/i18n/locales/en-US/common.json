@@ -676,7 +676,8 @@
       "description": "This deck doesn’t exist or was deleted.",
       "back": "Back to decks"
     },
-    "loadError": "We couldn’t load this session. Please try again later."
+    "loadError": "We couldn’t load this session. Please try again later.",
+    "loading": "Loading study session"
   },
   "settings": {
     "title": "Settings",
@@ -705,7 +706,8 @@
       "showIntervals": "Show next intervals on rating buttons",
       "showIntervalsHint": "e.g. “Good · 4d”",
       "flipAnimation": "Card flip animation",
-      "flipAnimationHint": "Turn off for instant reveals"
+      "flipAnimationHint": "Turn off for instant reveals",
+      "loading": "Loading preferences"
     },
     "account": {
       "title": "Account",

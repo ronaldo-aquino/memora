@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import { deckRoute, ROUTES, studyDeckRoute } from '@/config/routes'
 import { AppError } from '@/lib/errors/app-error'
+import { createQueryClient } from '@/lib/query/query-client'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, waitFor, within } from '@/test/render'
 import { DeckEditorPage } from './deck-editor-page'
@@ -21,6 +22,29 @@ const back = () => screen.getByLabelText(/Resposta ou explicação/)
 const cardList = () => screen.getByRole('list', { name: 'Cards deste baralho' })
 
 describe('DeckEditorPage — cards', () => {
+  it('opens a deck seen before right away, without asking the server again', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    const queryClient = createQueryClient({ retry: false })
+    const editor = () => (
+      <Routes>
+        <Route path={ROUTES.deckEditor} element={<DeckEditorPage />} />
+      </Routes>
+    )
+    const first = renderWithProviders(editor(), { services, route: deckRoute('es'), queryClient })
+    expect(screen.getByLabelText('Carregando baralho')).toHaveAttribute('aria-busy', 'true')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Espanhol — Vocabulário essencial' }),
+    ).toBeInTheDocument()
+    first.unmount()
+
+    renderWithProviders(editor(), { services, route: deckRoute('es'), queryClient })
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Espanhol — Vocabulário essencial' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Carregando baralho')).not.toBeInTheDocument()
+    expect(services.decks.getDeck).toHaveBeenCalledTimes(1)
+    expect(services.cards.listCards).toHaveBeenCalledTimes(1)
+  })
+
   it('shows the deck header without a category', async () => {
     renderEditor()
 

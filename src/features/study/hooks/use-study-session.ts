@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
@@ -7,6 +8,7 @@ import type { Deck } from '@/features/decks'
 import { usePreferences } from '@/features/settings'
 import { useLanguage } from '@/i18n/use-language'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { invalidateLearningData, queryKeys } from '@/lib/query/query-keys'
 import { applyRating, previewRatings, RATINGS, type CardSchedule, type Rating } from '@/lib/scheduling/scheduler'
 import { useServices } from '@/services/use-services'
 import { formatInterval } from '../lib/study-format'
@@ -31,6 +33,7 @@ export function useStudySession(deckId: string, mode: StudyMode) {
   const { t } = useTranslation()
   const { language } = useLanguage()
   const { decks, cards, analytics } = useServices()
+  const queryClient = useQueryClient()
   const { status: preferencesStatus, preferences } = usePreferences()
   const { newCardsPerDay, showIntervals } = preferences
   const navigate = useNavigate()
@@ -46,8 +49,20 @@ export function useStudySession(deckId: string, mode: StudyMode) {
   const dispatch = (action: StudyAction) => setSession((current) => (current ? studyReducer(current, action) : current))
 
   const fetchSession = useCallback(
-    () => Promise.all([decks.getDeck(deckId), cards.listCards(deckId)]),
-    [decks, cards, deckId],
+    () =>
+      Promise.all([
+        queryClient.fetchQuery({
+          queryKey: queryKeys.deck(deckId),
+          queryFn: () => decks.getDeck(deckId),
+          staleTime: 0,
+        }),
+        queryClient.fetchQuery({
+          queryKey: queryKeys.cards(deckId),
+          queryFn: () => cards.listCards(deckId),
+          staleTime: 0,
+        }),
+      ]),
+    [queryClient, decks, cards, deckId],
   )
 
   const applySession = useCallback(
@@ -113,7 +128,12 @@ export function useStudySession(deckId: string, mode: StudyMode) {
         duration_seconds: Math.round(summary.elapsedMs / 1000),
       }),
     )
-    const all = await decks.listDecks()
+    await invalidateLearningData(queryClient)
+    const all = await queryClient.fetchQuery({
+      queryKey: queryKeys.deckList(),
+      queryFn: () => decks.listDecks(),
+      staleTime: 0,
+    })
     setRemainingDue(all.reduce((sum, deck) => sum + deck.dueCount, 0))
   }
 
@@ -135,6 +155,7 @@ export function useStudySession(deckId: string, mode: StudyMode) {
       reviewedAt,
       durationMs: at - session.cardStartedAt,
     })
+    void invalidateLearningData(queryClient, { refetchActive: false })
     if (next.finished) await finish(next)
   }
 

@@ -25,9 +25,14 @@ const TAB_CLASS =
   'h-11 flex-none gap-2 px-4 text-[15px] font-medium data-[state=active]:text-foreground max-[699px]:flex-1'
 
 export function DeckEditorPage() {
+  const { deckId = '' } = useParams()
+
+  return <DeckEditor key={deckId} deckId={deckId} />
+}
+
+function DeckEditor({ deckId }: { deckId: string }) {
   const { t } = useTranslation()
   const { language } = useLanguage()
-  const { deckId = '' } = useParams()
   const editor = useDeckEditor(deckId)
   const [tab, setTab] = useState<EditorTab>('cards')
   const [editingDetails, setEditingDetails] = useState(false)

@@ -1,6 +1,7 @@
 import { CircleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { safeTrack } from '@/lib/analytics/safe-track'
 import { useServices } from '@/services/use-services'
@@ -17,6 +18,24 @@ export function StudyPreferencesSection() {
   const { analytics } = useServices()
   const { status, preferences, update } = usePreferences()
   const unavailable = status === 'error'
+
+  if (status === 'loading') {
+    return (
+      <SettingsSection title={t('settings.study.title')}>
+        <div aria-busy="true" aria-label={t('settings.study.loading')} className="divide-y">
+          {Array.from({ length: 4 }, (_, index) => (
+            <div key={index} className="flex items-center justify-between gap-4 px-5 py-4">
+              <div className="flex flex-1 flex-col gap-2">
+                <Skeleton className="h-4 w-48 max-w-full rounded-md" />
+                <Skeleton className="h-3.5 w-64 max-w-full rounded-md" />
+              </div>
+              <Skeleton className="h-11 w-24 shrink-0 rounded-[10px]" />
+            </div>
+          ))}
+        </div>
+      </SettingsSection>
+    )
+  }
 
   const save = (patch: Partial<Preferences>) => {
     void update(patch).then(() =>

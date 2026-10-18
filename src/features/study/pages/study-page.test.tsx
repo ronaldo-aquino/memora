@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import { ROUTES, practiceDeckRoute, studyDeckRoute } from '@/config/routes'
+import { createQueryClient } from '@/lib/query/query-client'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, waitFor, within } from '@/test/render'
 import { StudyPage } from './study-page'
@@ -27,6 +28,31 @@ describe('StudyPage', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  it('shows a skeleton of the session while it loads', async () => {
+    renderStudy()
+
+    expect(screen.getByLabelText('Carregando sessão de estudo')).toHaveAttribute('aria-busy', 'true')
+    expect(await screen.findByText('Card 1 de 10 · 00:00')).toBeInTheDocument()
+  })
+
+  it('always starts a session from fresh cards, even when they are cached', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    const queryClient = createQueryClient({ retry: false })
+    const routes = (
+      <Routes>
+        <Route path={ROUTES.studyDeck} element={<StudyPage />} />
+      </Routes>
+    )
+    const first = renderWithProviders(routes, { services, route: studyDeckRoute('es'), queryClient })
+    expect(await screen.findByText('Card 1 de 10 · 00:00')).toBeInTheDocument()
+    first.unmount()
+
+    renderWithProviders(routes, { services, route: studyDeckRoute('es'), queryClient })
+
+    expect(await screen.findByText('Card 1 de 10 · 00:00')).toBeInTheDocument()
+    expect(services.cards.listCards).toHaveBeenCalledTimes(2)
   })
 
   it('shows the first card of the deck, full screen', async () => {

@@ -15,6 +15,7 @@ A documentação do estado atual do projeto (o que existe e como funciona) fica 
 - **Backend:** Supabase (`@supabase/supabase-js` + Supabase CLI para ambiente local, migrations e tipos)
 - **Analytics:** PostHog (`posthog-js`)
 - **Rotas:** React Router 7 (`createBrowserRouter`; tabela em `src/app/router.tsx`)
+- **Dados do servidor / cache:** TanStack Query (`@tanstack/react-query`)
 - **Testes:** Vitest + Testing Library (jsdom)
 - **Qualidade:** oxlint (lint) + Prettier com `prettier-plugin-tailwindcss` (formatação)
 
@@ -182,6 +183,19 @@ O protótipo (`design/prototype/`) e os prints (`design/pages/<nn-pagina>/`) sã
 - Exceções: diretivas que o compilador lê (`/// <reference types="..." />`), arquivos gerados (`src/components/ui/`, `database.types.ts`, `supabase/config.toml`) e arquivos de configuração que não são código (`.env.example`).
 - O teste `src/test/no-comments.test.ts` varre `src/` e falha se encontrar comentário.
 
+## Regra 9 — Dados do servidor com TanStack Query (cache) e skeleton
+
+Toda leitura de dados passa pelo cache do **TanStack Query**. O app não refaz requisições à toa nem mostra "carregando" para o que já foi carregado.
+
+- **Leituras:** hooks leem repositórios com `useQuery({ queryKey, queryFn: () => repositorio.metodo() })`. **Proibido** buscar dados com `useEffect` + `useState`.
+- **Chaves:** sempre de `queryKeys` (`src/lib/query/query-keys.ts`), nunca escritas à mão. Dado novo → nova chave lá.
+- **Alterações:** depois de criar, editar ou excluir, invalide o que mudou no **próprio ponto da alteração** (hook do formulário/mutação), não na página que exibe: `invalidateLearningData(queryClient)` para baralhos, cards e dashboard (`{ refetchActive: false }` só marca como desatualizado, sem buscar agora). Para atualizar um único valor já devolvido pelo servidor, use `queryClient.setQueryData`.
+- **Sem cache = skeleton:** enquanto não há dado em cache (`isPending`), mostre um **skeleton com o formato da tela** (`Skeleton` do shadcn), com `aria-busy="true"` e `aria-label` traduzido. Nada de spinner para dados de página (o `PageLoader` fica só para a checagem da sessão).
+- **Com cache:** mostre os dados na hora e deixe o React Query atualizar em segundo plano — sem skeleton nem spinner.
+- **Dados que precisam estar frescos** (início da sessão de estudo, após uma alteração no editor): `queryClient.fetchQuery({ queryKey, queryFn, staleTime: 0 })`, que busca no servidor e atualiza o cache para as outras telas.
+- **Configuração** (`src/lib/query/query-client.ts`): `staleTime` 5 min, `gcTime` 30 min, 1 nova tentativa. O cache é apagado quando o usuário sai ou troca de conta (`QueryCacheReset`).
+- **Testes:** `renderWithProviders`/`createWrapper` já criam um `QueryClient` novo por teste, sem novas tentativas; passe `queryClient` para testar o cache entre renderizações. Atualizações do cache chegam de forma assíncrona: use `findBy*`/`waitFor`.
+
 ## Arquitetura — lógica isolada dos componentes
 
 ```
@@ -210,6 +224,7 @@ src/
 ├── lib/
 │   ├── analytics/          # contrato Analytics, adapter PostHog, safeTrack
 │   ├── errors/             # AppError (códigos = chaves i18n)
+│   ├── query/              # QueryClient, queryKeys e invalidação do cache
 │   ├── supabase/           # client, tipos gerados, mapSupabaseError
 │   └── utils.ts            # cn()
 ├── providers/              # providers globais (theme/)

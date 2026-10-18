@@ -2,13 +2,14 @@ import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { deckRoute, ROUTES, studyDeckRoute } from '@/config/routes'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
+import { createQueryClient } from '@/lib/query/query-client'
 import { AppProviders } from './providers'
 import { appRoutes } from './router'
 
 function renderAt(path: string, services = createFakeServices()) {
   const router = createMemoryRouter(appRoutes, { initialEntries: [path] })
   render(
-    <AppProviders services={services}>
+    <AppProviders services={services} queryClient={createQueryClient({ retry: false })}>
       <RouterProvider router={router} />
     </AppProviders>,
   )
@@ -16,6 +17,13 @@ function renderAt(path: string, services = createFakeServices()) {
 }
 
 describe('app routes', () => {
+  it('loads the dashboard summary once for the page and the sidebar', async () => {
+    const { services } = renderAt(ROUTES.dashboard, createFakeServices({ user: FAKE_USER }))
+
+    expect(await screen.findByText('128 cards pendentes')).toBeInTheDocument()
+    expect(services.dashboard.getSummary).toHaveBeenCalledTimes(1)
+  })
+
   it('wraps every route with the error page', () => {
     expect(appRoutes).toHaveLength(1)
     expect(appRoutes[0]?.errorElement).toBeTruthy()

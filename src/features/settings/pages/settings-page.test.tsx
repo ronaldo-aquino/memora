@@ -17,6 +17,21 @@ function renderSettings(services = createFakeServices({ user: FAKE_USER })) {
 }
 
 describe('SettingsPage', () => {
+  it('shows a skeleton of the study preferences while they load', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    let resolve: (value: Awaited<ReturnType<typeof services.preferences.getPreferences>>) => void = () => {}
+    services.preferences.getPreferences.mockReturnValueOnce(new Promise((done) => (resolve = done)))
+    renderSettings(services)
+    const section = screen.getByRole('region', { name: 'Preferências de estudo' })
+
+    expect(within(section).getByLabelText('Carregando preferências')).toHaveAttribute('aria-busy', 'true')
+    expect(within(section).queryByRole('spinbutton')).not.toBeInTheDocument()
+
+    resolve({ newCardsPerDay: 12, dailyGoal: 80, showIntervals: true, flipAnimation: true })
+
+    expect(await within(section).findByRole('spinbutton', { name: 'Novos cards por dia' })).toHaveValue(12)
+  })
+
   it('shows profile, appearance, study preferences and account, without notifications', async () => {
     renderSettings()
 

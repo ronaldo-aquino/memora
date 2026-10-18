@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { useLanguage } from '@/i18n/use-language'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { invalidateLearningData, queryKeys } from '@/lib/query/query-keys'
 import { useServices } from '@/services/use-services'
 import type { Deck } from '../api/decks-repository'
 import {
@@ -37,7 +39,6 @@ export function useDecksPage() {
   const { decks: repository, analytics } = useServices()
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
   const [now] = useState(() => new Date())
-  const [state, setState] = useState<DecksState>({ status: 'loading', decks: [] })
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<DeckSort>('recent')
   const [filter, setFilter] = useState<DeckFilter>('all')
@@ -45,24 +46,15 @@ export function useDecksPage() {
   const [editing, setEditing] = useState<Deck | null>(null)
   const [deleting, setDeleting] = useState<Deck | null>(null)
 
-  const reload = useCallback(async () => {
-    try {
-      setState({ status: 'ready', decks: await repository.listDecks() })
-    } catch {
-      setState({ status: 'error', decks: [] })
-    }
-  }, [repository])
+  const queryClient = useQueryClient()
+  const decksQuery = useQuery({ queryKey: queryKeys.deckList(), queryFn: () => repository.listDecks() })
+  const state: DecksState = decksQuery.data
+    ? { status: 'ready', decks: decksQuery.data }
+    : { status: decksQuery.isError ? 'error' : 'loading', decks: [] }
 
-  useEffect(() => {
-    let active = true
-    repository
-      .listDecks()
-      .then((decks) => active && setState({ status: 'ready', decks }))
-      .catch(() => active && setState({ status: 'error', decks: [] }))
-    return () => {
-      active = false
-    }
-  }, [repository])
+  const reload = useCallback(async () => {
+    await invalidateLearningData(queryClient)
+  }, [queryClient])
 
   const setView = (next: DecksView) => {
     setStoredView(next)

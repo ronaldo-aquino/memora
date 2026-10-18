@@ -1,38 +1,24 @@
 import { PartyPopper } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router'
-import { PageLoader } from '@/components/page-loader'
 import { Button } from '@/components/ui/button'
 import { ROUTES, studyDeckRoute } from '@/config/routes'
+import { queryKeys } from '@/lib/query/query-keys'
 import { useServices } from '@/services/use-services'
 import { StudyHeader } from '../components/study-header'
 import { StudyMessage } from '../components/study-message'
-
-type LauncherState = { status: 'loading' } | { status: 'ready'; deckId: string | null }
+import { StudySkeleton } from '../components/study-skeleton'
 
 export function StudyLauncherPage() {
   const { t } = useTranslation()
   const { decks } = useServices()
   const navigate = useNavigate()
-  const [state, setState] = useState<LauncherState>({ status: 'loading' })
+  const decksQuery = useQuery({ queryKey: queryKeys.deckList(), queryFn: () => decks.listDecks() })
 
-  useEffect(() => {
-    let active = true
-    decks
-      .listDecks()
-      .then((list) => {
-        const next = list.filter((deck) => deck.dueCount > 0).sort((a, b) => b.dueCount - a.dueCount)[0]
-        if (active) setState({ status: 'ready', deckId: next?.id ?? null })
-      })
-      .catch(() => active && setState({ status: 'ready', deckId: null }))
-    return () => {
-      active = false
-    }
-  }, [decks])
-
-  if (state.status === 'loading') return <PageLoader />
-  if (state.deckId) return <Navigate to={studyDeckRoute(state.deckId)} replace />
+  if (decksQuery.isPending) return <StudySkeleton />
+  const next = (decksQuery.data ?? []).filter((deck) => deck.dueCount > 0).sort((a, b) => b.dueCount - a.dueCount)[0]
+  if (next) return <Navigate to={studyDeckRoute(next.id)} replace />
 
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">

@@ -1,4 +1,6 @@
 import { AppError } from '@/lib/errors/app-error'
+import { createQueryClient } from '@/lib/query/query-client'
+import { queryKeys } from '@/lib/query/query-keys'
 import { createFakeServices } from '@/test/fake-services'
 import { Route, Routes } from 'react-router'
 import { ROUTES } from '@/config/routes'
@@ -15,6 +17,20 @@ async function openDialog(user: ReturnType<typeof renderDialog>['user']) {
 }
 
 describe('CreateDeckDialog', () => {
+  it('refreshes the cached deck list and dashboard after creating a deck from anywhere', async () => {
+    const queryClient = createQueryClient({ retry: false })
+    queryClient.setQueryData(queryKeys.deckList(), [])
+    queryClient.setQueryData(queryKeys.dashboardSummary(), {})
+    const { user } = renderWithProviders(<CreateDeckDialog />, { queryClient })
+    await openDialog(user)
+
+    await user.type(screen.getByLabelText('Nome do baralho'), 'Inglês')
+    await user.click(screen.getByRole('button', { name: 'Criar e adicionar cards' }))
+
+    await waitFor(() => expect(queryClient.getQueryState(queryKeys.deckList())?.isInvalidated).toBe(true))
+    expect(queryClient.getQueryState(queryKeys.dashboardSummary())?.isInvalidated).toBe(true)
+  })
+
   it('opens the create deck form without a category field', async () => {
     const { user } = renderDialog()
 

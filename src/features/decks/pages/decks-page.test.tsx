@@ -1,4 +1,5 @@
 import { deckRoute, ROUTES, studyDeckRoute } from '@/config/routes'
+import { createQueryClient } from '@/lib/query/query-client'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, waitFor, within } from '@/test/render'
 import { Route, Routes, useParams } from 'react-router'
@@ -29,6 +30,21 @@ const deckCards = () => screen.getAllByRole('article')
 const titles = () => deckCards().map((card) => within(card).getByRole('heading').textContent)
 
 describe('DecksPage', () => {
+  it('shows the cached decks right away when coming back, without asking the server again', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    const queryClient = createQueryClient({ retry: false })
+    const first = renderWithProviders(<DecksPage />, { services, route: ROUTES.decks, queryClient })
+    expect(screen.getByLabelText('Carregando baralhos')).toHaveAttribute('aria-busy', 'true')
+    expect(await screen.findByRole('heading', { name: 'Capitais do mundo' })).toBeInTheDocument()
+    first.unmount()
+
+    renderWithProviders(<DecksPage />, { services, route: ROUTES.decks, queryClient })
+
+    expect(screen.getByRole('heading', { name: 'Capitais do mundo' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Carregando baralhos')).not.toBeInTheDocument()
+    expect(services.decks.listDecks).toHaveBeenCalledTimes(1)
+  })
+
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 9, 17, 9, 0))
