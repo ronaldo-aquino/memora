@@ -100,24 +100,25 @@ Onde encontrar:
 
 ## 4. Scripts
 
-| Comando                    | O que faz                                                   |
-| -------------------------- | ----------------------------------------------------------- |
-| `bun dev`                  | Servidor de desenvolvimento                                 |
-| `bun run build`            | Typecheck + build de produção em `dist/`                    |
-| `bun run preview`          | Serve o build localmente                                    |
-| `bun run test`             | Vitest em modo watch (ciclo TDD)                            |
-| `bun run test:run`         | Roda a suíte uma vez                                        |
-| `bun run test:coverage`    | Cobertura (v8)                                              |
-| `bun run typecheck`        | `tsc -b`                                                    |
-| `bun run lint`             | oxlint                                                      |
-| `bun run format`           | Prettier — formata tudo                                     |
-| `bun run format:check`     | Prettier — só verifica                                      |
-| `bun run db:start`         | Sobe o Supabase local (requer Docker)                       |
-| `bun run db:stop`          | Para o Supabase local                                       |
-| `bun run db:status`        | Mostra URLs e chaves do Supabase local                      |
-| `bun run db:migration <n>` | Cria `supabase/migrations/<timestamp>_<n>.sql`              |
-| `bun run db:reset`         | Recria o banco local aplicando migrations e seed            |
-| `bun run db:types`         | Gera `src/lib/supabase/database.types.ts` a partir do banco |
+| Comando                    | O que faz                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `bun dev`                  | Servidor de desenvolvimento                                                                            |
+| `bun run build`            | Typecheck + build de produção em `dist/`                                                               |
+| `bun run build:release`    | Build de produção com source maps enviados ao PostHog (error tracking) e apagados do `dist` em seguida |
+| `bun run preview`          | Serve o build localmente                                                                               |
+| `bun run test`             | Vitest em modo watch (ciclo TDD)                                                                       |
+| `bun run test:run`         | Roda a suíte uma vez                                                                                   |
+| `bun run test:coverage`    | Cobertura (v8)                                                                                         |
+| `bun run typecheck`        | `tsc -b`                                                                                               |
+| `bun run lint`             | oxlint                                                                                                 |
+| `bun run format`           | Prettier — formata tudo                                                                                |
+| `bun run format:check`     | Prettier — só verifica                                                                                 |
+| `bun run db:start`         | Sobe o Supabase local (requer Docker)                                                                  |
+| `bun run db:stop`          | Para o Supabase local                                                                                  |
+| `bun run db:status`        | Mostra URLs e chaves do Supabase local                                                                 |
+| `bun run db:migration <n>` | Cria `supabase/migrations/<timestamp>_<n>.sql`                                                         |
+| `bun run db:reset`         | Recria o banco local aplicando migrations e seed                                                       |
+| `bun run db:types`         | Gera `src/lib/supabase/database.types.ts` a partir do banco                                            |
 
 ## 5. Stack
 
@@ -536,6 +537,7 @@ bun run format
 - `captureException` faz parte do contrato `Analytics` (no-op sem chave; `vi.fn()` nos testes). `ErrorSource` lista as origens aceitas.
 - Erros esperados (`AppError`, como credencial inválida ou falta de rede) **não** vão para o error tracking: viram mensagens traduzidas e, quando relevante, eventos com o código `errors.*`.
 - Os erros aparecem no PostHog em **Error tracking** (o produto precisa estar habilitado no projeto).
+- **Source maps:** `bun run build:release` gera o build com source maps (`vite build --sourcemap`), injeta os IDs de chunk e envia os mapas com o `@posthog/cli` (`sourcemap process --release-name memora`, versão tirada do git) e apaga os `.map` e os comentários `sourceMappingURL` do `dist` (`--delete-after`) — o código-fonte não vai para o ar. Precisa de `POSTHOG_CLI_API_KEY` (chave pessoal, secreta, escopo de error tracking), `POSTHOG_CLI_PROJECT_ID` e `POSTHOG_CLI_HOST` no ambiente (secrets do CI ou shell; o Bun também lê do `.env.local`). Sem elas, o comando falha. O `bun run build` comum continua sem source maps.
 
 **Catálogo de eventos** ([analytics.ts](src/lib/analytics/analytics.ts)):
 
@@ -646,7 +648,7 @@ bun run format
 - [ ] Ao migrar para o plano Pro do Supabase: ligar **Prevent use of leaked passwords** (HaveIBeenPwned) em Authentication → Sign In / Providers → Email. Indisponível no Free (aviso do Security Advisor). O app já trata o erro `weak_password`; opcionalmente criar mensagem específica para o motivo `pwned`.
 - [ ] Revisar os textos em pt-BR das páginas de cadastro e login.
 - [ ] Code splitting (o bundle principal passa de 500 kB).
-- [ ] Error tracking: enviar os source maps do build de produção ao PostHog (`@posthog/cli sourcemap`, com chave pessoal só no CI) para ver o código original nas stack traces.
+- [ ] Error tracking: criar a chave pessoal no PostHog e configurar `POSTHOG_CLI_*` no CI/deploy para usar `bun run build:release` (o script já existe).
 
 ## 16. Histórico de alterações
 
@@ -655,6 +657,7 @@ Entradas mais recentes primeiro.
 ### 2026-10-18
 
 - **Backend — cards:** editar, duplicar e excluir card no Supabase (RLS verificado: outro usuário não edita nem exclui). O editor localiza o card duplicado pelo id (no banco a cópia vai para o fim da lista).
+- **Error tracking — source maps:** `@posthog/cli` + `bun run build:release` (envia os source maps ao PostHog e os apaga do `dist`). Variáveis `POSTHOG_CLI_*` documentadas no `.env.example`.
 - **Configurações:** o campo de e-mail fica preenchido e desabilitado, sem o aviso "A troca de e-mail estará disponível em breve.".
 - **Backend — configurações:** tabela `user_preferences` (uma linha por usuário, RLS, padrões quando não há linha) e `createSupabasePreferencesRepository` (`upsert` só do campo alterado); RLS verificado no banco real. A seção de preferências avisa quando não carrega ou não salva (antes falhava em silêncio) e a lógica de salvar foi para o hook `useStudyPreferences`. Idioma e tema continuam por aparelho.
 - **Backend — estudo:** tabela `reviews` (histórico imutável, RLS por usuário), coluna `decks.last_studied_at` e função `save_review` que grava revisão + estado FSRS + último estudo numa transação (treino não altera a agenda). `saveReview`/`listReviews` no Supabase; RLS verificado no banco real. A tela de estudo avisa quando uma avaliação não foi salva e não trava mais a sessão.

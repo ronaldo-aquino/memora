@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:release": "tsc -b && vite build --sourcemap && posthog-cli sourcemap process --directory dist --delete-after --release-name memora",
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
@@ -50,6 +51,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@posthog/cli": "^0.18.10",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.8",
