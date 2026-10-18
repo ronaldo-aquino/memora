@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import { deckRoute, ROUTES, studyDeckRoute } from '@/config/routes'
+import { AppError } from '@/lib/errors/app-error'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, waitFor, within } from '@/test/render'
 import { DeckEditorPage } from './deck-editor-page'
@@ -149,6 +150,32 @@ describe('DeckEditorPage — bulk import', () => {
     await view.user.click(await screen.findByRole('tab', { name: 'Importação em lote' }))
     return view
   }
+
+  it('explains when a card could not be added and keeps what was typed', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    services.cards.createCard.mockRejectedValueOnce(new AppError('errors.network'))
+    const { user } = renderEditor('es', services)
+    await user.click(await screen.findByRole('button', { name: 'Novo' }))
+
+    await user.type(front(), 'el perro')
+    await user.type(back(), 'o cachorro')
+    await user.click(screen.getByRole('button', { name: 'Adicionar card' }))
+
+    expect(await screen.findByText('Sem conexão com o servidor. Verifique sua internet')).toBeInTheDocument()
+    expect(front()).toHaveValue('el perro')
+  })
+
+  it('explains when the import fails and keeps the pasted cards', async () => {
+    const { user, services } = await openImport()
+    services.cards.importCards.mockRejectedValueOnce(new AppError('errors.forbidden'))
+
+    await user.click(screen.getByLabelText('Cards em texto'))
+    await user.paste('la casa;a casa')
+    await user.click(screen.getByRole('button', { name: 'Importar 1 card' }))
+
+    expect(await screen.findByText('Você não tem permissão para fazer isso')).toBeInTheDocument()
+    expect(screen.getByLabelText('Cards em texto')).toHaveValue('la casa;a casa')
+  })
 
   it('pastes cards, previews them and imports the valid ones', async () => {
     const { user, services } = await openImport()

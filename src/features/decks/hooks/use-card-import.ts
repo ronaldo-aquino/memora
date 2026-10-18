@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { useTranslateError } from '@/i18n/use-translate-error'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { toAppError } from '@/lib/errors/app-error'
 import { useServices } from '@/services/use-services'
 import { parseImport, type ImportDelimiter } from '../lib/card-import'
 import { SAMPLE_CSV, SAMPLE_PASTE, SAMPLE_TSV } from '../lib/import-samples'
@@ -22,6 +24,7 @@ type UseCardImportOptions = {
 
 export function useCardImport({ deckId, onImported, onCancel }: UseCardImportOptions) {
   const { t } = useTranslation()
+  const translateError = useTranslateError()
   const { cards, analytics } = useServices()
   const [source, setSource] = useState<ImportSource>('paste')
   const [text, setText] = useState('')
@@ -79,6 +82,9 @@ export function useCardImport({ deckId, onImported, onCancel }: UseCardImportOpt
         deckId,
         valid.map(({ front, back }) => ({ front, back })),
       )
+    } catch (error) {
+      toast.error(translateError(toAppError(error).code))
+      return
     } finally {
       setImporting(false)
     }

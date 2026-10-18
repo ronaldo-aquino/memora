@@ -5,7 +5,27 @@ export type Database = {
   
   "public": {
           Tables: {
-            "decks": {
+            "cards": {
+                  Row: {
+                    "back": string,"created_at": string,"deck_id": string,"difficulty": number,"due": string,"front": string,"id": string,"lapses": number,"last_review": string | null,"learning_steps": number,"reps": number,"scheduled_days": number,"stability": number,"state": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "back": string,"created_at"?: string,"deck_id": string,"difficulty"?: number,"due"?: string,"front": string,"id"?: string,"lapses"?: number,"last_review"?: string | null,"learning_steps"?: number,"reps"?: number,"scheduled_days"?: number,"stability"?: number,"state"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "back"?: string,"created_at"?: string,"deck_id"?: string,"difficulty"?: number,"due"?: string,"front"?: string,"id"?: string,"lapses"?: number,"last_review"?: string | null,"learning_steps"?: number,"reps"?: number,"scheduled_days"?: number,"stability"?: number,"state"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "cards_deck_id_fkey"
+      columns: ["deck_id"]
+isOneToOne: false
+      referencedRelation: "decks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"decks": {
                   Row: {
                     "color": string,"created_at": string,"description": string,"id": string,"title": string,"updated_at": string,"user_id": string
                   }

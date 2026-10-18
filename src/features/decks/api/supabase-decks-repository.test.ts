@@ -2,6 +2,9 @@ import { AppError } from '@/lib/errors/app-error'
 import type { AppSupabaseClient } from '@/lib/supabase/client'
 import { createSupabaseDecksRepository } from './supabase-decks-repository'
 
+const NOW = new Date('2026-10-18T12:00:00.000Z')
+const COUNTED_COLUMNS =
+  'id, title, description, color, card_count:cards(count), due_count:cards(count), mastered_count:cards(count)'
 const ROW = { id: 'd1b2c3d4-0000-4000-8000-000000000001', title: 'Inglês', description: 'Frases', color: '#3346D3' }
 
 function createQueryMock(response: unknown) {
@@ -9,6 +12,8 @@ function createQueryMock(response: unknown) {
     insert: vi.fn(() => query),
     select: vi.fn(() => query),
     eq: vi.fn(() => query),
+    lte: vi.fn(() => query),
+    gte: vi.fn(() => query),
     order: vi.fn().mockResolvedValue(response),
     single: vi.fn().mockResolvedValue(response),
     maybeSingle: vi.fn().mockResolvedValue(response),
@@ -16,6 +21,19 @@ function createQueryMock(response: unknown) {
   const from = vi.fn(() => query)
   const client = { from } as unknown as AppSupabaseClient
   return { client, from, query }
+}
+
+const repository = (client: AppSupabaseClient) => createSupabaseDecksRepository(client, { now: () => NOW })
+
+function withCounts(cards: number, due: number, mastered: number) {
+  return { ...ROW, card_count: [{ count: cards }], due_count: [{ count: due }], mastered_count: [{ count: mastered }] }
+}
+
+function expectCountFilters(query: ReturnType<typeof createQueryMock>['query']) {
+  expect(query.select).toHaveBeenCalledWith(COUNTED_COLUMNS)
+  expect(query.lte).toHaveBeenCalledWith('due_count.due', NOW.toISOString())
+  expect(query.eq).toHaveBeenCalledWith('mastered_count.state', 'review')
+  expect(query.gte).toHaveBeenCalledWith('mastered_count.scheduled_days', 21)
 }
 
 describe('createSupabaseDecksRepository.createDeck', () => {
@@ -55,13 +73,14 @@ describe('createSupabaseDecksRepository.createDeck', () => {
 })
 
 describe('createSupabaseDecksRepository.getDeck', () => {
-  it('loads one deck by id', async () => {
-    const { client, query } = createQueryMock({ data: ROW, error: null })
+  it('loads one deck by id with its card, due and mastery counts', async () => {
+    const { client, query } = createQueryMock({ data: withCounts(4, 3, 1), error: null })
 
-    const deck = await createSupabaseDecksRepository(client).getDeck(ROW.id)
+    const deck = await repository(client).getDeck(ROW.id)
 
     expect(query.eq).toHaveBeenCalledWith('id', ROW.id)
-    expect(deck).toMatchObject({ id: ROW.id, title: 'Inglês', cardCount: 0 })
+    expectCountFilters(query)
+    expect(deck).toMatchObject({ id: ROW.id, title: 'Inglês', cardCount: 4, dueCount: 3, mastery: 25 })
   })
 
   it('returns null when the deck does not exist or belongs to someone else', async () => {
@@ -82,16 +101,17 @@ describe('createSupabaseDecksRepository.getDeck', () => {
 
 describe('createSupabaseDecksRepository.listDecks', () => {
   it('lists the decks the database returns for the logged in user, newest first', async () => {
-    const second = { ...ROW, id: 'd1b2c3d4-0000-4000-8000-000000000002', title: 'Espanhol' }
-    const { client, from, query } = createQueryMock({ data: [second, ROW], error: null })
+    const second = { ...withCounts(0, 0, 0), id: 'd1b2c3d4-0000-4000-8000-000000000002', title: 'Espanhol' }
+    const { client, from, query } = createQueryMock({ data: [second, withCounts(3, 3, 2)], error: null })
 
-    const decks = await createSupabaseDecksRepository(client).listDecks()
+    const decks = await repository(client).listDecks()
 
     expect(from).toHaveBeenCalledWith('decks')
-    expect(query.select).toHaveBeenCalledWith('id, title, description, color')
+    expectCountFilters(query)
     expect(query.order).toHaveBeenCalledWith('created_at', { ascending: false })
     expect(decks.map((deck) => deck.title)).toEqual(['Espanhol', 'Inglês'])
     expect(decks[0]).toMatchObject({ cardCount: 0, dueCount: 0, mastery: 0, lastStudiedAt: null })
+    expect(decks[1]).toMatchObject({ cardCount: 3, dueCount: 3, mastery: 67 })
   })
 
   it('throws a translated error when the list cannot be loaded', async () => {

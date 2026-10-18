@@ -4,6 +4,7 @@ import {
   createMockCardsRepository,
   createMockDecksRepository,
   createMockLibrary,
+  createSupabaseCardsRepository,
   createSupabaseDecksRepository,
 } from '@/features/decks'
 import { createMockPreferencesRepository } from '@/features/settings'
@@ -35,7 +36,7 @@ function createBackendData(
   return {
     dashboard: createUnavailableRepository(),
     decks: createSupabaseDecksRepository(supabase),
-    cards: createUnavailableRepository(),
+    cards: createSupabaseCardsRepository(supabase),
     preferences: createUnavailableRepository(),
   }
 }

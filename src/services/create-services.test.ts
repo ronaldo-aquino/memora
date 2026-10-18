@@ -18,7 +18,7 @@ describe('createServices', () => {
 
     await expect(services.decks.deleteDeck('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.dashboard.getSummary()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
-    await expect(services.cards.listCards('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
+    await expect(services.cards.deleteCard('card-1')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.preferences.getPreferences()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
   })
 

@@ -3,7 +3,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { useTranslateError } from '@/i18n/use-translate-error'
 import { safeTrack } from '@/lib/analytics/safe-track'
+import { toAppError } from '@/lib/errors/app-error'
 import { useServices } from '@/services/use-services'
 import type { Card } from '../api/cards-repository'
 import type { Deck } from '../api/decks-repository'
@@ -21,6 +23,7 @@ const NEW_CARD = -1
 
 export function useDeckEditor(deckId: string) {
   const { t } = useTranslation()
+  const translateError = useTranslateError()
   const { decks, cards: cardsRepository, analytics } = useServices()
   const [state, setState] = useState<EditorState>({ status: 'loading', deck: null, cards: [] })
   const [selected, setSelected] = useState(NEW_CARD)
@@ -78,6 +81,20 @@ export function useDeckEditor(deckId: string) {
     return true
   }
 
+  const reportFailure = (error: unknown) => {
+    toast.error(translateError(toAppError(error).code))
+  }
+
+  const runSafely =
+    <Args extends unknown[]>(action: (...args: Args) => Promise<void>) =>
+    async (...args: Args) => {
+      try {
+        await action(...args)
+      } catch (error) {
+        reportFailure(error)
+      }
+    }
+
   const goTo = async (index: number) => {
     const saved = await autosave()
     const cards = saved ? (await refresh()).cards : state.cards
@@ -85,23 +102,25 @@ export function useDeckEditor(deckId: string) {
     setMessage(saved ? { type: 'previousSaved' } : null)
   }
 
-  const save = form.handleSubmit(async (input) => {
-    const card = state.cards[selected]
-    if (card) {
-      await cardsRepository.updateCard(card.id, input)
-      safeTrack(() => analytics.capture('card_updated', {}))
-      await refresh()
-      form.reset(input)
-      setMessage({ type: 'saved' })
-      return
-    }
-    await cardsRepository.createCard(deckId, input)
-    safeTrack(() => analytics.capture('card_created', {}))
-    const { deck } = await refresh()
-    form.reset(EMPTY_CARD)
-    setPreviewSide('front')
-    setMessage({ type: 'added', count: deck?.cardCount })
-  })
+  const save = form.handleSubmit(
+    runSafely(async (input: CardValues) => {
+      const card = state.cards[selected]
+      if (card) {
+        await cardsRepository.updateCard(card.id, input)
+        safeTrack(() => analytics.capture('card_updated', {}))
+        await refresh()
+        form.reset(input)
+        setMessage({ type: 'saved' })
+        return
+      }
+      await cardsRepository.createCard(deckId, input)
+      safeTrack(() => analytics.capture('card_created', {}))
+      const { deck } = await refresh()
+      form.reset(EMPTY_CARD)
+      setPreviewSide('front')
+      setMessage({ type: 'added', count: deck?.cardCount })
+    }),
+  )
 
   const duplicate = async () => {
     const card = state.cards[selected]
@@ -129,6 +148,8 @@ export function useDeckEditor(deckId: string) {
     setMessage(null)
   }
 
+  const safeGoTo = runSafely(goTo)
+
   const isNew = selected === NEW_CARD
 
   return {
@@ -141,18 +162,16 @@ export function useDeckEditor(deckId: string) {
     message,
     previewSide,
     setPreviewSide,
-    select: (index: number) => void goTo(index),
-    previous: () => void goTo(selected - 1),
-    next: () => void goTo(selected + 1),
-    newCard: async () => {
-      await goTo(NEW_CARD)
-    },
+    select: (index: number) => void safeGoTo(index),
+    previous: () => void safeGoTo(selected - 1),
+    next: () => void safeGoTo(selected + 1),
+    newCard: () => safeGoTo(NEW_CARD),
     clear: () => form.reset(EMPTY_CARD),
     save,
-    duplicate: () => void duplicate(),
+    duplicate: () => void runSafely(duplicate)(),
     deleting,
     setDeleting,
-    confirmDelete: (card: Card) => void confirmDelete(card),
+    confirmDelete: (card: Card) => void runSafely(confirmDelete)(card),
     refresh,
     showImported,
   }
