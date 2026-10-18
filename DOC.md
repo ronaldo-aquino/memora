@@ -458,7 +458,7 @@ Exibida quando `parseEnv` falha; mostra a explicação traduzida e o detalhe té
 - **Projeto:** Supabase na nuvem (o Supabase local não está em uso porque o Docker não está instalado).
 - **Auth:** e-mail e senha, com **confirmação de e-mail obrigatória**. Nome completo salvo em `user_metadata.full_name` (ainda sem tabela de perfis).
 - **Modelo de card (já pronto para o banco):** `id`, `deckId`, `front`, `back`, `createdAt` e `schedule` (estado FSRS: `state`, `due`, `stability`, `difficulty`, `scheduledDays`, `learningSteps`, `reps`, `lapses`, `lastReview`). **Histórico de revisões:** `cardId`, `deckId`, `rating`, `kind` (`review`/`learning`/`practice`), `reviewedAt`, `durationMs`, `scheduledDays`.
-- **Modo dos dados (`VITE_USE_MOCK_DATA`):** `createServices` escolhe, para cada repositório de dados, a implementação **mock** ou a **real**. Repositórios reais ainda não conectados usam `createUnavailableRepository()`, que recusa as chamadas com `errors.backendUnavailable` ("Esta parte do app ainda não está conectada ao servidor."), e as telas mostram o aviso de erro de carregamento. Hoje no modo real: auth e **criar/abrir baralho** (`createDeck`, `getDeck`) no Supabase; listar/editar/excluir baralhos, cards, dashboard e preferências ainda indisponíveis. Por isso, depois de criar um baralho no modo real, o editor mostra o erro de carregamento (os cards ainda não estão no banco).
+- **Modo dos dados (`VITE_USE_MOCK_DATA`):** `createServices` escolhe, para cada repositório de dados, a implementação **mock** ou a **real**. Repositórios reais ainda não conectados usam `createUnavailableRepository()`, que recusa as chamadas com `errors.backendUnavailable` ("Esta parte do app ainda não está conectada ao servidor."), e as telas mostram o aviso de erro de carregamento. Hoje no modo real: auth e **listar/criar/abrir baralho** (`listDecks`, `createDeck`, `getDeck`) no Supabase; editar/excluir baralhos, cards, dashboard e preferências ainda indisponíveis. Por isso, depois de criar um baralho no modo real, o editor mostra o erro de carregamento (os cards ainda não estão no banco).
 - **Tabelas:**
 
 | Tabela  | Colunas                                                                                                                                                                                                                                                                               | Regras                                                                                                                                                                                                                                                                                                 |
@@ -607,7 +607,7 @@ bun run format
 
 ## 15. Pendências e próximos passos
 
-- [ ] Integrações com o backend (modo `VITE_USE_MOCK_DATA=false`): baralhos (listar, editar, excluir/restaurar), cards/revisões (com estado FSRS), dashboard e preferências, com migrations + RLS, substituindo `createUnavailableRepository`. ✅ Feito: tabela `decks` + criar/abrir baralho.
+- [ ] Integrações com o backend (modo `VITE_USE_MOCK_DATA=false`): baralhos (listar, editar, excluir/restaurar), cards/revisões (com estado FSRS), dashboard e preferências, com migrations + RLS, substituindo `createUnavailableRepository`. ✅ Feito: tabela `decks` + listar/criar/abrir baralho. A barra lateral ("Baralhos recentes") ainda vem do resumo do dashboard.
 - [ ] Persistir no Supabase o estado FSRS dos cards e o histórico de revisões; otimizar os parâmetros do FSRS pelo histórico de cada usuário (servidor).
 - [ ] Estudo: "aprender mais novas" e "treinar difíceis" quando estiver tudo em dia.
 - [ ] Preferências no Supabase (tabela `user_preferences` + RLS) substituindo o repositório indisponível.
@@ -630,6 +630,7 @@ Entradas mais recentes primeiro.
 
 ### 2026-10-18
 
+- **Backend — listar baralhos:** `listDecks` no Supabase (`order by created_at desc`; o RLS devolve só os baralhos do usuário). A página `/decks` funciona no modo real; contagens ficam zeradas até a tabela de cards.
 - **Backend — criar baralho:** `createSupabaseDecksRepository` com `createDeck` e `getDeck` ligado ao modo real (o insert envia só título e descrição); id inválido na URL vira "não encontrado".
 - **Supabase configurado:** primeira migration (`decks` com RLS por usuário) aplicada no Supabase da nuvem sem Docker (`db push --db-url`), tipos gerados do banco, novo erro `errors.forbidden` (`42501`) e falhas de rede do banco mapeadas para `errors.network`. RLS verificado no banco real.
 

@@ -9,6 +9,7 @@ function createQueryMock(response: unknown) {
     insert: vi.fn(() => query),
     select: vi.fn(() => query),
     eq: vi.fn(() => query),
+    order: vi.fn().mockResolvedValue(response),
     single: vi.fn().mockResolvedValue(response),
     maybeSingle: vi.fn().mockResolvedValue(response),
   }
@@ -79,8 +80,29 @@ describe('createSupabaseDecksRepository.getDeck', () => {
   })
 })
 
+describe('createSupabaseDecksRepository.listDecks', () => {
+  it('lists the decks the database returns for the logged in user, newest first', async () => {
+    const second = { ...ROW, id: 'd1b2c3d4-0000-4000-8000-000000000002', title: 'Espanhol' }
+    const { client, from, query } = createQueryMock({ data: [second, ROW], error: null })
+
+    const decks = await createSupabaseDecksRepository(client).listDecks()
+
+    expect(from).toHaveBeenCalledWith('decks')
+    expect(query.select).toHaveBeenCalledWith('id, title, description, color')
+    expect(query.order).toHaveBeenCalledWith('created_at', { ascending: false })
+    expect(decks.map((deck) => deck.title)).toEqual(['Espanhol', 'Inglês'])
+    expect(decks[0]).toMatchObject({ cardCount: 0, dueCount: 0, mastery: 0, lastStudiedAt: null })
+  })
+
+  it('throws a translated error when the list cannot be loaded', async () => {
+    const { client } = createQueryMock({ data: null, error: { code: '', message: 'TypeError: Failed to fetch' } })
+
+    await expect(createSupabaseDecksRepository(client).listDecks()).rejects.toMatchObject({ code: 'errors.network' })
+  })
+})
+
 describe('createSupabaseDecksRepository (not connected yet)', () => {
-  it.each(['listDecks', 'updateDeck', 'deleteDeck', 'restoreDeck'] as const)('%s fails clearly', async (method) => {
+  it.each(['updateDeck', 'deleteDeck', 'restoreDeck'] as const)('%s fails clearly', async (method) => {
     const { client } = createQueryMock({ data: null, error: null })
     const repository = createSupabaseDecksRepository(client) as unknown as Record<string, () => Promise<unknown>>
 

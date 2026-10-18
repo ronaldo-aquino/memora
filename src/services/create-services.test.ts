@@ -16,7 +16,7 @@ describe('createServices', () => {
   it('uses the real backend when useMockData is false, failing clearly where it is not connected yet', async () => {
     const services = createServices({ supabase, analytics, useMockData: false })
 
-    await expect(services.decks.listDecks()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
+    await expect(services.decks.deleteDeck('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.dashboard.getSummary()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.cards.listCards('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.preferences.getPreferences()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })

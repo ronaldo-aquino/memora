@@ -19,6 +19,13 @@ async function notConnectedYet(): Promise<never> {
 
 export function createSupabaseDecksRepository(client: AppSupabaseClient): DecksRepository {
   return {
+    async listDecks() {
+      const { data, error } = await client.from('decks').select(DECK_COLUMNS).order('created_at', { ascending: false })
+      if (error) throw mapSupabaseError(error)
+
+      return data.map(toDeck)
+    },
+
     async createDeck({ title, description }) {
       const { data, error } = await client.from('decks').insert({ title, description }).select(DECK_COLUMNS).single()
       if (error) throw mapSupabaseError(error)
@@ -34,7 +41,6 @@ export function createSupabaseDecksRepository(client: AppSupabaseClient): DecksR
       return data ? toDeck(data) : null
     },
 
-    listDecks: notConnectedYet,
     updateDeck: notConnectedYet,
     deleteDeck: notConnectedYet,
     restoreDeck: notConnectedYet,
