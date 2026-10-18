@@ -127,16 +127,34 @@ describe('SettingsPage', () => {
     expect(services.preferences.updatePreferences).not.toHaveBeenCalled()
   })
 
-  it('explains when the study preferences are not connected yet', async () => {
+  it('explains when the study preferences could not be loaded', async () => {
     const services = createFakeServices({ user: FAKE_USER })
-    services.preferences.getPreferences.mockRejectedValue(new AppError('errors.backendUnavailable'))
+    services.preferences.getPreferences.mockRejectedValue(new AppError('errors.network'))
     renderSettings(services)
 
     const section = screen.getByRole('region', { name: 'Preferências de estudo' })
     expect(
-      await within(section).findByText('Esta parte do app ainda não está conectada ao servidor.'),
+      await within(section).findByText('Não foi possível carregar suas preferências. Tente novamente mais tarde.'),
     ).toBeInTheDocument()
     expect(within(section).getByRole('spinbutton', { name: 'Novos cards por dia' })).toBeDisabled()
+  })
+
+  it('warns when a preference could not be saved and keeps the previous value', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    services.preferences.updatePreferences.mockRejectedValue(new AppError('errors.network'))
+    const { user } = renderSettings(services)
+    const intervals = await screen.findByRole('switch', {
+      name: 'Mostrar os próximos intervalos nos botões de avaliação',
+    })
+
+    await user.click(intervals)
+
+    expect(
+      await screen.findByText(
+        'Não foi possível salvar a preferência. Sem conexão com o servidor. Verifique sua internet',
+      ),
+    ).toBeInTheDocument()
+    expect(intervals).toBeChecked()
   })
 
   it('signs out after confirming', async () => {

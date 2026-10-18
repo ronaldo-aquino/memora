@@ -735,7 +735,9 @@
       "showIntervalsHint": "ex.: “Bom · 4 dias”",
       "flipAnimation": "Animação de virar o card",
       "flipAnimationHint": "Desligue para mostrar a resposta na hora",
-      "loading": "Carregando preferências"
+      "loading": "Carregando preferências",
+      "loadError": "Não foi possível carregar suas preferências. Tente novamente mais tarde.",
+      "saveFailed": "Não foi possível salvar a preferência. {{reason}}"
     },
     "account": {
       "title": "Conta",

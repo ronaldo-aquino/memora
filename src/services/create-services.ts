@@ -7,11 +7,10 @@ import {
   createSupabaseCardsRepository,
   createSupabaseDecksRepository,
 } from '@/features/decks'
-import { createMockPreferencesRepository } from '@/features/settings'
+import { createMockPreferencesRepository, createSupabasePreferencesRepository } from '@/features/settings'
 import type { Analytics } from '@/lib/analytics/analytics'
 import type { AppSupabaseClient } from '@/lib/supabase/client'
 import type { Services } from './services'
-import { createUnavailableRepository } from './unavailable-repository'
 
 type Dependencies = {
   supabase: AppSupabaseClient
@@ -38,7 +37,7 @@ function createBackendData(
     dashboard: createDecksDashboardRepository({ decks }),
     decks,
     cards: createSupabaseCardsRepository(supabase),
-    preferences: createUnavailableRepository(),
+    preferences: createSupabasePreferencesRepository(supabase),
   }
 }
 

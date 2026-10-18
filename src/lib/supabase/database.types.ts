@@ -65,6 +65,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_preferences": {
+                  Row: {
+                    "created_at": string,"daily_goal": number,"flip_animation": boolean,"new_cards_per_day": number,"show_intervals": boolean,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"daily_goal"?: number,"flip_animation"?: boolean,"new_cards_per_day"?: number,"show_intervals"?: boolean,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"daily_goal"?: number,"flip_animation"?: boolean,"new_cards_per_day"?: number,"show_intervals"?: boolean,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {

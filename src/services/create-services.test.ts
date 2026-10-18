@@ -18,7 +18,6 @@ describe('createServices', () => {
 
     await expect(services.decks.deleteDeck('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.cards.deleteCard('card-1')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
-    await expect(services.preferences.getPreferences()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
   })
 
   it('creates decks in Supabase when useMockData is false', async () => {
@@ -67,6 +66,25 @@ describe('createServices', () => {
 
     expect(summary.decks).toMatchObject([{ id: 'deck-1', cardCount: 4, dueCount: 4 }])
     expect(summary.reviewedToday).toBe(0)
+  })
+
+  it('loads the study preferences from Supabase when useMockData is false', async () => {
+    const maybeSingle = vi.fn().mockResolvedValue({
+      data: { new_cards_per_day: 7, daily_goal: 40, show_intervals: true, flip_animation: false },
+      error: null,
+    })
+    const query = { select: vi.fn(() => query), maybeSingle }
+    const from = vi.fn(() => query)
+    const backend = { auth: {}, from } as unknown as AppSupabaseClient
+
+    const preferences = await createServices({
+      supabase: backend,
+      analytics,
+      useMockData: false,
+    }).preferences.getPreferences()
+
+    expect(from).toHaveBeenCalledWith('user_preferences')
+    expect(preferences).toEqual({ newCardsPerDay: 7, dailyGoal: 40, showIntervals: true, flipAnimation: false })
   })
 
   it('always uses the real authentication', () => {

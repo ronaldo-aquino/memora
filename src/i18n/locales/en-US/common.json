@@ -735,7 +735,9 @@
       "showIntervalsHint": "e.g. “Good · 4d”",
       "flipAnimation": "Card flip animation",
       "flipAnimationHint": "Turn off for instant reveals",
-      "loading": "Loading preferences"
+      "loading": "Loading preferences",
+      "loadError": "We couldn’t load your preferences. Please try again later.",
+      "saveFailed": "The preference could not be saved. {{reason}}"
     },
     "account": {
       "title": "Account",

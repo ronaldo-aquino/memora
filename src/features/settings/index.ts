@@ -1,4 +1,5 @@
 export type { PreferencesRepository } from './api/preferences-repository'
+export { createSupabasePreferencesRepository } from './api/supabase-preferences-repository'
 export { createMockPreferencesRepository } from './api/mock-preferences-repository'
 export { PreferencesProvider } from './preferences/preferences-provider'
 export { usePreferences } from './preferences/use-preferences'

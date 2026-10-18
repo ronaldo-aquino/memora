@@ -3,10 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import { safeTrack } from '@/lib/analytics/safe-track'
-import { useServices } from '@/services/use-services'
-import { usePreferences } from '../preferences/use-preferences'
-import { DAILY_GOAL_LIMITS, NEW_CARDS_LIMITS, type Preferences } from '../schemas/preferences-schema'
+import { useStudyPreferences } from '../hooks/use-study-preferences'
+import { DAILY_GOAL_LIMITS, NEW_CARDS_LIMITS } from '../schemas/preferences-schema'
 import { NumberSetting } from './number-setting'
 import { SettingRow, SettingsSection } from './settings-section'
 
@@ -15,9 +13,7 @@ const SWITCH_CLASS =
 
 export function StudyPreferencesSection() {
   const { t } = useTranslation()
-  const { analytics } = useServices()
-  const { status, preferences, update } = usePreferences()
-  const unavailable = status === 'error'
+  const { status, preferences, unavailable, save } = useStudyPreferences()
 
   if (status === 'loading') {
     return (
@@ -37,19 +33,13 @@ export function StudyPreferencesSection() {
     )
   }
 
-  const save = (patch: Partial<Preferences>) => {
-    void update(patch).then(() =>
-      safeTrack(() => analytics.capture('preferences_updated', { field: Object.keys(patch)[0] ?? '' })),
-    )
-  }
-
   return (
     <SettingsSection title={t('settings.study.title')}>
       {unavailable && (
         <div className="px-5 py-3">
           <Alert className="border-warning/30 bg-warning-soft text-warning">
             <CircleAlert aria-hidden="true" />
-            <AlertDescription className="text-warning">{t('errors.backendUnavailable')}</AlertDescription>
+            <AlertDescription className="text-warning">{t('settings.study.loadError')}</AlertDescription>
           </Alert>
         </div>
       )}
