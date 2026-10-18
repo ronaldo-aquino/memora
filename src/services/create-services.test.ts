@@ -22,6 +22,24 @@ describe('createServices', () => {
     await expect(services.preferences.getPreferences()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
   })
 
+  it('creates decks in Supabase when useMockData is false', async () => {
+    const single = vi.fn().mockResolvedValue({
+      data: { id: 'deck-1', title: 'Inglês', description: '', color: '#3346D3' },
+      error: null,
+    })
+    const query = { insert: vi.fn(() => query), select: vi.fn(() => query), single }
+    const from = vi.fn(() => query)
+    const backend = { auth: {}, from } as unknown as AppSupabaseClient
+
+    const deck = await createServices({ supabase: backend, analytics, useMockData: false }).decks.createDeck({
+      title: 'Inglês',
+      description: '',
+    })
+
+    expect(from).toHaveBeenCalledWith('decks')
+    expect(deck.id).toBe('deck-1')
+  })
+
   it('always uses the real authentication', () => {
     expect(createServices({ supabase, analytics, useMockData: true }).auth).toBeDefined()
     expect(createServices({ supabase, analytics, useMockData: false }).auth).toBeDefined()
