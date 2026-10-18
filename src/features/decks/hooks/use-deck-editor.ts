@@ -135,9 +135,13 @@ export function useDeckEditor(deckId: string) {
     const card = state.cards[selected]
     if (!card) return
     await autosave()
-    await cardsRepository.duplicateCard(card.id)
+    const copy = await cardsRepository.duplicateCard(card.id)
     safeTrack(() => analytics.capture('card_duplicated', {}))
-    show(selected + 1, (await refresh()).cards)
+    const { cards } = await refresh()
+    show(
+      cards.findIndex((item) => item.id === copy.id),
+      cards,
+    )
     setMessage({ type: 'duplicated' })
   }
 

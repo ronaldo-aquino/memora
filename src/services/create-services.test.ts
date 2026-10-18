@@ -17,7 +17,6 @@ describe('createServices', () => {
     const services = createServices({ supabase, analytics, useMockData: false })
 
     await expect(services.decks.deleteDeck('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
-    await expect(services.cards.deleteCard('card-1')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
   })
 
   it('creates decks in Supabase when useMockData is false', async () => {

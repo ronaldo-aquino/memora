@@ -27,6 +27,8 @@ function row(id: string, front: string, back: string, createdAt: string) {
 function createQueryMock(response: unknown) {
   const query = {
     insert: vi.fn((_rows: unknown) => query),
+    update: vi.fn(() => query),
+    delete: vi.fn(() => query),
     select: vi.fn(() => query),
     eq: vi.fn(() => query),
     order: vi.fn().mockResolvedValue(response),
@@ -251,11 +253,62 @@ describe('createSupabaseCardsRepository.listReviews', () => {
   })
 })
 
-describe('createSupabaseCardsRepository (not connected yet)', () => {
-  it.each(['updateCard', 'duplicateCard', 'deleteCard'] as const)('%s fails clearly', async (method) => {
-    const { client } = createQueryMock({ data: null, error: null })
-    const cards = repository(client) as unknown as Record<string, () => Promise<unknown>>
+describe('createSupabaseCardsRepository.updateCard', () => {
+  it('changes the front and back of a card, keeping its schedule', async () => {
+    const { client, from, query } = createQueryMock({
+      data: row('c1', 'hi', 'oi', '2026-10-18T10:00:00.000Z'),
+      error: null,
+    })
 
-    await expect(cards[method]()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
+    const card = await repository(client).updateCard('c1', { front: 'hi', back: 'oi' })
+
+    expect(from).toHaveBeenCalledWith('cards')
+    expect(query.update).toHaveBeenCalledWith({ front: 'hi', back: 'oi' })
+    expect(query.eq).toHaveBeenCalledWith('id', 'c1')
+    expect(card).toMatchObject({ id: 'c1', front: 'hi', back: 'oi', schedule: { state: 'new' } })
+  })
+
+  it('throws a translated error when the card cannot be saved', async () => {
+    const { client } = createQueryMock({ data: null, error: { code: '', message: 'TypeError: Failed to fetch' } })
+
+    await expect(repository(client).updateCard('c1', { front: 'a', back: 'b' })).rejects.toMatchObject({
+      code: 'errors.network',
+    })
+  })
+})
+
+describe('createSupabaseCardsRepository.duplicateCard', () => {
+  it('copies the front and back into a new card with a fresh schedule', async () => {
+    const { client, query } = createQueryMock({ data: null, error: null })
+    query.single
+      .mockResolvedValueOnce({ data: { deck_id: DECK_ID, front: 'hi', back: 'oi' }, error: null })
+      .mockResolvedValueOnce({ data: row('c9', 'hi', 'oi', NOW.toISOString()), error: null })
+
+    const copy = await repository(client).duplicateCard('c1')
+
+    expect(query.eq).toHaveBeenCalledWith('id', 'c1')
+    expect(query.insert).toHaveBeenCalledWith(
+      expect.objectContaining({ deck_id: DECK_ID, front: 'hi', back: 'oi', state: 'new', reps: 0 }),
+    )
+    expect(copy).toMatchObject({ id: 'c9', front: 'hi', back: 'oi' })
+  })
+})
+
+describe('createSupabaseCardsRepository.deleteCard', () => {
+  it('deletes the card', async () => {
+    const { client, query } = createQueryMock({ data: null, error: null })
+    query.eq.mockResolvedValueOnce({ error: null } as never)
+
+    await repository(client).deleteCard('c1')
+
+    expect(query.delete).toHaveBeenCalled()
+    expect(query.eq).toHaveBeenCalledWith('id', 'c1')
+  })
+
+  it('throws a translated error when the card cannot be deleted', async () => {
+    const { client, query } = createQueryMock({ data: null, error: null })
+    query.eq.mockResolvedValueOnce({ error: { code: '42501', message: 'rls' } } as never)
+
+    await expect(repository(client).deleteCard('c1')).rejects.toMatchObject({ code: 'errors.forbidden' })
   })
 })

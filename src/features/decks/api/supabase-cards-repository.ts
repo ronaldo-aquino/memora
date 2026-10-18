@@ -1,4 +1,3 @@
-import { AppError } from '@/lib/errors/app-error'
 import { createNewSchedule, type CardSchedule, type Rating, type ScheduleState } from '@/lib/scheduling/scheduler'
 import type { AppSupabaseClient } from '@/lib/supabase/client'
 import type { Tables, TablesInsert } from '@/lib/supabase/database.types'
@@ -75,10 +74,6 @@ function toNewCardRow(deckId: string, { front, back }: CardInput, createdAt: Dat
   }
 }
 
-async function notConnectedYet(): Promise<never> {
-  throw new AppError('errors.backendUnavailable')
-}
-
 export function createSupabaseCardsRepository(
   client: AppSupabaseClient,
   { now = () => new Date() }: Options = {},
@@ -150,8 +145,36 @@ export function createSupabaseCardsRepository(
       return data.map(toReview)
     },
 
-    updateCard: notConnectedYet,
-    duplicateCard: notConnectedYet,
-    deleteCard: notConnectedYet,
+    async updateCard(cardId, { front, back }) {
+      const { data, error } = await client
+        .from('cards')
+        .update({ front, back })
+        .eq('id', cardId)
+        .select(CARD_COLUMNS)
+        .single()
+      if (error) throw mapSupabaseError(error)
+
+      return toCard(data)
+    },
+
+    async duplicateCard(cardId) {
+      const original = await client.from('cards').select('deck_id, front, back').eq('id', cardId).single()
+      if (original.error) throw mapSupabaseError(original.error)
+
+      const { deck_id, front, back } = original.data
+      const { data, error } = await client
+        .from('cards')
+        .insert(toNewCardRow(deck_id, { front, back }, now()))
+        .select(CARD_COLUMNS)
+        .single()
+      if (error) throw mapSupabaseError(error)
+
+      return toCard(data)
+    },
+
+    async deleteCard(cardId) {
+      const { error } = await client.from('cards').delete().eq('id', cardId)
+      if (error) throw mapSupabaseError(error)
+    },
   }
 }
