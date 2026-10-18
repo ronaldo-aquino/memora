@@ -151,12 +151,22 @@
       "kicker": "Revisões de hoje",
       "title_one": "{{count}} card pendente",
       "title_other": "{{count}} cards pendentes",
-      "description": "Cerca de {{minutes}} minutos em {{decks}} baralhos. Revise hoje para manter sua sequência de {{streak}} dias.",
+      "description": "Cerca de {{minutes}} em {{decks}}. {{streak}}",
       "goal": "Meta diária",
       "goalProgress": "<strong>{{reviewed}}</strong> / {{goal}} revisões",
       "goalAria": "Progresso da meta diária",
       "start": "Começar revisões de hoje",
-      "startsWith": "Começa com {{deck}} · {{count}} pendentes"
+      "startsWith": "Começa com {{deck}} · {{count}} pendentes",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "decks_one": "{{count}} baralho",
+      "decks_other": "{{count}} baralhos",
+      "keepStreak_one": "Revise hoje para manter sua sequência de {{count}} dia.",
+      "keepStreak_other": "Revise hoje para manter sua sequência de {{count}} dias.",
+      "startStreak": "Revise hoje para começar sua sequência.",
+      "caughtUpTitle": "Tudo em dia!",
+      "caughtUpDescription": "Nenhum card para revisar agora. Adicione cards ou volte mais tarde.",
+      "browseDecks": "Ver baralhos"
     },
     "stats": {
       "totalCards": "Total de flashcards",
@@ -170,7 +180,8 @@
       "streakValue_other": "{{count}} dias",
       "streakNote": "Recorde: {{count}} dias",
       "studyTime": "Tempo total de estudo",
-      "studyTimeNote": "{{duration}} nesta semana"
+      "studyTimeNote": "{{duration}} nesta semana",
+      "streakValue_zero": "{{count}} dias"
     },
     "duration": "{{hours}}h {{minutes}}min",
     "weekly": {
@@ -182,7 +193,8 @@
       "today": "Hoje",
       "aria": "Gráfico de barras dos cards revisados por dia: {{days}}.",
       "tooltip": "{{count}} cards",
-      "tooltipMinutes": "{{minutes}} min"
+      "tooltipMinutes": "{{minutes}} min",
+      "empty": "Suas revisões dos últimos 7 dias aparecem aqui."
     },
     "consistency": {
       "title": "Consistência de estudo",
@@ -202,7 +214,9 @@
       "gain": "+{{count}}",
       "since": "desde {{date}}",
       "aria": "Gráfico de linha dos cards dominados, de {{from}} para {{to}} em {{weeks}} semanas.",
-      "tooltip": "{{count}} dominados"
+      "tooltip": "{{count}} dominados",
+      "empty": "Os cards que você dominar aparecem aqui, semana a semana.",
+      "subtitleEmpty": "Intervalo de 21+ dias"
     },
     "sessions": {
       "title": "Sessões recentes",
@@ -215,7 +229,8 @@
       "today": "Hoje, {{time}}",
       "yesterday": "Ontem, {{time}}",
       "older": "{{weekday}}, {{time}}",
-      "minutes": "{{count}} min"
+      "minutes": "{{count}} min",
+      "empty": "Nenhuma sessão ainda. Suas sessões de estudo aparecem aqui."
     },
     "attention": {
       "title": "Precisa de atenção",
@@ -235,6 +250,17 @@
       "subtitle": "Parcela de cards dominados",
       "all": "Todos os baralhos",
       "aria": "Domínio de {{deck}}"
+    },
+    "welcome": {
+      "kicker": "Bem-vindo ao Memora",
+      "title": "Crie seu primeiro baralho",
+      "description": "Um baralho reúne os cards de um assunto. Depois de criar, você adiciona os cards e o Memora agenda cada revisão no momento certo.",
+      "action": "Criar primeiro baralho",
+      "steps": {
+        "create": "Crie um baralho para o assunto que quer aprender",
+        "add": "Adicione cards um a um ou importe uma lista inteira",
+        "study": "Estude alguns minutos por dia e acompanhe seu progresso aqui"
+      }
     }
   },
   "session": {
@@ -265,7 +291,8 @@
       "decks": "Baralhos",
       "settings": "Configurações"
     },
-    "back": "Voltar"
+    "back": "Voltar",
+    "streakDays_zero": "{{count}} dias seguidos"
   },
   "decks": {
     "create": {

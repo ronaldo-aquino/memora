@@ -1,5 +1,5 @@
 import { createSupabaseAuthRepository } from '@/features/auth'
-import { createMockDashboardRepository } from '@/features/dashboard'
+import { createDecksDashboardRepository, createMockDashboardRepository } from '@/features/dashboard'
 import {
   createMockCardsRepository,
   createMockDecksRepository,
@@ -33,9 +33,10 @@ function createMockData() {
 function createBackendData(
   supabase: AppSupabaseClient,
 ): Pick<Services, 'dashboard' | 'decks' | 'cards' | 'preferences'> {
+  const decks = createSupabaseDecksRepository(supabase)
   return {
-    dashboard: createUnavailableRepository(),
-    decks: createSupabaseDecksRepository(supabase),
+    dashboard: createDecksDashboardRepository({ decks }),
+    decks,
     cards: createSupabaseCardsRepository(supabase),
     preferences: createUnavailableRepository(),
   }

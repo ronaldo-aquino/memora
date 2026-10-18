@@ -17,7 +17,6 @@ describe('createServices', () => {
     const services = createServices({ supabase, analytics, useMockData: false })
 
     await expect(services.decks.deleteDeck('es')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
-    await expect(services.dashboard.getSummary()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.cards.deleteCard('card-1')).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
     await expect(services.preferences.getPreferences()).rejects.toMatchObject({ code: 'errors.backendUnavailable' })
   })
@@ -38,6 +37,36 @@ describe('createServices', () => {
 
     expect(from).toHaveBeenCalledWith('decks')
     expect(deck.id).toBe('deck-1')
+  })
+
+  it('builds the dashboard from the decks in Supabase when useMockData is false', async () => {
+    const order = vi.fn().mockResolvedValue({
+      data: [
+        {
+          id: 'deck-1',
+          title: 'Inglês',
+          description: '',
+          color: '#3346D3',
+          card_count: [{ count: 4 }],
+          due_count: [{ count: 4 }],
+          mastered_count: [{ count: 0 }],
+        },
+      ],
+      error: null,
+    })
+    const query = {
+      select: vi.fn(() => query),
+      lte: vi.fn(() => query),
+      eq: vi.fn(() => query),
+      gte: vi.fn(() => query),
+      order,
+    }
+    const backend = { auth: {}, from: vi.fn(() => query) } as unknown as AppSupabaseClient
+
+    const summary = await createServices({ supabase: backend, analytics, useMockData: false }).dashboard.getSummary()
+
+    expect(summary.decks).toMatchObject([{ id: 'deck-1', cardCount: 4, dueCount: 4 }])
+    expect(summary.reviewedToday).toBe(0)
   })
 
   it('always uses the real authentication', () => {

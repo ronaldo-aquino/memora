@@ -151,12 +151,22 @@
       "kicker": "Today’s reviews",
       "title_one": "{{count}} card due",
       "title_other": "{{count}} cards due",
-      "description": "About {{minutes}} minutes across {{decks}} decks. Review today to keep your {{streak}}-day streak going.",
+      "description": "About {{minutes}} across {{decks}}. {{streak}}",
       "goal": "Daily goal",
       "goalProgress": "<strong>{{reviewed}}</strong> / {{goal}} reviews",
       "goalAria": "Daily goal progress",
       "start": "Start today’s reviews",
-      "startsWith": "Starts with {{deck}} · {{count}} due"
+      "startsWith": "Starts with {{deck}} · {{count}} due",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "decks_one": "{{count}} deck",
+      "decks_other": "{{count}} decks",
+      "keepStreak_one": "Review today to keep your {{count}}-day streak going.",
+      "keepStreak_other": "Review today to keep your {{count}}-day streak going.",
+      "startStreak": "Review today to start your streak.",
+      "caughtUpTitle": "All caught up!",
+      "caughtUpDescription": "No cards to review right now. Add cards or come back later.",
+      "browseDecks": "Browse decks"
     },
     "stats": {
       "totalCards": "Total flashcards",
@@ -170,7 +180,8 @@
       "streakValue_other": "{{count}} days",
       "streakNote": "Longest: {{count}} days",
       "studyTime": "Total study time",
-      "studyTimeNote": "{{duration}} this week"
+      "studyTimeNote": "{{duration}} this week",
+      "streakValue_zero": "{{count}} days"
     },
     "duration": "{{hours}}h {{minutes}}m",
     "weekly": {
@@ -182,7 +193,8 @@
       "today": "Today",
       "aria": "Bar chart of cards reviewed per day: {{days}}.",
       "tooltip": "{{count}} cards",
-      "tooltipMinutes": "{{minutes}} min"
+      "tooltipMinutes": "{{minutes}} min",
+      "empty": "Your reviews from the last 7 days show up here."
     },
     "consistency": {
       "title": "Study consistency",
@@ -202,7 +214,9 @@
       "gain": "+{{count}}",
       "since": "since {{date}}",
       "aria": "Line chart of mastered cards, rising from {{from}} to {{to}} over {{weeks}} weeks.",
-      "tooltip": "{{count}} mastered"
+      "tooltip": "{{count}} mastered",
+      "empty": "The cards you master show up here, week by week.",
+      "subtitleEmpty": "Interval of 21+ days"
     },
     "sessions": {
       "title": "Recent sessions",
@@ -215,7 +229,8 @@
       "today": "Today, {{time}}",
       "yesterday": "Yesterday, {{time}}",
       "older": "{{weekday}}, {{time}}",
-      "minutes": "{{count}}m"
+      "minutes": "{{count}}m",
+      "empty": "No sessions yet. Your study sessions show up here."
     },
     "attention": {
       "title": "Needs attention",
@@ -235,6 +250,17 @@
       "subtitle": "Share of cards mastered",
       "all": "All decks",
       "aria": "{{deck}} mastery"
+    },
+    "welcome": {
+      "kicker": "Welcome to Memora",
+      "title": "Create your first deck",
+      "description": "A deck groups the cards of one subject. Once it’s created, you add cards and Memora schedules every review at the right moment.",
+      "action": "Create first deck",
+      "steps": {
+        "create": "Create a deck for the subject you want to learn",
+        "add": "Add cards one by one or import a whole list",
+        "study": "Study a few minutes a day and follow your progress here"
+      }
     }
   },
   "session": {
@@ -265,7 +291,8 @@
       "decks": "Decks",
       "settings": "Settings"
     },
-    "back": "Back"
+    "back": "Back",
+    "streakDays_zero": "{{count}}-day streak"
   },
   "decks": {
     "create": {

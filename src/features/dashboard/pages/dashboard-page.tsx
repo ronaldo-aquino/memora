@@ -7,6 +7,7 @@ import { usePreferences } from '@/features/settings'
 import { useLanguage } from '@/i18n/use-language'
 import { AttentionCard } from '../components/attention-card'
 import { ConsistencyCard } from '../components/consistency-card'
+import { DashboardWelcome } from '../components/dashboard-welcome'
 import { DashboardHeader } from '../components/dashboard-header'
 import { DashboardSkeleton } from '../components/dashboard-skeleton'
 import { DeckProgressCard } from '../components/deck-progress-card'
@@ -45,7 +46,9 @@ export function DashboardPage() {
         </Alert>
       )}
 
-      {summary && (
+      {summary && summary.decks.length === 0 && <DashboardWelcome />}
+
+      {summary && summary.decks.length > 0 && (
         <>
           <TodayHero summary={summary} language={language} />
           <StatTiles summary={summary} language={language} />

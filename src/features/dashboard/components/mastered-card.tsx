@@ -4,7 +4,7 @@ import { ChartContainer, ChartTooltip, type ChartConfig } from '@/components/ui/
 import type { MasteredPoint } from '../api/dashboard-repository'
 import { getMasteredProgress } from '../lib/dashboard-metrics'
 import { formatNumber, formatShortDate } from '@/lib/format'
-import { BigNumber, DashboardCard } from './dashboard-card'
+import { BigNumber, CardEmptyState, DashboardCard } from './dashboard-card'
 
 const CHART_CONFIG = {
   mastered: { color: 'var(--chart-2)' },
@@ -16,6 +16,14 @@ export function MasteredCard({ points, language }: { points: MasteredPoint[]; la
   const data = points.map((point) => ({ ...point, label: formatShortDate(point.weekStart, language) }))
   const weeks = points.length
   const ticks = data.filter((_, index) => index % 2 === 1).map((point) => point.label)
+
+  if (!weeks) {
+    return (
+      <DashboardCard title={t('dashboard.mastered.title')} subtitle={t('dashboard.mastered.subtitleEmpty')}>
+        <CardEmptyState className="h-42.5">{t('dashboard.mastered.empty')}</CardEmptyState>
+      </DashboardCard>
+    )
+  }
 
   return (
     <DashboardCard

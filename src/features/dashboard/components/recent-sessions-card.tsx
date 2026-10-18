@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { cn } from '@/lib/utils'
 import type { StudySession } from '../api/dashboard-repository'
 import { formatTime, formatWeekday, getRelativeDay } from '@/lib/format'
-import { DashboardCard } from './dashboard-card'
+import { CardEmptyState, DashboardCard } from './dashboard-card'
 
 function accuracyClass(accuracy: number) {
   if (accuracy >= 85) return 'bg-success-soft text-success'
@@ -27,6 +27,14 @@ export function RecentSessionsCard({ sessions, now, language }: RecentSessionsCa
     if (day === 'today') return t('dashboard.sessions.today', { time })
     if (day === 'yesterday') return t('dashboard.sessions.yesterday', { time })
     return t('dashboard.sessions.older', { weekday: formatWeekday(date, language), time })
+  }
+
+  if (!sessions.length) {
+    return (
+      <DashboardCard title={t('dashboard.sessions.title')}>
+        <CardEmptyState className="h-28">{t('dashboard.sessions.empty')}</CardEmptyState>
+      </DashboardCard>
+    )
   }
 
   return (

@@ -1,5 +1,6 @@
 export type { DashboardRepository, DashboardSummary, DeckSummary } from './api/dashboard-repository'
 export { createMockDashboardRepository } from './api/mock-dashboard-repository'
+export { createDecksDashboardRepository } from './api/decks-dashboard-repository'
 export { useDashboardSummary } from './hooks/use-dashboard-summary'
 export { getRecentDecks, getTotals } from './lib/dashboard-metrics'
 export { DashboardPage } from './pages/dashboard-page'

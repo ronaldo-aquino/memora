@@ -2,7 +2,27 @@ import { ROUTES, studyDeckRoute, deckRoute } from '@/config/routes'
 import i18n from '@/i18n'
 import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { act, renderWithProviders, screen, within } from '@/test/render'
+import type { Deck } from '@/features/decks'
+import { buildDashboardSummary } from '../lib/build-dashboard-summary'
 import { DashboardPage } from './dashboard-page'
+
+const realDeck = (overrides: Partial<Deck>): Deck => ({
+  id: 'deck-1',
+  title: 'Inglês — Frases',
+  description: '',
+  color: '#3346D3',
+  cardCount: 0,
+  dueCount: 0,
+  mastery: 0,
+  lastStudiedAt: null,
+  ...overrides,
+})
+
+function renderWithDecks(decks: Deck[]) {
+  const services = createFakeServices({ user: FAKE_USER })
+  services.dashboard.getSummary.mockResolvedValue(buildDashboardSummary(decks, new Date(2026, 9, 17, 9, 0)))
+  return renderPage(services)
+}
 
 function renderPage(services = createFakeServices({ user: FAKE_USER })) {
   return { ...renderWithProviders(<DashboardPage />, { services, route: ROUTES.dashboard }), services }
@@ -16,6 +36,61 @@ describe('DashboardPage', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  describe('before there is any review history', () => {
+    it('welcomes a new user and invites them to create the first deck', async () => {
+      const { user } = renderWithDecks([])
+
+      expect(await screen.findByRole('heading', { level: 2, name: 'Crie seu primeiro baralho' })).toBeInTheDocument()
+      expect(screen.queryByText('Começar revisões de hoje')).not.toBeInTheDocument()
+      expect(screen.queryByRole('region', { name: 'Atividade semanal' })).not.toBeInTheDocument()
+      expect(screen.queryByText('Total de flashcards')).not.toBeInTheDocument()
+
+      await user.click(screen.getByRole('button', { name: 'Criar primeiro baralho' }))
+      expect(await screen.findByRole('dialog', { name: 'Criar novo baralho' })).toBeInTheDocument()
+    })
+
+    it('says everything is up to date when no card is due', async () => {
+      renderWithDecks([realDeck({ cardCount: 0 })])
+
+      expect(await screen.findByRole('heading', { level: 2, name: 'Tudo em dia!' })).toBeInTheDocument()
+      expect(
+        screen.getByText('Nenhum card para revisar agora. Adicione cards ou volte mais tarde.'),
+      ).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Ver baralhos' })).toHaveAttribute('href', ROUTES.decks)
+      expect(screen.queryByText('Começar revisões de hoje')).not.toBeInTheDocument()
+    })
+
+    it('invites to start a streak instead of mentioning a streak of zero days', async () => {
+      renderWithDecks([realDeck({ cardCount: 3, dueCount: 3 })])
+
+      expect(await screen.findByRole('heading', { level: 2, name: '3 cards pendentes' })).toBeInTheDocument()
+      expect(
+        screen.getByText('Cerca de 1 minuto em 1 baralho. Revise hoje para começar sua sequência.'),
+      ).toBeInTheDocument()
+      expect(screen.getByText('0 dias')).toBeInTheDocument()
+    })
+
+    it('explains the empty charts and lists instead of showing zeros', async () => {
+      renderWithDecks([realDeck({ cardCount: 3, dueCount: 3 })])
+
+      const weekly = await screen.findByRole('region', { name: 'Atividade semanal' })
+      expect(within(weekly).getByText('Suas revisões dos últimos 7 dias aparecem aqui.')).toBeInTheDocument()
+      expect(within(weekly).queryByText('vs. semana anterior')).not.toBeInTheDocument()
+
+      const mastered = screen.getByRole('region', { name: 'Cards dominados' })
+      expect(
+        within(mastered).getByText('Os cards que você dominar aparecem aqui, semana a semana.'),
+      ).toBeInTheDocument()
+      expect(within(mastered).queryByText('+0')).not.toBeInTheDocument()
+
+      const sessions = screen.getByRole('region', { name: 'Sessões recentes' })
+      expect(
+        within(sessions).getByText('Nenhuma sessão ainda. Suas sessões de estudo aparecem aqui.'),
+      ).toBeInTheDocument()
+      expect(within(sessions).queryByRole('table')).not.toBeInTheDocument()
+    })
   })
 
   it('greets the signed in user with today’s date', async () => {

@@ -31,11 +31,24 @@ export function DashboardCard({ title, subtitle, aside, children, className }: D
   )
 }
 
-export function BigNumber({ value, children }: { value: string; children: ReactNode }) {
+export function BigNumber({ value, children }: { value: string; children?: ReactNode }) {
   return (
     <div className="text-right">
       <strong className="block font-heading text-[22px] leading-tight font-semibold">{value}</strong>
-      <span className="text-[12.5px] text-muted-foreground">{children}</span>
+      {children && <span className="text-[12.5px] text-muted-foreground">{children}</span>}
+    </div>
+  )
+}
+
+export function CardEmptyState({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      className={cn(
+        'mt-4.5 flex items-center justify-center rounded-xl border border-dashed px-6 text-center text-[13.5px] text-muted-foreground',
+        className,
+      )}
+    >
+      <p className="max-w-64">{children}</p>
     </div>
   )
 }

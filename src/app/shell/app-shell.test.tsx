@@ -4,14 +4,14 @@ import { createFakeServices, FAKE_USER } from '@/test/fake-services'
 import { renderWithProviders, screen, within } from '@/test/render'
 import { AppShell } from './app-shell'
 
-function renderShell() {
+function renderShell(services = createFakeServices({ user: FAKE_USER })) {
   return renderWithProviders(
     <Routes>
       <Route element={<AppShell />}>
         <Route path={ROUTES.dashboard} element={<p>page content</p>} />
       </Route>
     </Routes>,
-    { services: createFakeServices({ user: FAKE_USER }), route: ROUTES.dashboard },
+    { services, route: ROUTES.dashboard },
   )
 }
 
@@ -42,6 +42,15 @@ describe('AppShell', () => {
     const spanish = within(recent).getByRole('link', { name: /Espanhol — Vocabulário essencial/ })
     expect(spanish).toHaveAttribute('href', deckRoute('es'))
     expect(within(spanish).getByText('38')).toBeInTheDocument()
+  })
+
+  it('writes a streak of zero days in the plural', async () => {
+    const services = createFakeServices({ user: FAKE_USER })
+    const summary = await services.dashboard.getSummary()
+    services.dashboard.getSummary.mockResolvedValue({ ...summary, streakDays: 0 })
+    renderShell(services)
+
+    expect((await screen.findAllByText('0 dias seguidos')).length).toBeGreaterThan(0)
   })
 
   it('shows the streak and the signed in user, linking to the settings', async () => {
